@@ -165,14 +165,14 @@ export function SettingsScreen(): React.JSX.Element {
                     : 'Checking…'
             }
             rows={[
-              ['Items', catalogue.value ? String(catalogue.value.items) : '—'],
+              ['Items', catalogue.value ? String(catalogue.value.items) : '-'],
               [
                 'Artwork',
                 catalogue.value
                   ? `${catalogue.value.local_artwork_objects}/${catalogue.value.artwork_objects} local`
-                  : '—',
+                  : '-',
               ],
-              ['Generation', catalogue.value ? String(catalogue.value.metadata_generation) : '—'],
+              ['Generation', catalogue.value ? String(catalogue.value.metadata_generation) : '-'],
             ]}
             error={catalogue.error ? errorText(catalogue.error) : (catalogue.value ? catalogueStatusText(catalogue.value) : undefined)}
           />
@@ -292,8 +292,8 @@ export function SettingsScreen(): React.JSX.Element {
           <Text style={styles.note}>
             Prints the last warnings and errors under the failure message on the player, and, while
             a film is running, the session id and the trail as it fills. A television has no
-            console, so without this a failover and a dead node look identical from across the room
-            — and a failover that recovers silently leaves no trace at all.
+            console, so without this a failover and a dead node look identical from across the room,
+            and a failover that recovers silently leaves no trace at all.
           </Text>
         </View>
 
@@ -424,7 +424,7 @@ function Capability({ name, value }: { name: string; value: string }): React.JSX
   return (
     <View style={styles.row}>
       <Text style={styles.rowName}>{name}</Text>
-      <Text style={styles.rowValue}>{value || '—'}</Text>
+      <Text style={styles.rowValue}>{value || '-'}</Text>
     </View>
   );
 }

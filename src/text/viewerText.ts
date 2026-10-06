@@ -99,7 +99,7 @@ export function trackFacts(
   };
 }
 
-/** "Björk - Homogenic (1997)" — a track found by search. */
+/** "Björk - Homogenic (1997)": a track found by search. */
 export function trackSearchLine(context: MusicHierarchyContext): string {
   const album = albumLabel(context);
   return context.artist?.title ? `${context.artist.title} - ${album}` : album;
@@ -107,7 +107,7 @@ export function trackSearchLine(context: MusicHierarchyContext): string {
 
 // ── Time ───────────────────────────────────────────────────────────────────
 
-/** "1:02:03", "4:05", "0:00" — the player's clock. */
+/** "1:02:03", "4:05", "0:00": the player's clock. */
 export function formatPlaybackTime(ms: number): string {
   if (!Number.isFinite(ms) || ms <= 0) return '0:00';
   const total = Math.floor(ms / 1000);
@@ -156,7 +156,7 @@ export function playbackNoticeText(notice: PlaybackNotice, quality?: QualityClas
 
 /** Under the spinner once a start runs long (the web client's sentence); a reported stage replaces the general words. */
 export function startWaitText(elapsedMs: number, stage?: string): string {
-  return `${stage ?? 'Waiting for the node to start the stream'} — ${Math.floor(elapsedMs / 1_000)}s`;
+  return `${stage ?? 'Waiting for the node to start the stream'} · ${Math.floor(elapsedMs / 1_000)}s`;
 }
 
 /** A whole percentage of `done` over `total`, when the node measured both. */

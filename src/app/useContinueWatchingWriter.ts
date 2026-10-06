@@ -24,7 +24,7 @@ import { attributableProgress } from './progressAttribution';
 export function useContinueWatchingWriter(
   runtime: PlaybackRuntime,
   continueWatching: ContinueWatchingStore,
-  /** What is playing, read at write time — never captured. */
+  /** What is playing, read at write time, never captured. */
   media: MediaSummary | undefined,
 ): void {
   const mediaRef = useRef(media);

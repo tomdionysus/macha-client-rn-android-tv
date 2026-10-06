@@ -27,7 +27,7 @@ export function OfflineScreen({
       <Text style={styles.title}>Can’t reach Macha</Text>
       <Text style={styles.blurb}>
         No server answered. This is usually the network rather than anything
-        wrong with the set — it will reconnect on its own.
+        wrong with the set; it will reconnect on its own.
       </Text>
       {onOpenSettings ? (
         <Button label="Server settings" onSelect={onOpenSettings} scope={OFFLINE_SCOPE} defaultFocus />

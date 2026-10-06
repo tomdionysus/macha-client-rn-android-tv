@@ -130,7 +130,7 @@ export function PlayerScreen({
 
   useEffect(() => runtime.subscribePlayback(setPlayback), [runtime]);
 
-  // Binding the surface is `attach`, not `play` — it must not create a session.
+  // Binding the surface is `attach`, not `play`: it must not create a session.
   useEffect(() => attachPlaybackHost(runtime, hostToken), [runtime, hostToken]);
 
   // Core carries no surface handle, so the platform holds it. Resubscribed
@@ -369,7 +369,7 @@ export function PlayerScreen({
 
   return (
     <View style={styles.page}>
-      {/* `.player-host` — the video surface, behind everything. */}
+      {/* `.player-host`: the video surface, behind everything. */}
       {video ? (
         <VideoView
           player={video}

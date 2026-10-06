@@ -11,7 +11,7 @@ export function clampVolume(value: number): number {
 }
 
 export interface VolumeState {
-  /** What the player should be set to now — 0 while muted. */
+  /** What the player should be set to now: 0 while muted. */
   effective: number;
   /** What to persist, and what unmuting restores. Never 0 because of a mute. */
   setting: number;

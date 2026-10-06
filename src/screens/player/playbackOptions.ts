@@ -63,7 +63,7 @@ export function instructionNote(instruction: PlaybackInstructionReport | undefin
   if (!instruction) return undefined;
   if (instruction.chosenByViewer) return 'Chosen by you.';
   if (instruction.withoutFacts) {
-    return 'Chosen without facts — transcoding because nothing could be reasoned from.';
+    return 'Chosen without facts: transcoding because nothing could be reasoned from.';
   }
   const reasons = instruction.reasons.map((reason) => REASON_TEXT[reason] ?? reason);
   return reasons.length > 0 ? `Chosen automatically: ${reasons.join('; ')}.` : 'Chosen automatically.';

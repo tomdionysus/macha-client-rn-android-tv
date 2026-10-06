@@ -569,7 +569,7 @@ function Shell(): React.JSX.Element {
            * Sign-out revokes this token only; other devices stay signed in,
            * and the wording must not claim otherwise.
            */
-          body={`This signs ${session?.username ?? 'you'} out on this television only — anywhere else stays signed in. Anything playing here will stop.`}
+          body={`This signs ${session?.username ?? 'you'} out on this television only; anywhere else stays signed in. Anything playing here will stop.`}
           confirmLabel="Sign out"
           destructive
           busy={signingOut}

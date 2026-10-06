@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
     padding: focusFrame.gap,
     borderColor: 'transparent',
   },
-  /** `.music-artwork { aspect-ratio: 1 }` — albums, artists and tracks. */
+  /** `.music-artwork { aspect-ratio: 1 }`: albums, artists and tracks. */
   posterSquare: {
     aspectRatio: 1,
   },

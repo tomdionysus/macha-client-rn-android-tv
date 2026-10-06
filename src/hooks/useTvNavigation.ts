@@ -98,7 +98,7 @@ export interface UseFocusableOptions {
   /** Called on D-pad centre. The web client's `element.click()`. */
   onSelect?: () => void;
   disabled?: boolean;
-  /** Receives focus when its scope becomes active — `data-tv-default-focus`. */
+  /** Receives focus when its scope becomes active (`data-tv-default-focus`). */
   defaultFocus?: boolean;
   scope?: string;
   /** Keep these directions instead of moving focus. See `Focusable.ownsDirection`. */

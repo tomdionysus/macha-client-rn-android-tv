@@ -111,9 +111,9 @@ export const colour = {
 
 /** Type scale, from the web client's `clamp()`ed sizes. */
 export const type = {
-  /** `h1`: clamp(2rem, 4vw, 4rem) — 4vw is 76.8 at 1920, so the 4rem ceiling wins. */
+  /** `h1`: clamp(2rem, 4vw, 4rem); 4vw is 76.8 at 1920, so the 4rem ceiling wins. */
   h1: clamp(rem(2), vw(4), rem(4)),
-  /** `h2`: clamp(1.2rem, 2vw, 1.75rem) — 2vw is 38.4, so the 1.75rem ceiling wins. */
+  /** `h2`: clamp(1.2rem, 2vw, 1.75rem); 2vw is 38.4, so the 1.75rem ceiling wins. */
   h2: clamp(rem(1.2), vw(2), rem(1.75)),
   /** `.player-titlebar strong`: clamp(1.3rem, 2.2vw, 2rem). */
   playerTitle: clamp(rem(1.3), vw(2.2), rem(2)),
@@ -138,7 +138,7 @@ export const font = {
   weightBold: '700' as const,
 };
 
-/** `main { padding: 1rem 3vw 4rem }` — the horizontal page gutter. */
+/** `main { padding: 1rem 3vw 4rem }`: the horizontal page gutter. */
 export const pageGutter = vw(3);
 
 export const radius = {

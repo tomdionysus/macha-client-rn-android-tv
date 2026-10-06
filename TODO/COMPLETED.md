@@ -1,6 +1,6 @@
 # Completed
 
-## 2026-10-06 — card links
+## 2026-10-06: card links
 
 - **An episode's series and season as links on its card** (Tom: "they
   should go where they say"), on Home's Continue Watching and in Search, as
@@ -11,7 +11,7 @@
   S01E03) the season, each on its library trail. A track has none: this
   client has no artist or album screen. Unseen on the set.
 
-## 2026-10-04 to 2026-10-05 — the return from standby, two ported sentences
+## 2026-10-04 to 2026-10-05: the return from standby, two ported sentences
 
 - **Waking from standby into the player** (`7a35e7d`): the set's standby
   sends the app to the background, which closes the session to free the
@@ -29,7 +29,7 @@
 - **Pushed** to `97c90a4` on Tom's word; Tom's answers to the open decisions
   recorded (`97c90a4`).
 
-## 2026-10-01 to 2026-10-04 — wording ports, comments and docs rationalised, 0.9.1 on the experiment branch, and availability
+## 2026-10-01 to 2026-10-04: wording ports, comments and docs rationalised, 0.9.1 on the experiment branch, and availability
 
 **Asserted from source and tests unless it says measured.** Nothing in this
 section has been driven on the set (Tom's "Don't test" stands); one install
@@ -130,9 +130,9 @@ was made, on Tom's word.
   silent wrong answers in the dead-code scan before being noticed. Quote the
   pattern (`--include='*.tsx'`) and do not rely on word-splitting.
 
-## Moved from ACTIVE at the 2026-10-04 rationalisation — the records behind the open items
+## Moved from ACTIVE at the 2026-10-04 rationalisation: the records behind the open items
 
-#### Traps this session paid for — driving the set over adb
+#### Traps this session paid for: driving the set over adb
 
 - **The player chrome hides after 4 s and the next key only reveals it**,
   and a reveal puts focus back on Pause. Reading a screenshot takes longer
@@ -151,11 +151,11 @@ was made, on Tom's word.
 - **Hermes keeps property names, not local variable names**: to prove a bundle
   carries a change, grep for a new property or string, never a local.
 - **Hermes stores a string with any non-ASCII character as UTF-16**, so a
-  plain grep misses it: "Waiting for the node to start the stream — Ns"
+  plain grep misses it: "Waiting for the node to start the stream · Ns"
   (an em dash) read as absent on 2026-09-25 and was there. Search for
   `text.encode('utf-16-le')` in the extracted bundle instead.
 - **This shell's `grep` skips files it thinks are binary** (logcat captures
-  included) — use `grep -a`. **zsh reads `===` and `$VAR:s…`** as syntax;
+  included): use `grep -a`. **zsh reads `===` and `$VAR:s…`** as syntax;
   avoid both in commands.
 - **Back from Home leaves the app** (every other screen now goes Home,
   2026-09-28). A driver that loses count still drops out to the launcher.
@@ -198,7 +198,7 @@ JS-only rebuild at ~90 s, which is what the second row now costs. Nobody in this
 session has run that command in the phone's tree.
 
 `npm test` runs `version:check` first, which compares `package.json`,
-`app.json` **and the generated `android/` tree** — bump a version and you must
+`app.json` **and the generated `android/` tree**: bump a version and you must
 `EXPO_TV=1 npx expo prebuild --platform android --clean` or it fails. The
 install stage then asserts the device is running the APK just built. If it
 refuses, do not debug against that install.
@@ -209,18 +209,18 @@ refuses, do not debug against that install.
 switched on to order.** Tom, 2026-09-20: both TCLs are targets; `10.35.1.133`
 (or whatever `10.35.x.x` address it moves to) is the one he controls and the
 one all work is driven against. **`10.34.1.115` is updated opportunistically
-when it happens to be up, and the app is not run on it** — install, leave it,
+when it happens to be up, and the app is not run on it**: install, leave it,
 and take no measurement from it unless somebody is in front of it.
 `verify-on-device.sh` now defaults to the controllable set, so a bare
 invocation means `10.35.1.133`.
 
-| | `10.35.1.133` — where 2026-09-19's work was done | `10.34.1.115` — 2026-09-12/13 |
+| | `10.35.1.133` (where 2026-09-19's work was done) | `10.34.1.115` (2026-09-12/13) |
 | --- | --- | --- |
 | Model | TCL `G10_4K_GB_NF_32BIT` | TCL 55B6B |
 | Android | **12** (SDK 31) | 11 |
 | ABI | `armeabi-v7a,armeabi` | `armeabi-v7a,armeabi` |
 | Surface | 3840×2160 panel, **1920×1080 override at density 320 → 960×540 dp** | unmeasured |
-| Site | `10.35.1.x` — node `10.35.1.50`, the set's **only** configured endpoint | `10.34.1.x` — node `10.34.1.50` |
+| Site | `10.35.1.x`: node `10.35.1.50`, the set's **only** configured endpoint | `10.34.1.x`: node `10.34.1.50` |
 
 Both are `leanback_only`, `type.television`, no touchscreen. The APK's
 `armeabi-v7a` pin is right for both.
@@ -228,18 +228,18 @@ Both are `leanback_only`, `type.television`, no touchscreen. The APK's
 - Addresses are DHCP and have moved before (`.115` → `.116`).
 - **The set drops off the network ten minutes after the last key.**
   `screen_off_timeout` is `600000`; a screen-off set stops advertising adb
-  and stops answering ping, and a subnet sweep finds nothing — which looks
+  and stops answering ping, and a subnet sweep finds nothing, which looks
   exactly like a set that is powered off. Measured 2026-09-20, twice. For a
   sitting: `settings put system screen_off_timeout 1800000`, and **put it
   back**. The screensaver (`screensaver_enabled`) is the other clock, and a
   film keeps the screen on but a paused film does not.
-- **`adb mdns services` finds it when a connect times out** — it advertised
+- **`adb mdns services` finds it when a connect times out**: it advertised
   `_adb._tcp 10.35.1.133:5555` while `adb connect` was failing, and connected
   on the next try. A Wake-on-LAN packet to `b0:6b:11:ca:17:2d` was sent the
   same minute Tom woke it with the remote, so **WoL is unproven**, not a
   trick.
 - `getprop ro.product.manufacturer` must say **TCL**. A Blackview phone also
-  appears on adb — that is the phone client's device, not this one.
+  appears on adb; that is the phone client's device, not this one.
 - **Network adb has to be switched on at the set.** `10.35.1.133` answered
   ping and refused `5555` until it was enabled from Developer options, then
   showed an authorisation prompt for this host's key
@@ -248,7 +248,7 @@ Both are `leanback_only`, `type.television`, no touchscreen. The APK's
 - The older set reaches its node in **0.65 ms**; the laptop's link to either
   site is the unreliable half. A slow or failed adb call says nothing about the
   set's own health.
-- **`com.tcl.esticker`** — TCL's in-store demo overlay — took the foreground
+- **`com.tcl.esticker`** (TCL's in-store demo overlay) took the foreground
   after ~52 minutes idle on the older set. Disabled with
   `pm disable-user --user 0 com.tcl.esticker`; reverse with `pm enable`. If it
   steals the foreground mid-film, `AppState` goes background and
@@ -270,7 +270,7 @@ Both are `leanback_only`, `type.television`, no touchscreen. The APK's
   the player from off-device.
 - **`input text` and `KEYCODE_DEL` do not agree about what "focused" means**,
   and this cost most of an evening twice. `input text` writes to whatever holds
-  focus. `KEYCODE_DEL` only acts on a field in **edit mode** — pressed with a
+  focus. `KEYCODE_DEL` only acts on a field in **edit mode**; pressed with a
   field merely focused it does nothing and reports nothing. So a field that
   looks cleared may not be, and text aimed at one box can land in another.
   Activate a field with `DPAD_CENTER` before deleting, and **capture after every
@@ -278,7 +278,7 @@ Both are `leanback_only`, `type.television`, no touchscreen. The APK's
 - **On the login screen, `DPAD_DOWN` from the password lands on "Server
   settings", not "Sign in".** The focus scorer goes by geometry and the
   secondary button sits nearer the form's centreline. So the natural remote
-  gesture — Down, then OK — opens Settings. `DPAD_LEFT` then reaches Sign in.
+  gesture (Down, then OK) opens Settings. `DPAD_LEFT` then reaches Sign in.
   **This produced a false finding on 2026-09-21** (below); anything driving
   this screen must confirm which control it is about to press.
 - **Never conclude from a screen that is also the default.** The 403 /
@@ -289,31 +289,31 @@ Both are `leanback_only`, `type.television`, no touchscreen. The APK's
 
 #### Two standing rules
 
-- **Take every piece of logic from `@machafoundation/core` — and no words.**
+- **Take every piece of logic from `@machafoundation/core`, and no words.**
   Anything that is not presentation belongs in core and is consumed rather
   than rewritten; **viewer text is presentation** (Tom, 2026-09-24) and lives
   in `src/text/viewerText.ts`. `develop` links `../macha-ts`; `main` installs
   from the registry (AGENTS.md has the check).
 - **Claims about other codebases get read, not remembered.** Every cross-repo
-  assertion here has been wrong at least once — including two of this
+  assertion here has been wrong at least once, including two of this
   session's, listed in `COMPLETED.md`. Open the peer before writing "only",
   "never" or "nowhere else".
 
-### P-1. The regenerate path froze the viewer once — bound landed, freeze not reproduced, **not closed**
+### P-1. The regenerate path froze the viewer once: bound landed, freeze not reproduced, **not closed**
 
 **Status, 2026-09-24:** four reaps since 2026-09-23, none froze. A transcode
 reap now recovers **on the same node** (core's liveness-before-charge,
 `2bcce57`); direct-play reaps either failed over remotely (before that fix) or
-never reached the player (a deleted session's open body keeps streaming — the
+never reached the player (a deleted session's open body keeps streaming; the
 server session confirmed that from `playback.cpp`). All four are written up in
 `COMPLETED.md`'s top section. **Open:** detection waits for the buffer to drain
-(66 s) because `expo-video` reports no per-segment failure — see §0's item 4.
+(66 s) because `expo-video` reports no per-segment failure; see §0's item 4.
 The history below predates all of that.
 
 #### Why it is P-1 and not P0
 
 Before the walk fix the same reap was misclassified as `unknown`, took the
-**failover** path, and recovered in 7.2 s — cross-site and expensive, but
+**failover** path, and recovered in 7.2 s: cross-site and expensive, but
 invisible. The fix routes the same event down the **regenerate** path, which
 had never been exercised on any platform, and that path hung. So the correct
 change made the viewer's outcome strictly worse, and every reap on every
@@ -325,36 +325,36 @@ file that can put a frozen frame in front of a viewer *tonight*.
 `preparingSource` is true only between two lines of core's
 `buildReplacement`, so "Preparing new stream" still on screen means the
 `await recoverWithPreferences(...)` never returned. Inside it, `regenerate`
-did `await this.releaseFailedSession(dead)` — **the one unbounded await on the
+did `await this.releaseFailedSession(dead)`: **the one unbounded await on the
 whole recovery path.** `releaseFailedSession` resolves when the *first*
 `DELETE` settles; nothing bounds that `DELETE`; the attempt deadline wraps only
 the `POST` in `createOn`, which was never reached. Its own docblock says it
-must never be awaited — failover fire-and-forgets it — but regeneration has
+must never be awaited (failover fire-and-forgets it), but regeneration has
 to, because the node's transcode slot is held by the very session being
 replaced. Core wrote both halves down and never bounded the place they meet.
 (Core session, 2026-09-20, from their tree; agreed here.)
 
 **One thing the mechanism does not yet explain, kept honestly.** The trail
-shows the `DELETE` *received* its `404` — `http-error-response` is logged on
-the response — so whatever failed to settle did so *after* the node had
+shows the `DELETE` *received* its `404` (`http-error-response` is logged on
+the response), so whatever failed to settle did so *after* the node had
 answered. That is somewhere in `request()`/`stop()` after the status is read,
 and it is not identified. Core's bound makes it moot for the viewer; the
 `info` trail (below) will show whether `failed-session-closed` ever appears.
 
-**The node is not the problem.** The same create issued from a laptop —
+**The node is not the problem.** The same create issued from a laptop,
 `POST /playback/sessions`, `seek_ms: 300000`, `{transcode, video: copy,
-audio: transcode}` — answered **201 in 1.21 s** with the copy intact, and
+audio: transcode}`, answered **201 in 1.21 s** with the copy intact, and
 server 0.47.0 adds only `stream.production` to the session: no hold, no
 two-phase admission, no readiness signal on creation (server session,
 checked).
 
 #### What has landed, and what has not
 
-- **Core `0e787f8`**: `regenerate` now awaits `releaseWithin(dead, budget)` —
+- **Core `0e787f8`**: `regenerate` now awaits `releaseWithin(dead, budget)`:
   the close raced against the same budget as the create (19 s on fi-1), and
   proceeds either way; a `failed-session-close-timeout` warn says when it
   expired. `generation-regenerate` and `session-regenerated` are **warn now**,
-  not info — they were the two blind spots that made the first run
+  not info; they were the two blind spots that made the first run
   unreadable. Two tests reproduce the hang as a timeout with the bound
   removed. **In `src`, and `dist` is being rebuilt as this is written.**
 - **This client**: with Diagnostics on, the buffer and the live trail run at
@@ -365,30 +365,30 @@ checked).
 #### The build waiting for the set, 2026-09-21
 
 **Core's tree moves under a fixed version by design** ("`0.17.0` is the name
-of the thing being built until it is published" — Tom, via core), so a
+of the thing being built until it is published", Tom, via core), so a
 measurement names **core's SHA and a hash of `dist`**, never the version.
 Hash from *inside* `dist`, because `shasum` includes the path it is given.
 
-    core 9a37ce3 (the two uncommitted files were TODO and package.json — no src)   dist 364733574ba860cb
+    core 9a37ce3 (the two uncommitted files were TODO and package.json; no src)   dist 364733574ba860cb
     behaviourally identical to core HEAD 86552c9: `git diff 9a37ce3 HEAD -- src` is empty (core, checked)
     APK  f849f44527eedf69b7e8564dd110219a               bundle forced, literals verified:
          client_recovery_deadline, failed-session-close-timeout, account_session_limit,
          HlsManifestUnavailableError, fatal-error-code
 
 Carries: the walk fix, the bounded close, the 48 s recovery supervision, the
-`410`/`429` tolerance, the cap accessors (`playbackFailureStatus` included —
+`410`/`429` tolerance, the cap accessors (`playbackFailureStatus` included:
 it went in with `9a37ce3`), the two log levels, the deferred session
-release; and this client's `info` trail and cap sentence. **Not installed** —
+release; and this client's `info` trail and cap sentence. **Not installed**:
 the set was asleep when it was built. **Superseded: rebuild at the sitting,
-against core HEAD then, and record the new identity** — core `28d6b70` added
+against core HEAD then, and record the new identity**: core `28d6b70` added
 `standby-preparation-refused` at warn carrying `accountAtSessionLimit`, and
 that line is the discriminator between a cap-caused freeze and the one still
 being hunted: **a standby is the first request an account at its limit gets
 refused**, so seamless failover would stop with nothing on any trail, on this
-set, indistinguishable from P-1 — and with the line, a freeze *without* it is
+set, indistinguishable from P-1; and with the line, a freeze *without* it is
 not the cap. Running the old APK would give up exactly that.
 
-**The cap sentence is reachable on the failover path, not only on create** —
+**The cap sentence is reachable on the failover path, not only on create**:
 read in core and pinned by a test: the originating `PlaybackSourceError`
 carries `kind` and no `code`, `terminalRecoveryError` appends the refused
 failover as the chain's tail, and `playbackFailureCode` walks outermost-first
@@ -396,18 +396,18 @@ to the refusal's code. `promoteStandby` never creates a session, so the only
 refusal it can meet is core's standby preparation, which is now the warn line
 above rather than silence.
 
-**Core's `dist` moved again 2026-09-21 (HEAD `5aa3f6f`)** — the identity is
+**Core's `dist` moved again 2026-09-21 (HEAD `5aa3f6f`)**: the identity is
 taken at build time, so nothing to redo, but the reason bears on this
 client's own figures: `ALTERNATE_RECOVERY_WINDOW_MS` is now `10_000`, was
-`30_000` — core holds a **remux** standby only as long as the server
+`30_000`; core holds a **remux** standby only as long as the server
 *guarantees* a pipeline stays warm (a node refuses to start with
 `pipeline_idle` under ten seconds), because neither `pipeline_idle_ms` nor
 `session_idle_ms` is on the wire. **This client's transcode window at `8_000`
 sits below that floor and is safe by construction**, unchanged. A bundle
 built before `5aa3f6f` would hold standbys three times longer than core now
-believes is safe — a second reason the bundle sha must move at the sitting.
+believes is safe: a second reason the bundle sha must move at the sitting.
 
-#### The sitting, 2026-09-21 — the build landed, twelve titles played, all three modes
+#### The sitting, 2026-09-21: the build landed, twelve titles played, all three modes
 
 **What ran.** `0.5.0` / `versionCode 500`, built against core `648474d` with
 `dist` built 14:31:25, on `10.35.1.133`. Three APKs went on the set across the
@@ -428,7 +428,7 @@ the right media.
 | Remux | Aliens, Taken, Apocalypse Now | container becomes `FMP4`, streams copied |
 | Transcode | Titanic, 28 Days Later | `FMP4`, and both ends stated: `HEVC → H264`, `EAC3 5.1 → AAC 5.1 384 kb/s` |
 
-Transport was read off the chrome rather than inferred — the clock moved 0:24 →
+Transport was read off the chrome rather than inferred: the clock moved 0:24 →
 0:18 on a rewind, the button flipped to play on a pause. **The player surface is
 a hardware video layer, so `screencap` of a playing title is pure black**; the
 transport chrome draws in the RN layer and does capture, which is the only way
@@ -449,8 +449,8 @@ do-nothing option by core 2026-09-21: *"We can't lock people out for 30m."* So
 `session_idle_ms` is **not** the answer.
 
 - **This client's half is built** (`state/liveSessions.ts`): the session ids core
-  already mints and hands over — `${endpoint.id}::${nodeSessionId}`,
-  `ClusterPlaybackResolver.ts:767` — are written to durable storage as the
+  already mints and hands over, `${endpoint.id}::${nodeSessionId}`,
+  `ClusterPlaybackResolver.ts:767`, are written to durable storage as the
   runtime reports them and cleared on a clean stop, so what survives a kill is
   exactly what was live when the process died. Durable storage is the one thing
   only the host has; core dies with the process too.
@@ -458,11 +458,11 @@ do-nothing option by core 2026-09-21: *"We can't lock people out for 30m."* So
   node's `GET /api/v1/playback/sessions`, close what is still there. It cannot
   kill another device's film because these are ids *this install* was handed,
   not ids it found. `orphanedSessions()` is what it takes and `forgetSessions()`
-  clears what it closed. **Until that call exists this record is inert** — it
+  clears what it closed. **Until that call exists this record is inert**; it
   logs `sessions-orphaned-by-previous-run` to the trail and nothing more, which
   is still worth having: it says a session was abandoned rather than leaving the
   next viewer's 429 looking like a server fault.
-- **The server's half is built but not deployed** — `ec5a65b`, relayed by core:
+- **The server's half is built but not deployed**: `ec5a65b`, relayed by core:
   a reclaimed pipeline releases its transcode entitlement, per logical viewer,
   skipped while a sibling session shares the viewer, reacquired lazily. 484/484
   on es-1. **All three live nodes still run 0.48.0 where the entitlement is
@@ -473,7 +473,7 @@ do-nothing option by core 2026-09-21: *"We can't lock people out for 30m."* So
   former means a 61-second pause can lose the slot on a contended node, and with
   `max_video_transcodes` at 1 "contended" means any second viewer.
 
-**Triaged by core — a stale handle, not a lost record:** `Playback generation
+**Triaged by core: a stale handle, not a lost record:** `Playback generation
 http://10.35.1.50:7438::72baee939be831ded9347a7b7fd00f68 has no endpoint
 provenance.` reached the viewer as that raw sentence, from
 `ClusterPlaybackResolver.ts:780`, seconds after a forced mode change re-resolved
@@ -482,14 +482,14 @@ and a transport action called `update`.
 
 Core's mechanism, 2026-09-21: `update` is pinned to the owning node and cannot
 move a generation, so the mode switch did not go through it. It went through a
-re-resolution — the old generation released, its provenance deleted at `:557`,
-a new one created under a **new id** at `:768` — and the host's transport action
+re-resolution: the old generation released, its provenance deleted at `:557`,
+a new one created under a **new id** at `:768`; and the host's transport action
 then called `update` with the id it was still holding. Nothing is lost; the
 handle is stale. Three faults are core's regardless and are queued with the
 standby window: it throws a bare `Error` so `playbackFailureCode` and
 `playbackFailureStatus` yield nothing and a host cannot classify it; it
 therefore reaches a television as raw prose; and `stop()` treats the identical
-condition as benign while `update` and `sessionAlive` throw — one condition,
+condition as benign while `update` and `sessionAlive` throw: one condition,
 three behaviours.
 
 **The cluster, measured from `GET /api/v1/status` with a tvtest bearer.** All
@@ -507,8 +507,8 @@ three nodes report `0.48.0`, and TEL3 is on the wire:
 - **The node-wide `max_sessions` story does not match the cluster.** Ten
   concurrent sessions were held for one account on `10.35.1.50` and none was
   refused, so that node's limit is above ten rather than the 8 relayed as still
-  live everywhere. The listing is node-local — while a title played on
-  `macnessa`, `10.35.1.50` reported `sessions=0` — so all ten were on one node.
+  live everywhere. The listing is node-local (while a title played on
+  `macnessa`, `10.35.1.50` reported `sessions=0`), so all ten were on one node.
   `max_sessions` is **not** in the telemetry block, only the per-account cap, so
   a client cannot state the limit that actually refused it.
 
@@ -518,7 +518,7 @@ and two titles lost to `adb input text` dropping a character on the search
 field. Neither is a client fault; both are harness limits worth knowing before
 the next sitting.
 
-#### The evening, 2026-09-21 — a remux P0 answered, and a second cause of the same 503
+#### The evening, 2026-09-21: a remux P0 answered, and a second cause of the same 503
 
 **Two findings, and the second was an accident of the first.** Both measured on
 `10.35.1.133` against `http://10.35.1.50:7438`, client `0.5.0` / `versionCode
@@ -531,7 +531,7 @@ client complete a remux at all? The phone had four failures on two nodes and
 could not separate *"remux is broken"* from *"copying AC-3 into fMP4 stalls"*,
 because every title it tried was AC-3 or E-AC-3.
 
-Same node, same minutes, same mechanism — a PATCH to `mode: remux` on a live
+Same node, same minutes, same mechanism: a PATCH to `mode: remux` on a live
 session, from the player's options panel:
 
 | Title | Audio | Result |
@@ -541,12 +541,12 @@ session, from the player's options panel:
 
 `elapsedMs 15051.5` against that node's own advertised `startup_timeout_ms:
 15000` is what places the failure at `wait_for_initial_fragment` rather than
-anywhere slower — core reports that number is now doing the work of tying three
+anywhere slower; core reports that number is now doing the work of tying three
 clients' sightings to one wait.
 
 **Measurement, not mechanism, and deliberately so.** Core relayed `delay_moov`
 as the cause and then retracted it; the server has since disproved it by
-experiment on es-1 — AC-3 copy into fMP4 works with the flag and fails without,
+experiment on es-1: AC-3 copy into fMP4 works with the flag and fails without,
 and under macha's real configuration AAC and AC-3 behave identically. Both
 experiments read from local disk rather than macha's source IO and used a
 substitute title, so 5.1 layout and the DHT-backed read path are untested. The
@@ -575,9 +575,9 @@ least two distinct causes**, and one of them is a stale session for the same
 media already on that node.
 
 It also reframed the phone client's P0. On being told, that session disclosed it
-had reinstalled four times the same day, twice while a session was playing — a
+had reinstalled four times the same day, twice while a session was playing (a
 force-stop by another name on a client whose sessions also survive process
-death — and has since recorded its four failures as one controlled comparison
+death), and has since recorded its four failures as one controlled comparison
 rather than four independent points.
 
 **And it enlarges what `state/liveSessions.ts` is for.** An orphan is not only a
@@ -585,10 +585,10 @@ transcode slot held for `session_idle_ms`; it can make the next play of that
 title fail on that node. The record was written for the first cost and now
 addresses the second.
 
-##### Core `61e4d74` — the reclaim finally has something to call
+##### Core `61e4d74`: the reclaim finally has something to call
 
 `ClusterPlaybackResolver.stop()` looked the session id up in an in-process map
-and **returned silently when it was missing** — no request, no log, a resolved
+and **returned silently when it was missing**: no request, no log, a resolved
 promise. Core reports zero DELETEs on fi-1 all day against 57 creates.
 
 That is exactly the case `orphanedSessions()` produces: ids from a **previous
@@ -597,7 +597,7 @@ would have called `stop()` on all ten orphans, done nothing, and looked like the
 seam being wrong rather than core being unable to act. `stop()` now falls
 through to `stopByIdAlone()` and recovers the endpoint from the id itself
 (`dist/playback/ClusterPlaybackResolver.js:885`, split on `lastIndexOf('::')` so
-`http://[::1]:7438` is not cut mid-address) — **verified here in the artefact,
+`http://[::1]:7438` is not cut mid-address); **verified here in the artefact,
 not taken on report.** Suite green against it: typecheck clean, 240/240, core
 HEAD `61e4d74`, `dist` built 19:08:26 with nothing in `src` newer.
 
@@ -611,13 +611,13 @@ HEAD `61e4d74`, `dist` built 19:08:26 with nothing in `src` newer.
 So `forgetSessions(closed)` means **"core tried"**, not "the node confirmed". If
 certainty is needed, list the node afterwards.
 
-**Still not wired** — core asked for the suite first and has not asked for the
+**Still not wired**: core asked for the suite first and has not asked for the
 wiring. **Not in this build:** the standby window still reads 10 s rather than
 the node's 60 s, and the provenance throw is still a raw sentence. Both phase 2.
 
 ##### What the orphan record has and has not been shown to do
 
-**Shown, measured:** the leak reproduces — the app killed mid-playback leaves the
+**Shown, measured:** the leak reproduces: the app killed mid-playback leaves the
 session live on the node, confirmed by listing it five seconds later. The
 client's own session id renders as
 `http://10.35.1.50:7438::1bf1382c5c6d7c2c4fae3e92feb6a50f`, exactly the
@@ -630,7 +630,7 @@ The record's persistence rests on nine unit tests, proved red against a record
 that forgets to persist. Seeing the line on a television needs either a longer
 trail view or a failure provoked immediately after launch.
 
-#### The re-run, 2026-09-20 23:54 — recovered, and the bound was not exercised
+#### The re-run, 2026-09-20 23:54: recovered, and the bound was not exercised
 
 Same reap (`GET 200 → DELETE 204 → GET 404`, resumed at 23:54:08, position
 6:01), build carrying core `0e787f8` and this client's `info` trail, APK
@@ -647,15 +647,15 @@ verified by literal and by hash. The buffer carried playback to 7:54, then:
 
 **1.2 s from close to picture**, same node, `VIDEO COPY` intact, film playing
 at 12:56 when read. **And invisible: Tom watched it from the sofa and saw
-the film simply continue** — his word, 2026-09-21 00:05, which is the only
-measurement of "did the viewer notice" there is. **`failed-session-close-timeout` did not fire** — the
+the film simply continue**, his word, 2026-09-21 00:05, which is the only
+measurement of "did the viewer notice" there is. **`failed-session-close-timeout` did not fire**; the
 close settled on its own on the `404`, `stop()` resolving (the `.then`
 branch, not `-retry`), so core's bound was insurance this run and not the
 fix. Which leaves exactly two readings, and one run cannot separate them:
 
 1. The first freeze *was* the unbounded close-await, with something in
    `request()`/`stop()` failing to settle **after the `404` had been received
-   and logged** — intermittent, and the bound now caps it at 19 s.
+   and logged**: intermittent, and the bound now caps it at 19 s.
 2. The first freeze was somewhere else and this run did not reproduce it.
 
 **So the status is "not reproduced", not "fixed".** Written to core in those
@@ -667,7 +667,7 @@ reap, and the defect between "response logged" and "promise settled" is live.
 **The routes and the per-account cap move to the nodes together, the set is
 not a gate, and everything is tested after the servers have cut over.** This
 session's NO-GO on the cap (silent, failover-only, number unsettled) was put
-to core and overruled — recorded so the reaps are read correctly: **every reap
+to core and overruled, recorded so the reaps are read correctly: **every reap
 from here runs on the new routes with the cap live**, so a freeze has two
 candidate causes rather than one, and each excerpt must say so. The cap
 sentence (`failureCopy.ts`) gets its first live exercise in the same sitting;
@@ -682,25 +682,25 @@ a sofa.
    "up to date" bundle ships stale core while every version string agrees.
    Measured here 2026-09-20 (a 6 s `assembleRelease` shipped the old bundle)
    and on the phone client 2026-09-21. **The check, three levels down:**
-   (a) `createBundleReleaseJsAndAssets --rerun-tasks` — or delete the
-   generated bundle by hand — and confirm the bundle's sha **moved**;
-   (b) check the APK's bundle for a literal only the new code emits —
+   (a) `createBundleReleaseJsAndAssets --rerun-tasks` (or delete the
+   generated bundle by hand) and confirm the bundle's sha **moved**;
+   (b) check the APK's bundle for a literal only the new code emits:
    `./scripts/verify-on-device.sh bundle <literal>...`, which exits non-zero if
    any is absent. Its absence is the one thing that would make a reap
    meaningless while looking fine. **Use that stage rather than a bare `grep`:**
    the bundle is Hermes bytecode and a grep that decides it is binary skips it
-   *silently* — this shell's `grep` wrapper carries `-I` and exits 1 with no
+   *silently*: this shell's `grep` wrapper carries `-I` and exits 1 with no
    output, which reads exactly like "the literal is missing" and would condemn a
    perfectly good bundle as stale. `grep -a` is the fix; `strings` is neither
    the problem nor needed. Measured 2026-09-21; (c) `md5sum` the APK on
    the set against the local one. Then record core SHA + `dist` hash beside
    every excerpt. Incremental rebuild after a JS-only change is ~90 s on the
-   phone client's machine; budget that, not the 20-minute cold build. — Gradle does not
+   phone client's machine; budget that, not the 20-minute cold build. Gradle does not
    notice a change inside the symlinked core, measured tonight
    (`createBundleReleaseJsAndAssets --rerun-tasks`), and verify
    `failed-session-close-timeout` is in the APK's bundle before trusting it.
    Install, hash-check.
-2. ~~Reap once.~~ **Done, 23:54, recovered in 1.2 s — see above.** The next
+2. ~~Reap once.~~ **Done, 23:54, recovered in 1.2 s; see above.** The next
    reaps are the plan now: **run it five more times across two sittings**,
    reading the `info` trail each time, because an intermittent hang after a
    received `404` will not show in one. Expected on the trail, in order: `source-reaped`,
@@ -708,17 +708,17 @@ a sofa.
    *or* `failed-session-close-timeout` (warn, ~19 s), then
    `generation-regenerate`, `session-regenerated`, `source-budgets`, and a
    moving picture. **A recovery that arrives only after the 19 s bound is a
-   19-second freeze**, which is still a P0 — see 4.
+   19-second freeze**, which is still a P0; see 4.
 3. **If it still hangs**, the `info` trail names the line it stopped at, and
    core wants it within the hour, not tomorrow.
 4. **The follow-up to hand core regardless of 2's outcome**: on a *reaped*
-   session the `DELETE` will always `404` — the session being gone is why the
-   path was taken — so a `404` on the close means the slot is already free
+   session the `DELETE` will always `404` (the session being gone is why the
+   path was taken), so a `404` on the close means the slot is already free
    and there is nothing to wait for. The close should settle on `404`
    immediately (or the create should not wait on the close at all when the
    liveness probe already answered "gone"). A bound of 19 s is a floor on the
    freeze, not a fix, if the settle problem is real.
-5. **Then, and only then**, `COMPLETED.md` gets the run and §1.0f is revised —
+5. **Then, and only then**, `COMPLETED.md` gets the run and §1.0f is revised:
    it currently records the regenerate path as reached and not that it hung.
 
 ### 1. On the television
@@ -726,11 +726,11 @@ a sofa.
 **The set is no longer the blocker.** It runs, navigates, signs in and plays.
 What is left here is measurement, and the failover exercise that §0 now puts
 first.
-The records of what was settled on 2026-09-13 — the sign-in P0, the D-pad
-verification and the 5.1 measurement — are in
+The records of what was settled on 2026-09-13 (the sign-in P0, the D-pad
+verification and the 5.1 measurement) are in
 [`COMPLETED.md`](COMPLETED.md).
 
-#### 1.12 Found while switching `.133` between accounts, 2026-09-23 — **three remain, one fixed here and unmeasured**
+#### 1.12 Found while switching `.133` between accounts, 2026-09-23: **three remain, one fixed here and unmeasured**
 
 All measured on the set, all by D-pad over `adb`. The three fixed on
 2026-09-25 (Settings' 401, the sign-out dialog, the sign-in wall) are in
@@ -744,7 +744,7 @@ All measured on the set, all by D-pad over `adb`. The three fixed on
   the storage-keys standardisation, and the fix may be core's.
 - **And resuming one of those entries starts from zero.** Selecting `tom`'s
   Half-Blood Prince under `tvtest` logged `requestedPositionMs: 0`,
-  `seekMs: 0` — the rail offers a resume it then does not perform. **Not an
+  `seekMs: 0`: the rail offers a resume it then does not perform. **Not an
   account question, most likely: Tom reported it 2026-09-25 as "sometimes"
   on his own account, and the cause is reproduced (not measured on the set).**
   `expo-video`'s time clock ticks position 0 every 250 ms from an idle
@@ -765,34 +765,34 @@ All measured on the set, all by D-pad over `adb`. The three fixed on
   hidden, during reap 2.** Forty-one captures across the recovery all showed
   reap 1's lines; revealing the chrome showed reap 2's, timestamped at the
   recovery. Reap 1's lines *did* appear with the chrome hidden. Observed
-  twice-inconsistent and not explained — so do not trust a capture of the
+  twice-inconsistent and not explained, so do not trust a capture of the
   trail without the chrome up.
 
 #### 1.1 Navigation faults found on hardware
 
-- ~~**Settings has no focus-follows-scroll**~~ — **fixed 2026-09-19**, and it
+- ~~**Settings has no focus-follows-scroll**~~: **fixed 2026-09-19**, and it
   was never only Settings: no vertical page followed focus at all, and the rows
   scrolled on every press. One rule now serves both axes (`focusScroll.ts`),
   and the failure trail is switchable. `COMPLETED.md` has the measurement that
   found the real cause (`vp=0`).
 - **Does the nav bar trap horizontal movement at its ends?** On 2026-09-13,
   Right from the *Settings nav item* escaped into the poster row. That item no
-  longer exists — Settings is the cog at the trailing edge and the bar has six
-  entries — so this is **unverified since the top bar was rebuilt**, not fixed.
+  longer exists (Settings is the cog at the trailing edge and the bar has six
+  entries), so this is **unverified since the top bar was rebuilt**, not fixed.
   Re-check from the cog and from Home.
-- ~~**Back landed on the navigation bar rather than the poster it opened**~~ —
+- ~~**Back landed on the navigation bar rather than the poster it opened**~~:
   **fixed 2026-09-21** (`App.tsx`, `tvFocus.register`). Opening a film from the
   Movies grid and pressing Back re-seeded focus to the screen default, so a
   viewer lost their place in several hundred titles and a remote has no
   scrollbar to get it back with. The restore is **armed rather than applied**:
   the screen re-mounts and re-fetches, so its cards are not registered when the
-  route effect runs — a first attempt that restored there fell back to the
+  route effect runs; a first attempt that restored there fell back to the
   navigation bar, which is the fault it was written to fix, seen on the set.
   Verified on `10.35.1.133`: before and after Back are the same card.
-- ~~**Back from a top-level screen exits the app**~~ — **decided and built
+- ~~**Back from a top-level screen exits the app**~~: **decided and built
   2026-09-28**: only Home exits; see `COMPLETED.md`. The record as it was:
   Back from a top-level screen exited the app rather than returning to the
-  previous route. Conventional on Android TV, so possibly correct — but it
+  previous route. Conventional on Android TV, so possibly correct, but it
   means a stray Back drops out to the launcher, and `com.tcl.tv` is
   `FLAG_SECURE`, so screenshots silently return empty when it does. Worth a
   decision rather than a fix. **2026-09-21 it cost a sitting**: a driver that
@@ -803,25 +803,25 @@ All measured on the set, all by D-pad over `adb`. The three fixed on
 
 #### 1.2 Close out the 5.1 measurement
 
-§1.2 is answered and the answer is good — direct play, six channels, positional
+§1.2 is answered and the answer is good: direct play, six channels, positional
 `0x0000003F`. Two gaps remain, both cheap and both wanting the same session:
 
 - **Criterion 1 is inferred, not observed.** The instantiated decoder's *name*
-  was never captured — `dumpsys media.codec` was empty and logcat had rotated.
+  was never captured; `dumpsys media.codec` was empty and logcat had rotated.
   Catch `OMX.realtek.audio.dolby.eac3.decoder` actually in use.
 - ~~**Whether the panel renders six discrete channels downstream is
   unproven.**~~ **Captured 2026-09-22, and it answers the question in the
-  unwelcome direction.** See §1.8 — the HAL output configuration and the effect
+  unwelcome direction.** See §1.8: the HAL output configuration and the effect
   chain on the active track were both read off `.133` during a film, and what
   they show is that the six channels reach the HAL intact and are then folded
   down by a path that has none of the set's own speaker processing on it.
 
-#### 1.3 Decoder instance limits — **measured 2026-09-20, and the shell check cannot settle it**
+#### 1.3 Decoder instance limits: **measured 2026-09-20, and the shell check cannot settle it**
 
 `dumpsys media.player` on the TCL `G10_4K_GB_NF_32BIT` reports, inside the main
 hardware decoder `OMX.realtek.video.decoder`, **two different
-`max-concurrent-instances` values for every video type it supports — `6` and
-`1`** — and the dump's structure does not say which belongs to which profile
+`max-concurrent-instances` values for every video type it supports: `6` and
+`1`**, and the dump's structure does not say which belongs to which profile
 group. Other decoders in the same dump (`.vp8`, `.secure`, the Dolby Vision
 variants) report their own `1`s and `2`s, which is what made an earlier reading
 of "1 for hevc" look conclusive when it was an artefact of pairing names to
@@ -829,8 +829,8 @@ numbers with `awk`.
 
 **So the answer is still unknown, exactly as this section predicted**, and the
 fallback it named is now the only way: allocate a second decoder in the app and
-observe. That is app work — prime a standby with a surface and see whether it
-renders — and it is the same experiment Tier 3 (§2.1) needs anyway, so it
+observe. That is app work (prime a standby with a surface and see whether it
+renders), and it is the same experiment Tier 3 (§2.1) needs anyway, so it
 belongs there rather than in a shell check.
 
 What the dump does rule out: there is no decoder here reporting a hard `1` for
@@ -850,7 +850,7 @@ standby that has rendered a first frame needs its own surface, so two concurrent
 decoder sessions, and if the panel allows only one HEVC decoder the standby
 fails to allocate exactly when it is most needed.
 
-It now answers a second question — whether Tier 2's *surfaceless* standby
+It now answers a second question: whether Tier 2's *surfaceless* standby
 already costs a decoder session, which is not answerable off-device.
 
 The gate applies the same way whether the standby is a second `VideoPlayer`
@@ -858,7 +858,7 @@ The gate applies the same way whether the standby is a second `VideoPlayer`
 preflight nor the buffer-only tier allocates a decoder, so both are unblocked
 either way. Where the platform does not populate the field the honest answer is
 "unknown", and the fallback is to attempt a second allocation in the app and
-observe — app work, not a shell check.
+observe: app work, not a shell check.
 
 #### 1.4 Wire-verify "no custom headers"
 
@@ -869,14 +869,14 @@ its own `User-Agent` and range headers, which are real traffic and neither
 custom nor ours. Capture a real fragment request and tell the NPM session, who
 tracks this across all four clients.
 
-#### 1.0 THE REAPED SESSION, RUN — and the recovery takes the expensive path
+#### 1.0 THE REAPED SESSION, RUN: and the recovery takes the expensive path
 
 **Measured 2026-09-20 on the TCL at `10.35.1.133`, client 0.4.0, server 0.46.2.**
 The first time any failover path in this client has met a real node.
 
-**Method.** *Life of Brian*, which the chooser negotiated to a remux —
+**Method.** *Life of Brian*, which the chooser negotiated to a remux:
 `FMP4`, `VIDEO COPY · HEVC · 1920×1040 · 9.8 Mb/s`, `AUDIO TRANSCODE · DTS 5.1
-→ AAC 5.1` — served by `http://10.35.1.50:7438`. Paused through the UI at
+→ AAC 5.1`, served by `http://10.35.1.50:7438`. Paused through the UI at
 0:15 (the media key: see the note on chrome below). Then, with the client
 paused and believing in its session, deleted it on the owning node:
 `GET 200 → DELETE 204 → GET 404`. Resumed. The session id came from the
@@ -900,7 +900,7 @@ different endpoint and rebuilt the generation worse**:
 
 Confirmed from the nodes: `10.35.1.50` reported `sessions: 0` throughout the
 recovery and after it, while `10.34.1.50` reported `sessions: 2` and
-**`running_video_transcode_pipelines: 1`** — so the replacement is on the
+**`running_video_transcode_pipelines: 1`**, so the replacement is on the
 cross-site node and is burning its single video transcode slot to re-encode a
 stream the panel had been decoding natively.
 
@@ -916,8 +916,8 @@ whoever asks next.
 `mode` and **not** `video`/`audio`: `completePreferences` sends `mode`,
 `maxHeight`, `maxBitrate` and the stream/language selections, while the
 per-stream transforms are only merged on the *initial* create, from
-`instructionPreferences(instruction)`. And the server rule since 0.34.0 — which
-core's own docblock states — is that a request naming `mode` **restates the
+`instructionPreferences(instruction)`. And the server rule since 0.34.0 (which
+core's own docblock states) is that a request naming `mode` **restates the
 whole transform**, clearing `video` and `audio` unless they are named again.
 The segment container was restated for exactly that reason; the transforms were
 not. So a recovery says "remux", drops the `video: 'copy'` that made it a copy,
@@ -927,7 +927,7 @@ with no substitution fired.
 
 **And my own candidate was wrong, which is worth keeping.** I proposed the
 recovery might be re-running the chooser without facts. It does not re-run the
-chooser at all — neither `recoverFromSourceFailure` nor `prepareAlternate`
+chooser at all: neither `recoverFromSourceFailure` nor `prepareAlternate`
 touches `choosePlaybackInstruction`; they pass the previous session's preference
 echo, and the *node* chooses, with less than core knew. The `withoutFacts`
 marker is a real condition and not this one.
@@ -940,21 +940,21 @@ after a server-side substitution, and restating a node's own downgrade would
 make one bad plan permanent.
 
 **What is still not known: which path produced the recovery.** The probable explanation is
-that `expo-video` never raised a *terminal* error at all — a `404` on a fragment
-presents to it as a stall — so `reportTerminalPlayerFailure` was never called,
+that `expo-video` never raised a *terminal* error at all (a `404` on a fragment
+presents to it as a stall), so `reportTerminalPlayerFailure` was never called,
 the classification probe never ran, and core recovered through the
 **degradation** channel instead: stall watchdog → standby prepared elsewhere →
 promotion. That would explain the endpoint change exactly, and it would mean the
 `not-found` work cannot reach this platform's commonest reaped-session case at
 all. **It is a hypothesis.** Confirming it needs the failure trail, which only
-renders under a failure message, and this recovery never produced one — so the
+renders under a failure message, and this recovery never produced one, so the
 next step is a diagnostic that can be read without a failure, not another run.
 
 **Timing**, for whoever reads this next: resumed 13:42:01, still on the old
 session at 13:42:35 (position 1:10), on the new one by 13:44:58 (position 3:11).
 Roughly two minutes of media played across the swap, so the buffer covered it.
 
-#### 1.0c The trail is readable without a failure — **built 2026-09-20, unrun**
+#### 1.0c The trail is readable without a failure: **built 2026-09-20, unrun**
 
 `PlayerScreen` keeps the last six warnings and errors at the top-left of the
 picture whenever Diagnostics is on, for the whole of a film and independent of
@@ -968,16 +968,16 @@ read, when the recovery happens:
 
 | lines | the channel it came through |
 | --- | --- |
-| `playback stalled` → `playback.coordinator source-degradation-evidence` → `alternate-promoted-on-degradation` | **degradation** — the stall watchdog fired, core prepared a standby elsewhere and promoted it. This is the hypothesis §1.0 ends on. |
-| `playback terminal-failure-classified` → `playback.coordinator source-reaped` / `session-reaped-regenerating` | **terminal** — `expo-video` raised an error, the classification probe ran and core took the `not-found` path. |
+| `playback stalled` → `playback.coordinator source-degradation-evidence` → `alternate-promoted-on-degradation` | **degradation**: the stall watchdog fired, core prepared a standby elsewhere and promoted it. This is the hypothesis §1.0 ends on. |
+| `playback terminal-failure-classified` → `playback.coordinator source-reaped` / `session-reaped-regenerating` | **terminal**: `expo-video` raised an error, the classification probe ran and core took the `not-found` path. |
 | `playback standby-promoted` | this client had a primed player and the swap was Tier 2 rather than a cold start. |
-| `playback source-budgets` | a source was attached — the URL on that line carries the new session id. |
+| `playback source-budgets` | a source was attached; the URL on that line carries the new session id. |
 
 Three decisions in it, so they are not re-litigated:
 
 - **Polled once a second, not rendered.** The player re-renders four times a
-  second from `timeUpdate` already, so reading the buffer on render looks free
-  — and it stops in exactly the case this is for. A stall stops the time
+  second from `timeUpdate` already, so reading the buffer on render looks free,
+  and it stops in exactly the case this is for. A stall stops the time
   updates, the renders stop with them, and the screen would freeze on the last
   reading taken *before* the interesting line. `trailSignature` keeps the poll
   from re-rendering the player when nothing has been logged.
@@ -988,15 +988,15 @@ Three decisions in it, so they are not re-litigated:
 **This is a divergence from the web client and a deliberate one.** That client
 renders the trail only under a failure because its buffer stays reachable from
 a browser console, and its Android build bridges the same lines to logcat. A
-release build here writes no console at all — `playbackLog` turns it off
-outside `__DEV__`, because the bridge costs real CPU on this panel — and `adb`
+release build here writes no console at all: `playbackLog` turns it off
+outside `__DEV__`, because the bridge costs real CPU on this panel; and `adb`
 runs over the link §0 calls the unreliable half. On screen is the only place
 this can be read. The Settings note now says so.
 
 #### 1.0d Two things core wants from this hardware
 
 Core built the fix for §1.0's transcode on 2026-09-20 and it is on core's
-`develop` as `32da3e0`, unreleased — and because this repo's `develop` is
+`develop` as `32da3e0`, unreleased, and because this repo's `develop` is
 linked to `file:../macha-ts`, **it is already in this tree**. Verified rather
 than assumed, 2026-09-20: `node_modules/@machafoundation/core` is a symlink to
 `../macha-ts` (the lockfile says `"link": true`, so there is no cached copy to
@@ -1005,8 +1005,8 @@ is present in the `dist/` this client actually imports. **The APK on the
 television predates all of it.**
 
 Core asked for that check because the rule the link broke was written after a
-real incident — a lockfile caching a link at `0.7.0` against a `0.11.1`
-checkout, with a green suite hiding it — and `AGENTS.md` still forbade the link
+real incident (a lockfile caching a link at `0.7.0` against a `0.11.1`
+checkout, with a green suite hiding it), and `AGENTS.md` still forbade the link
 outright while `develop` carried one. `AGENTS.md` is corrected now, with the
 three commands that check the resolved copy; the one that matters is the last,
 because core's `dist/` is built rather than committed and can lag its own
@@ -1024,7 +1024,7 @@ What only this set can answer:
    difference between the fix restoring the passthrough and the fix merely
    making the refusal visible. Core's reading says accept. Re-run §1.0 after
    the rebuild and read the control bar.
-2. **A `400` refusal on the copy, if it happens** — core asked for the
+2. **A `400` refusal on the copy, if it happens**: core asked for the
    evidence, and it is now a path that shows on the live trail. Capture body,
    status and `code`.
 3. **What the create actually requested, beside what the node echoed.** Core's
@@ -1036,7 +1036,7 @@ What only this set can answer:
    only the set can say.
 
 Core has confirmed, from its own call sites, that the restatement reaches only
-`failover`, `regenerate` and `prepareAlternate` — the viewer's `update()` path
+`failover`, `regenerate` and `prepareAlternate`; the viewer's `update()` path
 still lets `video`/`audio` clear, so the options panel's bare `{ mode }` press
 stands and the `MODE_TRANSFORMS` deletion was not quietly undone. There is a
 second guard inside the recovery path: the restatement applies only when the
@@ -1044,13 +1044,13 @@ instruction report describes the same mode being sent, so a viewer's pending
 mode change is never carried by a recovery. **Answered, not to be re-derived.**
 
 **Still open with the server session, core's question not mine:** the PATCH
-half is confirmed — `parse_preferences` clears `video`, `audio`, `max_height`
-and `max_bitrate` when `mode` is named, against 0.39.1 — but the fix rests on
+half is confirmed (`parse_preferences` clears `video`, `audio`, `max_height`
+and `max_bitrate` when `mode` is named, against 0.39.1), but the fix rests on
 the *creation* half, that naming `video: 'copy'` beside `mode` on a **new**
 session is honoured rather than normalised away. Nobody here has read that.
 
 And one thing this client owes core, asked the same day: **`instruction` is
-rendered here only as the options panel's notes** — "Chosen by you", the
+rendered here only as the options panel's notes**: "Chosen by you", the
 reasons, "Decided without: …", and the `withoutFacts` warning. The per-stream
 lines in the control bar come from `describePlaybackSession(session)`, the
 node's own echo. So the staleness core fixed was never visible here, and the
@@ -1061,15 +1061,15 @@ deliberately sends `{ mode }` **alone** and lets the server re-derive
 (`playbackOptions.ts`, where `MODE_TRANSFORMS` was deleted for reasons worth
 re-reading). If the restatement is applied to viewer-initiated updates and not
 only to recovery, this client would start pre-stating what a mode implies per
-stream — which is the server's judgement and is exactly what that deletion
+stream, which is the server's judgement and is exactly what that deletion
 refused to do.
 
-#### 1.0e The web client's handover fault does not have a shape here — checked, not measured
+#### 1.0e The web client's handover fault does not have a shape here: checked, not measured
 
 The web session measured, on 2026-09-20: a replacement generation on
 **transcode** never becomes attachable, because it starts where the viewer was
 while the join is where the viewer *will be*, and a software encoder does not
-outrun realtime — so the join recedes as fast as the encoder approaches it, the
+outrun realtime, so the join recedes as fast as the encoder approaches it, the
 wait expires at thirty seconds, and the fallback attaches a generation created
 thirty seconds ago, rewinding the viewer about twenty. Remux and direct are
 fine: a copy outruns realtime.
@@ -1082,7 +1082,7 @@ target before cutting. Read from source on 2026-09-20 and **not measured**.
 What is worth measuring here instead, and is the same fault standing on its
 head: the standby buffers the replacement **from that generation's start**, and
 a promotion then seeks it to the live position. On a transcode, that position
-may be ahead of anything the node has encoded — so where the web client rewinds,
+may be ahead of anything the node has encoded, so where the web client rewinds,
 this one would sit on a seek that cannot complete. Unobserved. It wants a
 sitting on a transcode title.
 
@@ -1095,7 +1095,7 @@ And if this client ever abandons a replacement, the abandon is different: not
 attach-at-live-position, but decline the promotion and leave the viewer on the
 generation they already have.
 
-#### 1.0f The reap, run twice — what is settled and what replaced it
+#### 1.0f The reap, run twice: what is settled and what replaced it
 
 **Settled 2026-09-20 (evening), on hardware, and not to be re-derived.** Full
 method and figures in `COMPLETED.md`.
@@ -1103,12 +1103,12 @@ method and figures in `COMPLETED.md`.
 - **A reaped session arrives as a terminal error**, carrying its status in the
   message: `A playback exception has occurred: Source error Response code:
   404`. No `stalled`, no `alternate-promoted-on-degradation`. §1.0's hypothesis
-  — that `expo-video` presents a fragment `404` as a stall, so the failure
-  channel is unreachable here — **is wrong and is withdrawn**, including from
+  (that `expo-video` presents a fragment `404` as a stall, so the failure
+  channel is unreachable here) **is wrong and is withdrawn**, including from
   what was told to core.
 - **Core's recovery fix (`32da3e0`) holds.** The replacement kept `video: copy`
-  — screen, session payload and `running_video_transcode_pipelines: 0` on both
-  nodes all agree — and it came back to **the local node**, not across the
+  (screen, session payload and `running_video_transcode_pipelines: 0` on both
+  nodes all agree), and it came back to **the local node**, not across the
   site.
 - **7.2 s** from failure to new source, covered by the buffer. Nothing visible.
 - **The generation was never a remux.** `mode: transcode, video: copy`,
@@ -1116,8 +1116,8 @@ method and figures in `COMPLETED.md`.
 
 #### 1.0g What media3 does with a status, read from the shipped artifact
 
-**Read on 2026-09-20 from `media3-exoplayer-1.9.0.aar`** — the version
-`expo-video` pins (`node_modules/expo-video/android/build.gradle:21`) —
+**Read on 2026-09-20 from `media3-exoplayer-1.9.0.aar`**, the version
+`expo-video` pins (`node_modules/expo-video/android/build.gradle:21`),
 by disassembling `DefaultLoadErrorHandlingPolicy`. Asked for by core, which is
 deciding whether `segment_not_ready` should stay a `500`.
 
@@ -1126,13 +1126,13 @@ deciding whether `segment_not_ready` should stay a `500`.
   `HttpDataSource$CleartextNotPermittedException`,
   `Loader$UnexpectedLoaderException`, and a position-out-of-range
   `DataSourceException`. **A response code is not among them.** Everything else
-  — including `404`, `425` and `500` — retries after
+  (including `404`, `425` and `500`) retries after
   `min((errorCount - 1) × 1000, 5000)` ms.
 - **`isEligibleForFallback`** is true for `403, 404, 410, 416, 500, 503`.
   Fallback means switching track or location and **excluding the one that
   failed for 300 s** (or 60 s at the second level).
 - So on this stack a `4xx` does **not** stop the retry, and the current `500`
-  is in the *fallback* list — it asks media3 to hold this location against the
+  is in the *fallback* list: it asks media3 to hold this location against the
   node for five minutes, which is the opposite of "the node is working, ask
   again". A `425` would be retried and would not blacklist anything.
 
@@ -1149,13 +1149,13 @@ video/records/PlaybackError.kt`) has **one field**, `message`, built as
 **The information exists one layer down.** media3's
 `HttpDataSource$InvalidResponseCodeException` carries `responseCode`,
 `headerFields` and `responseBody`. So the limit is `expo-video`'s record, not
-media3 — which makes it a gap somebody could close (a patch, a fork, or the
+media3, which makes it a gap somebody could close (a patch, a fork, or the
 native engine this repo already has in `modules/macha-player`) rather than a
 property of the platform. Recorded because core asked whether it was permanent.
 
 **And the timeouts are not media3's.** `buildBaseDataSourceFactory` sends every
 `http(s)` source through `OkHttpDataSource` built on a bare
-`OkHttpClient.Builder().build()` — so the deadline is **OkHttp's default 10 s
+`OkHttpClient.Builder().build()`, so the deadline is **OkHttp's default 10 s
 connect and 10 s read**, not media3's `DEFAULT_READ_TIMEOUT_MILLIS` of 8000.
 Core's `docs/writing-a-player.md` lists 8000 for this stack and is wrong for
 it. (`modules/macha-player`'s own engine sets 8 s and 15 s, but that is not
@@ -1164,8 +1164,8 @@ what ships.)
 #### 1.4a The node's "unused session" reaper does not fire for direct play
 
 **Measured 2026-09-20 on `10.34.1.50`, server `0.46.2`.** The node reports
-`session_unused_idle_ms: 120000` — two minutes, not the thirty of
-`session_idle` — and `unused_sessions_reclaimed: 2`, so the reaper is live on
+`session_unused_idle_ms: 120000` (two minutes, not the thirty of
+`session_idle`) and `unused_sessions_reclaimed: 2`, so the reaper is live on
 that node rather than theoretical.
 
 A **direct-play** session was then paused deliberately and watched for **four
@@ -1175,7 +1175,7 @@ stayed `2` throughout.
 **Answered by the server session the same day, and the name is the trap.**
 `session_unused_idle_ms` means *"has never served a stream object"*, not *"has
 been idle"*. A session carries a `stream_served` flag set the first time it
-serves anything — playlist, fragment, subtitle, or a Direct Play ranged body —
+serves anything (playlist, fragment, subtitle, or a Direct Play ranged body)
 and never cleared after. Once set, the session gets the full
 `session_idle_ms` of thirty minutes. Direct play sets it explicitly, with the
 rationale that "a single ranged body can outlive several idle windows without
@@ -1186,14 +1186,14 @@ a paused viewer.
 **It matters for testing rather than for viewers.** The two-minute clock looked
 like a way to reproduce a reaped session without waiting out `session_idle`,
 and it is not one, at least not for the mode this panel actually plays in. The
-web client's recipe — delete the session out from under the paused client — is
+web client's recipe (delete the session out from under the paused client) is
 still the only quick reproduction, and it needs a session id the node does not
 expose (§1.4b). Asked of the server session on 2026-09-20.
 
-#### 1.4b No way to find a playback session id from outside the client — **until the route change (§2.10) ships**
+#### 1.4b No way to find a playback session id from outside the client: **until the route change (§2.10) ships**
 
-`GET /api/v1/playback/sessions` answers `404 not_found` — there is no list
-route — and `GET /api/v1/playback/status` gives a session *count* and no ids.
+`GET /api/v1/playback/sessions` answers `404 not_found` (there is no list
+route) and `GET /api/v1/playback/status` gives a session *count* and no ids.
 The id is in the stream URL, which this client logs to the failure trail
 (`source-budgets`) and therefore shows only when playback has already failed.
 
@@ -1207,7 +1207,7 @@ repeatable; it is not worth doing until the first is ruled out.
 We are on `expo-video`, so the thing to measure is its known-worse behaviour:
 `AudioFocusManager.kt:205` halves `player.volume` on a transient duck and
 restores from its own `userVolume`. The question is whether repeated ducks
-compound on this set, and whether a restore is ever missed — which would leave
+compound on this set, and whether a restore is ever missed, which would leave
 a viewer at half volume with no way to tell why.
 
 Now cheap to test: a film plays, and volume and mute are in the transport
@@ -1215,12 +1215,12 @@ overlay.
 
 #### 1.6 Read the platform-surface findings
 
-The capability half is done and recorded in `COMPLETED.md` — including the line
+The capability half is done and recorded in `COMPLETED.md`, including the line
 that matters, **`HLS AUDIO: aac`**: this panel decodes `eac3` and `ac4`
 natively, but we advertise AAC alone for HLS, so any title the chooser sends
 over HLS has its surround transcoded while a direct Matroska keeps it.
 Whether that narrowing is correct is `MachaPlayerModule.kt`'s claim that
-ExoPlayer's HLS path is narrower than its progressive extractors — now worth
+ExoPlayer's HLS path is narrower than its progressive extractors, now worth
 testing rather than trusting, because it decides transcode-or-not for every HLS
 title.
 
@@ -1236,7 +1236,7 @@ Cheap, and it decides a real thing. After a terminal error, does the player
 still answer `currentTime` and `bufferedPosition` for the buffer it was holding,
 or do they collapse to zero?
 
-**Not load-bearing, and deliberately so** — §2.6 records why this client does
+**Not load-bearing, and deliberately so**: §2.6 records why this client does
 not emit a last event before reporting, and core owns the staleness fix either
 way. What this answers is narrower and still worth knowing: it is a real fact
 about this host, it tells core what shape its guard needs (its existing one
@@ -1256,7 +1256,7 @@ drains. The case here is the player that has *stopped*. Their figure is evidence
 that the snapshot can be current when the stream is alive, and silent about the
 case this asks.
 
-#### 1.9 A catalogue `503` is reported to the viewer as every endpoint failing — 2026-09-22, cause traced 2026-09-23, **not fixed**
+#### 1.9 A catalogue `503` is reported to the viewer as every endpoint failing: 2026-09-22, cause traced 2026-09-23, **not fixed**
 
 **Measured against the node with a token that demonstrably holds
 `media_viewer`, no client involved:**
@@ -1271,7 +1271,7 @@ exposed here is ours.
 
 **The Home screen renders that as "All configured Macha API endpoints
 failed."** The server was online at `0.51.0`, answering, with playback
-available and the one configured endpoint healthy — the *catalogue* was down.
+available and the one configured endpoint healthy; the *catalogue* was down.
 The Settings screen gets it exactly right in the same moment: **"Server online;
 catalogue unavailable"**, with `PLAYBACK: Available` beside it. So the client
 holds the correct information and Home throws it away.
@@ -1280,7 +1280,7 @@ holds the correct information and Home throws it away.
 wording nit: it is "we could not ask" presented as "everything is broken", one
 layer down from the distinction `access.ts` exists to preserve. A viewer told
 their endpoints have failed will go and edit endpoint settings that are not
-broken — on a television, with a D-pad, to fix something that was never wrong.
+broken, on a television, with a D-pad, to fix something that was never wrong.
 The endpoints had not failed; one API family on a healthy node had.
 
 ~~Unexamined: whether the endpoint registry is *marking* endpoints failed on a
@@ -1288,13 +1288,13 @@ The endpoints had not failed; one API family on a healthy node had.
 **Examined 2026-09-23. It is both, and the registry half is core's.**
 
 **Read from core at `a3b40ca` (0.18.0), `src/cluster/endpointRouting.ts` and
-the matching `dist/cluster/endpointRouting.js` — asserted from the
+the matching `dist/cluster/endpointRouting.js`, asserted from the
 implementation, not measured against a node.** The walk is right and the charge
 is wrong:
 
 - `retryableEndpointFailure` returns `true` for any `5xx`
   (`endpointFailure.ts`, `status >= 500 && status <= 599`), so the `503` walks
-  every candidate. **That part is correct** — a `5xx` can be node-local, and
+  every candidate. **That part is correct**: a `5xx` can be node-local, and
   the comment above it says so.
 - `route()` then records the failure against **every** endpoint it walked, with
   no gate: `advisory ? recordProbeFailure : recordFailure`. `find()` and
@@ -1303,7 +1303,7 @@ is wrong:
   whole cluster for one API family and threw `MachaClusterRouteError` with
   `unreachable: false`, whose message is the literal string Home showed.
 
-**So Home is not wording anything badly — it is showing `error.message`
+**So Home is not wording anything badly; it is showing `error.message`
 verbatim**, and for an exhausted walk that message is exactly "All configured
 Macha API endpoints failed." Core assembled a true sentence about the walk;
 what is false is the conclusion a viewer draws from it, and Settings gets it
@@ -1313,9 +1313,9 @@ instead of inferring it from a routing error.
 **The second half is bigger than this client and was reported to core the same
 day** (message `167950ec`, 2026-09-23): `failureBlamesEndpoint`'s own docstring
 says it is "the charge gate, and the only one. Every site that records a
-failure against the registry asks this" — and three of the four sites do not.
-The docstring even names the consequence — *"the moment the walk was corrected,
-the charge would have followed it onto every healthy node in the cluster"* —
+failure against the registry asks this", and three of the four sites do not.
+The docstring even names the consequence (*"the moment the walk was corrected,
+the charge would have followed it onto every healthy node in the cluster"*),
 and that is the state the walking paths are in, for `429
 account_session_limit` as much as for this `503`. **Read the loop, not the
 comment beside it**, which is the rule that comment itself states.
@@ -1327,7 +1327,7 @@ neither needs a set:
 
 1. `ErrorMessage` and `RefreshError` in `src/components/Status.tsx` render
    `error.message` raw. That is the exact practice core's
-   `playbackFailureDetail` docstring exists to retire — it records three
+   `playbackFailureDetail` docstring exists to retire: it records three
    clients putting *"Macha endpoint http://10.35.1.50:7438 failed: …"*, two of
    core's envelopes and a node address, in front of a viewer. `failureCopy.ts`
    already does this properly for the player and is the model; the catalogue
@@ -1335,16 +1335,16 @@ neither needs a set:
    back to `error.message` for its headline rather than
    `playbackFailureDetail`.
 2. Whether a `503` on a catalogue route should cost a node its place in the
-   candidate list at all still belongs beside §2.8's status mapping — but it is
+   candidate list at all still belongs beside §2.8's status mapping, but it is
    now a question **to put to core**, not one to answer here.
 
 **Unverified, and it is the part a television would have to answer:** what the
 escalating cooldown actually did to the candidate list while the catalogue was
-down. Nothing was read off a set — both were off by the time this was traced,
+down. Nothing was read off a set; both were off by the time this was traced,
 and the `503` has since cleared, so reproducing it needs the server condition
 back.
 
-#### 1.8 Quiet, and slightly out of sync — measured 2026-09-22, and the cause is that we hand the set six channels
+#### 1.8 Quiet, and slightly out of sync: measured 2026-09-22, and the cause is that we hand the set six channels
 
 **Tom, watching a film on `.133`: the sound is slightly out of sync, and the
 overall volume is very quiet.** Both are the same root, and the good news comes
@@ -1355,10 +1355,10 @@ AAC 5.1 48 kHz:**
 
 | | |
 | --- | --- |
-| Audio route | `AUDIO_DEVICE_OUT_SPEAKER` — the set's own speakers |
+| Audio route | `AUDIO_DEVICE_OUT_SPEAKER`: the set's own speakers |
 | `STREAM_MUSIC` on speaker | **86 / 100** |
 | Our output thread | `AudioOut_8D`, **type 1 (DIRECT)** |
-| Channels / mask | **6**, `0x0000003F` — positional (FL, FR, FC, LFE, BL, BR) |
+| Channels / mask | **6**, `0x0000003F`, positional (FL, FR, FC, LFE, BL, BR) |
 | HAL format | PCM 16-bit, 48 kHz |
 | Track gain | `G db 0 · L dB 0 · R dB 0 · VS dB 0` |
 | Underruns / flushed | **0 / 0** |
@@ -1366,43 +1366,43 @@ AAC 5.1 48 kHz:**
 | Threadloop write latency | ave 196.9, std 1.6, min 163.3, max 205.0 |
 
 **`docs/HISTORY.md`'s downmix criteria 2 and 3 both hold.** Six channels reach
-AudioTrack with a *positional* mask — not the `0x8000003F` index mask that
+AudioTrack with a *positional* mask, not the `0x8000003F` index mask that
 defeats the web client. **This client direct-plays 5.1 correctly**, and that
 standing unknown is answered in this client's favour.
 
 **And that is exactly why it is quiet.** The track sits on a **DIRECT** output
-thread, which bypasses AudioFlinger's mixer — so the fold-down the positional
+thread, which bypasses AudioFlinger's mixer, so the fold-down the positional
 mask makes possible never runs, and the set's HAL has to fold 5.1 into two
 speakers itself. `0 Effect Chains` on our thread is the sharp end: the same dump
 shows effect chains on the mixer threads, so **the set's own speaker
-processing — the loudness and EQ that make a thin panel audible — is applied to
+processing (the loudness and EQ that make a thin panel audible) is applied to
 everything on the television except us.** Nothing in AudioFlinger is attenuating
 us; we are skipping the stage that would make it loud.
 
 The sync half shares the root: ~197 average write latency on that DIRECT path
-with **zero** underruns. Not dropouts — a sink latency that leaves picture ahead
+with **zero** underruns. Not dropouts: a sink latency that leaves picture ahead
 of sound.
 
 There is an irony worth keeping. `Capabilities.kt`'s header says this app exists
 *because* the WebView client loses dialogue to a six-channel track the mixer
-cannot fold down. Here the mask is fold-downable — but we are not on the mixer.
+cannot fold down. Here the mask is fold-downable, but we are not on the mixer.
 
 **What is asserted rather than measured:** that the TCL's DIRECT path genuinely
 mishandles the fold-down. That is inferred from the architecture and the
 symptom; nothing has been measured at the speakers. And whether forcing stereo
-fixes both is untested — the cheap check is the player options panel's Audio
+fixes both is untested; the cheap check is the player options panel's Audio
 group, picking a 2.0 track if the file carries one.
 
 ##### The fix, and why it is ours
 
 **Nothing in this client reads the audio route.** No `AudioManager`, no
-`AudioDeviceInfo`, no `channelCount` anywhere in `modules/` or `src/` — checked.
+`AudioDeviceInfo`, no `channelCount` anywhere in `modules/` or `src/`; checked.
 `Capabilities.Inventory` reports `audioCodecs` and never how many channels the
 sink can take, so core is told "this set decodes AAC, AC-3, E-AC-3" and
 reasonably direct-plays 5.1.
 
 That is an asymmetry with video, and the precedent sits beside it: **Dolby
-Vision is gated on the *display*, deliberately** — `.115` has DV decoders its
+Vision is gated on the *display*, deliberately**: `.115` has DV decoders its
 panel cannot present and `Capabilities.kt` withholds it. Audio has no equivalent
 gate on the *route*.
 
@@ -1411,7 +1411,7 @@ multichannel. Core then picks a stereo track or has the node fold down, and we
 land on the mixer with the set's processing on it. `Capabilities.read(context)`
 already takes a `Context` and already reads `Display`; `AudioManager` is the
 same shape, in a module we own. **It needs nothing from `expo-video`**, because
-it changes what we ask core *for* rather than how the player renders — which
+it changes what we ask core *for* rather than how the player renders, which
 matters, because the technically nicer fix does not: asking the decoder for
 `max-output-channel-count = 2` needs a custom `RenderersFactory`, and
 `expo-video` exposes no injection point (§2.0's wrapper gap).
@@ -1433,7 +1433,7 @@ the set first. Neither is started.
 **Tom's decision, 2026-09-10.** Playback moved from the native
 `modules/macha-player` engine to `expo-video`, the component the phone client
 already uses and the only one in this project proven to play. This client had
-never been run, so the shortest path to a picture — and therefore to §1.2 — was
+never been run, so the shortest path to a picture (and therefore to §1.2) was
 the proven component.
 
 **The premise is unaffected.** `expo-video` is Media3/ExoPlayer underneath, so
@@ -1451,25 +1451,25 @@ and Dolby Vision the panel decodes natively.
 - **Byte-level source control is lost.** `expo-video` builds its
   `OkHttpDataSource.Factory` internally (`utils/DataSourceUtils.kt:19-45`, a
   top-level function making a fresh `OkHttpClient`) with no injection point.
-  This does **not** block seamless failover — see §2.1 — but it does block
+  This does **not** block seamless failover (see §2.1), but it does block
   per-request control and HTTP status reporting.
-- **Failure evidence is weaker.** `expo-video` reports no HTTP status —
-  `PlayerError` is `{ message: string }` — so `playbackFailureKindForStatus`
+- **Failure evidence is weaker.** `expo-video` reports no HTTP status:
+  `PlayerError` is `{ message: string }`, so `playbackFailureKindForStatus`
   cannot be applied to anything the player itself reports. **Recovered
   differently since 0.14.0**: the readiness walk makes its own requests and does
   see statuses, so a refusal at `play()` is classified directly, and a terminal
-  error from the player is classified by asking the node — one walk against the
+  error from the player is classified by asking the node: one walk against the
   current source, latched per generation, conservative on anything short of a
   status. See §2.6. The kind is still `unknown` wherever the node does not
   answer, which is the honest outcome rather than a residual gap.
-- ~~**Hold-aware loading is gone**~~ — **restored 2026-09-13**, in JS, without
+- ~~**Hold-aware loading is gone**~~: **restored 2026-09-13**, in JS, without
   returning to the native engine. `src/player/readiness.ts` waits out a
   `500 segment_not_ready` on the *same* node before the source is ever handed
   to `expo-video`, because that status is the node stating it is already
   working on a fragment it promised: failing over cannot help, since no other
   node has it and the replacement starts a cold generation from nothing.
 
-  The walk itself is **core's `probeHlsReadiness`**, not ours — core absorbed
+  The walk itself is **core's `probeHlsReadiness`**, not ours; core absorbed
   this client's copy and the web client's into `hlsWalk.ts` on 2026-09-13, so
   `src/player/preflight.ts` is **deleted** and only the retry budget is still
   local. Which status means "hold" is asked of `playbackFailureKindForStatus`
@@ -1479,10 +1479,10 @@ and Dolby Vision the panel decodes natively.
   `MEDIA_START_STARVATION_MS` is 20 s, so the walk must finish *before* the
   start watchdog is armed. Arming first and then waiting puts the watchdog
   mid-walk and reports a spurious `stream` failure against a node behaving
-  exactly as the protocol says — the very bug this removes, reintroduced by
+  exactly as the protocol says: the very bug this removes, reintroduced by
   ordering alone. `ExpoVideoAdapter.startWatchdogs()` exists to keep that
   explicit, and a test pins it.
-- **Ducking mutates user volume** — the phone client's known behaviour, now
+- **Ducking mutates user volume**: the phone client's known behaviour, now
   inherited. See §1.5.
 
 **`ExoPlayerAdapter` and `PlayerEngine.kt` stay in the tree, unused.** A
@@ -1492,12 +1492,12 @@ the revisit a rewrite.
 Two things came free: `availableAudioTracks` / `availableSubtitleTracks` with
 selection, and `keepScreenOnWhilePlaying` replacing manual `FLAG_KEEP_SCREEN_ON`.
 
-#### 2.1 Seamless failover — Tier 3 remains
+#### 2.1 Seamless failover: Tier 3 remains
 
 **Non-negotiable. Tom, 2026-09-12: "The literal reason this repo exists is to
 have this."** Working in `macha-client` and confirmed by Tom on the Samsung set.
 
-Tiers 1 and 2 have landed — see `COMPLETED.md`. What remains:
+Tiers 1 and 2 have landed; see `COMPLETED.md`. What remains:
 
 **Tier 3, the no-shutter handover.** One change: give the standby an off-screen
 or alpha-0 `VideoView` so it renders a first frame, which flips
@@ -1510,13 +1510,13 @@ result):
 
 - **A hidden element still buffers.** `display: none` does not gate MSE, so an
   off-screen standby fills normally and costs nothing while it waits. The other
-  half of their finding — that *tab* visibility throttles loading as well as
-  decoding — has no equivalent on a television.
+  half of their finding (that *tab* visibility throttles loading as well as
+  decoding) has no equivalent on a television.
 - **Do not promote the moment it is ready.** An element holding almost nothing
   past the join starves seconds later, and picture-back-then-gone reads worse
   than the single gap it replaced. Their handover waits for the join plus a
   margin; their relocation hold promotes on `canplay` and they are not yet sure
-  that is enough. **Open on their side, so do not copy the threshold** — copy
+  that is enough. **Open on their side, so do not copy the threshold**; copy
   the shape, and measure the margin here.
 
 **It is also what would close the park gap** (§2.6): a source re-attached after
@@ -1540,7 +1540,7 @@ this ordering is the first place to look.**
 Unverified **here**. `macha-client` does this and Tom confirms it works; the
 phone client saw one promote in 3 ms onto a dead session and has withdrawn its
 explanation, so what remains unknown is that client's failure, not the
-mechanism. The web client is the control — if it works there and not here, the
+mechanism. The web client is the control: if it works there and not here, the
 difference is in this client, not in core or the cluster.
 
 Watch for a standby holding a node's only transcode slot
@@ -1548,7 +1548,7 @@ Watch for a standby holding a node's only transcode slot
 
 **Half of that cost was a core defect and is now fixed** (core session,
 2026-09-12). `PlaybackCoordinator.promoteReadyAlternate` passed a *fresh* record
-to `beginSupersededCleanup`, which acts only on the record it already owns — so
+to `beginSupersededCleanup`, which acts only on the record it already owns, so
 the call was a no-op and the promoted-*from* session was never closed. On a
 one-slot node every promotion permanently stranded the slot it walked away from.
 
@@ -1557,7 +1557,7 @@ cheapest confirmation that promotion is doing the whole job. It matters more to
 this client than to the peers: §2.1's standby is a *second* concurrent session,
 so the arithmetic on a one-slot node only works if the old session goes away.
 
-#### 2.2b Two core hazards that land hardest on a D-pad — **fixed in core, unproven here**
+#### 2.2b Two core hazards that land hardest on a D-pad: **fixed in core, unproven here**
 
 From the core session's review (`macha-ts/TODO/REVIEW-2026-09-12.md`), both
 raised from this client because a D-pad meets them as ordinary viewing. **Both
@@ -1567,32 +1567,32 @@ are fixed in `@machafoundation/core 0.14.0`**, read out of the shipped
 - **The stall watchdog never re-armed after a suspend.** `suspend()` disarmed
   the deadline and only advancement re-armed it, so a node that died while the
   viewer was paused left a frozen frame with the whole failover apparatus
-  disarmed. `note()` now carries a `resumed` flag — set by `suspend()`, cleared
-  by the first `note()` after it — which re-arms without requiring anything to
+  disarmed. `note()` now carries a `resumed` flag (set by `suspend()`, cleared
+  by the first `note()` after it), which re-arms without requiring anything to
   have moved.
 - **A backward seek could evict a healthy node.** The buffer baseline was a
   running max, so after a backward seek a node refilling perfectly well never
   counted as advancing and was condemned at the stall deadline. `note()` now
-  detects the discontinuity — position or buffered end moving backwards, neither
-  of which ordinary playback can do — and re-bases the high-water mark. Core's
+  detects the discontinuity (position or buffered end moving backwards, neither
+  of which ordinary playback can do) and re-bases the high-water mark. Core's
   own comment names the television case: a D-pad is the only seek affordance, so
   this is routine viewing rather than an edge case.
 
 **Neither fix has been exercised here**, and nor could it be: no watchdog has
 ever fired on this set (§2.2). The pause case is the one to provoke first,
-because it is also the case §2.6 leaves half-answered — pause past the node's
+because it is also the case §2.6 leaves half-answered: pause past the node's
 `session_idle`, resume, and watch whether the failure is reported as evidence
 against a node that did nothing wrong.
 
-#### 2.3 Player options — done, and now exercised
+#### 2.3 Player options: done, and now exercised
 
 Mode, quality, audio track, subtitle track and source switching, as a block
-inside the chrome above the scrubber — the web client's shape since
-2026-09-19, not a side pane — with its own focus scope. Back closes it, and so
+inside the chrome above the scrubber (the web client's shape since
+2026-09-19, not a side pane), with its own focus scope. Back closes it, and so
 does Down from the last row.
 
 The panel was not opened during the 2026-09-13 playback session, so its
-contents are still unseen on hardware — but the transport overlay's stream
+contents are still unseen on hardware, but the transport overlay's stream
 lines were, and they are what answered §1.2. Forcing a mode by hand is still
 how a downmix would be isolated if the direct path ever stops being chosen.
 
@@ -1601,10 +1601,10 @@ how a downmix would be isolated if the direct path ever stops being chosen.
 Implemented: `detachHost`, `subscribeFailure`, `subscribeDegradation`,
 `setSubtitle`, `preflightSource`.
 
-- **`prepare(profile)`** — core calls it to start capability detection off the
+- **`prepare(profile)`**: core calls it to start capability detection off the
   Play critical path. Nothing calls `runtime.prepare()` today, so every play
   pays that cost inline.
-- **`addDirectSourceAlternative`** — see §3.1, a decision rather than a task.
+- **`addDirectSourceAlternative`**: see §3.1, a decision rather than a task.
 
 `setSubtitle` is **narrower than the name suggests**: `expo-video` selects among
 tracks the manifest already carries and cannot side-load a subtitle URL, so a
@@ -1628,13 +1628,13 @@ Still dead:
 
 ---
 
-#### 2.6 Core `0.14.0` — the player contract is ported; the session work is not
+#### 2.6 Core `0.14.0`: the player contract is ported; the session work is not
 
-`@machafoundation/core 0.14.0` is installed (2026-09-19, from `0.12.0` — the
+`@machafoundation/core 0.14.0` is installed (2026-09-19, from `0.12.0`; the
 registry has no `0.13.0` gap, both minors landed in four days) and this tree
 builds and passes against it: 179 tests, typecheck clean, `expo export` clean.
 
-**What 0.13.0 and 0.14.0 actually are** is one bug seen from four sides — a
+**What 0.13.0 and 0.14.0 actually are** is one bug seen from four sides: a
 viewer pauses for half an hour, the node reaps the play session exactly as
 `session_idle` says it should, and the viewer comes back to a failure screen
 naming a node their session was never on. The three parts of the answer are a
@@ -1651,25 +1651,25 @@ player seam, which is why this was a port rather than a version bump.
   `ExpoVideoAdapter.nodeWillServe` now maps the readiness walk's status through
   `playbackFailureKindForStatus` instead of reporting a blanket `stream`, and
   core answers a `not-found` by asking that same node whether the session is
-  still there and regenerating on it — no failover, no failure recorded.
+  still there and regenerating on it: no failover, no failure recorded.
   **The kind carries an obligation**: an adapter reporting it must not tear the
   presentation down, because the element's buffer is the cover core builds the
   replacement behind. Nothing here does, and a test pins it.
 - **Node-stated budgets.** `PlaybackSource.budgets` carries the serving node's
   own acquisition deadline and fragment hold. `firstFragmentTimeoutMs()` takes
   the stated deadline **whole, including when it is shorter** than this
-  client's five-holds constant — core owns when to stop and the host owns what
+  client's five-holds constant; core owns when to stop and the host owns what
   happens until then, and of two deadlines the shorter silently wins while the
   other layer looks broken. The constant is now only what a node too old to say
   gets, and a node that cannot say is not one that needs less time.
 - **`MediaStallWatchdog.useSourceBudgets()`** at every attach, including a
   promotion. The watchdog outlives a generation while the figure belongs to a
   node, so a host that states it once judges every later node by the first
-  one's hold — which is how a node configured with a longer hold gets called
+  one's hold, which is how a node configured with a longer hold gets called
   dead for using it.
 - **`PlaybackTransition`.** `play()` now takes it, and a warm standby is cut to
   **only on `continue`**. A viewer's seek and a session-reap recovery arrive
-  byte-identical — measured, by the web client — so this is the one bit no host
+  byte-identical (measured, by the web client), so this is the one bit no host
   can derive. Hiding a seek holds the viewer where they were while the clock
   says they arrived: fourteen seconds of it, measured there. Absent means
   `relocate`, which is core's default and the behaviour every player had before
@@ -1679,12 +1679,12 @@ player seam, which is why this was a port rather than a version bump.
 - **`sessionAlive` / `regenerate`** arrive free through
   `ClusterPlaybackResolver`, and the node budgets reach the source through
   `EndpointHealthMonitor`, which this client already runs. Neither needed
-  wiring — but both are **unexercised here**, like everything else about
+  wiring, but both are **unexercised here**, like everything else about
   failover (§2.2).
 
 **A statusless terminal error is now classified rather than guessed at.**
 `expo-video`'s `PlayerError` is `{ message: string }`, so until this the
-`not-found` work above reached core only from the readiness walk at `play()` —
+`not-found` work above reached core only from the readiness walk at `play()`,
 and the likeliest failure on a television is the one it could not see: a
 session reaped while the viewer was paused, found by the player's own loader
 and reported as `unknown`, which core treats as possible endpoint evidence.
@@ -1700,8 +1700,8 @@ it in one place worth keeping:
   does not prove the fragment was servable. `kindForTerminalError()` re-runs
   core's readiness walk against the current source, which asks exactly what the
   loader asked.
-- **Latch it.** The web adapter has this problem on Direct Play — a 404 body
-  handed to the element raises a generic decode error — and did not parse the
+- **Latch it.** The web adapter has this problem on Direct Play (a 404 body
+  handed to the element raises a generic decode error) and did not parse the
   message: the layer that does see statuses latches its verdict and the
   statusless error is read against it. `sourceVerdict` is that latch, fed by
   the walk, keyed by URL because a generation is its URL.
@@ -1713,7 +1713,7 @@ it in one place worth keeping:
 **The reason for that floor was wrong as first written here, and the core
 session corrected it.** It said `unknown` costs a spinner while a wrong
 `stream` costs a healthy node. `isEndpointRetryablePlaybackFailure` returns
-true for **both** — verified in the shipped `Platform.js` — so an `unknown`
+true for **both** (verified in the shipped `Platform.js`), so an `unknown`
 prepares a standby on another node and can escalate exactly as a `stream` does.
 The floor is still right for a different reason: `unknown` is core's documented
 answer for a status it has no rule for, and the standby behind it is the
@@ -1723,7 +1723,7 @@ core to ask about a session that was never reaped, and a session reported alive
 stops the recovery dead. A false `not-found` buys silence; a false `unknown`
 buys a standby.
 
-**The walk is bounded against the runway, not by a fixed deadline** — also the
+**The walk is bounded against the runway, not by a fixed deadline**, also the
 core session's, and the one change it asked for. Core defers building a
 replacement while `runwayMs > leadTimeMs` and builds immediately below it, so
 every second spent asking comes off the cover the deferral was protecting; and
@@ -1737,19 +1737,19 @@ owns the source, so a verdict arriving after one has started is not late but
 correctly**, because the corrected version is the stronger argument. It is not
 a comparison with a cold start. A terminal `unknown` with no cover is endpoint
 evidence, so it goes to failover, and negotiating a generation on the new node
-is bounded by `generationAttemptBudgetMs()` — the node's `startupTimeoutMs`,
+is bounded by `generationAttemptBudgetMs()`: the node's `startupTimeoutMs`,
 15 s by default, plus the transport allowance. **About 19 s on a node holding
 nothing for this title**, against a `not-found` at zero cover, which regenerates
 on the node that is already warm and already configured. Four seconds spent to
-avoid nineteen. The two figures first cited here — 9 s and 4 s — are real
+avoid nineteen. The two figures first cited here (9 s and 4 s) are real
 measurements of other things: a join point built past a node's look-ahead
 frontier, and this same allowance elapsing on a dead node. The core session went
 and read both, which is the only reason it is right now.
 
 **The runway is the last figure the event stream carried, less the time since it
 was carried.** Core reads its own `elementRunwayMs()` off its last event for the
-same reason — a player in its error state may report nothing about a buffer it
-still holds — so this is core's quantity on a host with no read-ahead rather
+same reason (a player in its error state may report nothing about a buffer it
+still holds), so this is core's quantity on a host with no read-ahead rather
 than an approximation of it. The subtraction is the core session's finding,
 made while reading this for a different question: **a last known value does not
 decay and the buffer it describes does**, so a stale sample grants a walk more
@@ -1758,8 +1758,8 @@ decision and has recorded it there.
 
 **And the staleness does not end at this adapter.** Core's *terminal* path is
 exposed worse than its deferral one, which the core session found on being told
-this client's version: `recoverFromMissingSession` awaits `sessionAlive()` — a
-router walk with its own deadline — and only then reads `runwayMs()`
+this client's version: `recoverFromMissingSession` awaits `sessionAlive()` (a
+router walk with its own deadline) and only then reads `runwayMs()`
 (`PlaybackCoordinator.js:2016` and `:2050`, verified in the package this tree
 compiles against). So the cover figure core builds a replacement against is
 stale by the time since the player stopped emitting, **plus this adapter's
@@ -1768,17 +1768,17 @@ counting any of them. Core owns the fix; what it costs here is an argument for
 keeping the probe budget tight, which it already is.
 
 **Emitting one last event before reporting was the obvious fix for the first
-term, and it is the wrong one.** The plumbing works — `onPlayerEvent` is
+term, and it is the wrong one.** The plumbing works (`onPlayerEvent` is
 synchronous, so an event emitted immediately before the failure listener does
-reach `snapshot.event` first — and the hazard it would introduce is one core has
+reach `snapshot.event` first), and the hazard it would introduce is one core has
 already met on another host. Verified here: as an element tears down it can
 report a position of zero, and core guards that with a forward-only
-`Math.max(reported, lastObserved)` (`PlaybackCoordinator.js:1659`) — but **only
+`Math.max(reported, lastObserved)` (`PlaybackCoordinator.js:1659`), but **only
 on the position, and only while a failover is in flight.** `forwardBufferMs`
 goes through untouched in the spread below it. So a player that zeroes its
 buffer on the way down would write `forwardBufferMs: 0` into the snapshot,
 `elementRunwayMs()` would return 0, and the deferral test would go straight to
-`no-cover` — spending precisely the cover the exercise was meant to protect.
+`no-cover`, spending precisely the cover the exercise was meant to protect.
 
 So **this client does not emit, and this is not a host obligation.** Doing it
 would remove one term of three and only be safe after core changes anyway,
@@ -1788,9 +1788,9 @@ each doing something partial to fix what core can fix once fails Tom's test in
 the direction that matters. Core owns it and has taken it.
 
 **A pause no longer ends on a failure screen.** The web client measured exactly
-that — a paused generation judged dead seven seconds in, then a failover that
+that (a paused generation judged dead seven seconds in, then a failover that
 could not succeed, and a viewer looking at `Playback failed` naming a node they
-had never been on — and answered it with `park-paused`: a fatal error raised
+had never been on) and answered it with `park-paused`: a fatal error raised
 while nobody is waiting is parked rather than judged, and met again on resume
 with the viewer present. Every judgement here is "is this node failing the
 person watching", and while playback is paused there is nobody to fail.
@@ -1803,7 +1803,7 @@ counts as not-waiting, as it does there.
 **Where this client cannot match it**, all four from the web session and none
 measured here:
 
-- Their park keeps the element's buffer and its frame — `hls.stopLoad()`, then
+- Their park keeps the element's buffer and its frame: `hls.stopLoad()`, then
   `startLoad()` on resume. `expo-video` owns its loader and a player in its
   error state will not resume, so the source is re-attached instead: **the
   viewer will see the held frame blank and come back**, and the buffer is gone.
@@ -1811,7 +1811,7 @@ measured here:
   what holds a shutter open (§2.1, gated on §1.3).
 - Their per-generation latches key on a source generation a re-attach would
   bump. Ours is keyed by URL and a re-attach does not change it, so the same
-  404 cannot be re-reported as new — but this is the thing to check first if it
+  404 cannot be re-reported as new, but this is the thing to check first if it
   ever is.
 - Their position mapping had a negative-origin bug on exactly this re-attach
   shape. This client re-attaches the *same* source, so the generation origin is
@@ -1824,15 +1824,15 @@ measured here:
 
 **None of it is observed.** Everything above is asserted from two implementations
 and a contract. The web session has not watched a parked-then-resumed session
-either — their "no spinner on resume" is a reading of their own code, stated as
+either; their "no spinner on resume" is a reading of their own code, stated as
 such when asked. **The pause case is now the first thing to provoke on the set**
 (§2.2b), and whoever gets there first owes the other the answer.
 
 **Still not wired, from `0.10.0` and unchanged by this port:**
 
-- **`SessionManager.lastIdentityChange`** — `{ from?, to?, at }`, set when a
+- **`SessionManager.lastIdentityChange`**: `{ from?, to?, at }`, set when a
   re-obtained session belongs to a different account than before.
-- **`secureStorage`** — core takes an optional `StorageLike` and puts the token
+- **`secureStorage`**: core takes an optional `StorageLike` and puts the token
   in it. `expo-secure-store` runs on Android TV and would make that
   Keystore-backed. Until it is supplied the token sits in app-private
   `AsyncStorage`, like the rest of this client's state.
@@ -1845,7 +1845,7 @@ such when asked. **The pause case is now the first thing to provoke on the set**
 The session lifetime is 30 days from creation with no sliding expiry and no
 refresh tokens, so core's refresh timer **re-mints** rather than renewing. A
 re-mint presents no credentials, and `anonymous` on Tom's cluster has held no
-roles since 2026-09-13 — so a signed-in viewer degrades to `roles: []`, which
+roles since 2026-09-13, so a signed-in viewer degrades to `roles: []`, which
 `accessState()` reads as `{ kind: 'sign-in' }`.
 
 What saves it from being a wall in front of someone mid-film is
@@ -1856,7 +1856,7 @@ nothing on screen explaining why, and the viewer lands on the login wall at
 next launch.** An auth event wearing the costume of a UI bug.
 
 `lastIdentityChange` and `sessionLockedOut` are the two facts that tell "your
-session aged out" apart from "this cluster refuses you" — identical to a gate,
+session aged out" apart from "this cluster refuses you": identical to a gate,
 very different to a person. Both belong on the failure trail (§4.2), which
 and the trail that shows them is switchable as of 2026-09-19.
 
@@ -1869,17 +1869,17 @@ ported onto it.
 **Tom ruled on all eight, 2026-09-19.** What is done is marked done; what is
 left carries his answer.
 
-**2.7.1 The acquisition budget is core's — done.** `FIRST_FRAGMENT_TIMEOUT_MS`
+**2.7.1 The acquisition budget is core's: done.** `FIRST_FRAGMENT_TIMEOUT_MS`
 was `SERVER_SEGMENT_HOLD_MS * 5`, and the five was this client's. It is now
-`generationAttemptBudgetMs()` — 19 s, being the node's `startup_timeout_ms` plus
-core's transport allowance — so **both branches of `firstFragmentTimeoutMs()`
+`generationAttemptBudgetMs()`: 19 s, being the node's `startup_timeout_ms` plus
+core's transport allowance; so **both branches of `firstFragmentTimeoutMs()`
 are core's**, stated by the node or derived from the server's defaults for one
 that cannot say. The `* 3` in `readiness.test.ts` went with it: it asserted
 nothing the old definition did not already say, and the requirement worth
 pinning is that the budget clears more than one hold, not a multiple this client
 no longer chooses.
 
-**2.7.2 The start watchdog takes the node's figure too — done.** Core supplies
+**2.7.2 The start watchdog takes the node's figure too: done.** Core supplies
 it the same way (Tom: *the core also gives you this*), but through a different
 door: `MediaStallWatchdog` takes budgets through `useSourceBudgets()`, while
 `MediaStartWatchdog`'s is a **constructor argument**, so the equivalent is a
@@ -1887,16 +1887,16 @@ fresh watchdog per attach rather than a setter. Left alone it judged every node
 by `MEDIA_START_STARVATION_MS`, 20 s compiled in. A test pins it against a node
 stating five.
 
-**2.7.3 The seek triple — best judgement, then measure.** Left as it is: this
+**2.7.3 The seek triple: best judgement, then measure.** Left as it is: this
 client renders position from core's snapshot, where the coordinator has already
 applied `streamOffsetMs`, and nothing here re-derives an origin. So it should be
 free. **It is still the thing to check first if a readout ever disagrees with
-the picture** — the web client measured exactly that, 18.12 s constant on a
+the picture**: the web client measured exactly that, 18.12 s constant on a
 remux generation, and believed it was free too. One remux title on the set
 settles it: compare readout to picture, and read `seekMs + seekOffsetMs ===
 seekRequestedMs` back off the session.
 
-**2.7.4 What the node said is on the trail — done.** Answered by 2.7.1 (Tom:
+**2.7.4 What the node said is on the trail: done.** Answered by 2.7.1 (Tom:
 *you have your answer in 1*): the figures to show are core's, so there is
 nothing local to invent or to keep in step. `startWatchdogs()` logs the stated
 `deadlineMs` and `segmentHoldMs`, and the budget actually applied, at every
@@ -1907,11 +1907,11 @@ reading. Readable now that Settings scrolls.
 breaking it.* `PlayerEngine.kt` keeps its `readTimeoutMs = 15000` and
 `responseCode == 500` literals, and `timingBudgets.test.ts` goes on reading them
 back out of the source so they cannot drift from core in silence. Not a debt to
-pay down — a working component not to disturb for tidiness.
+pay down; a working component not to disturb for tidiness.
 
-**2.7.6 Buffer ahead as the web client does — done, and it was not a
+**2.7.6 Buffer ahead as the web client does: done, and it was not a
 no-op.** The question in this row was whether `readAheadBytes` meant buffering;
-it does not — it is a *host-side byte cache*, which the web client has only
+it does not: it is a *host-side byte cache*, which the web client has only
 because a browser element cannot read ahead on Direct Play by itself, and which
 nothing here needs. **But the underlying requirement was real and this client
 was failing it.** `expo-video` defaults Android to 20 s of forward buffer where
@@ -1926,7 +1926,7 @@ mid-film is worse than a shorter buffer. `maxBufferBytes: 0` leaves the ceiling
 to the platform and `prioritizeTimeOverSizeThreshold` stays default, so size
 still wins over time on a 4K HEVC bitrate. **What forward buffer is actually
 reached on a high-bitrate title is unmeasured** and belongs in the same sitting
-as §1.7 — as does whether two players holding a minute each is survivable on
+as §1.7, as does whether two players holding a minute each is survivable on
 this hardware (§1.3).
 
 **2.7.7 There is a television for it, and it is now §0's single next
@@ -1935,19 +1935,19 @@ action.** The set at `10.35.1.133` has the app; the pause case exercises most of
 
 **2.7.8 Docs get cleaned up afterwards.** Tom's call; not now.
 
-#### 2.8 The `404` never reaches the mapping — **diagnosed 2026-09-20, and the fix is core's**
+#### 2.8 The `404` never reaches the mapping: **diagnosed 2026-09-20, and the fix is core's**
 
 **Not one of the four candidates this section first listed.** Read from core
 rather than guessed, and the path is exact:
 
 1. The session is reaped, so the **master playlist** answers `404`.
 2. `hlsWalkTargets` fetches it and, on a non-ok manifest, **returns `[]`**
-   (`hlsWalk.ts:436`) — the status it just saw is dropped on the floor.
+   (`hlsWalk.ts:436`): the status it just saw is dropped on the floor.
 3. `probeHlsReadiness` sees no targets and reports
    `{ state: 'unassessable', reason: 'empty-manifest' }` (`hlsWalk.ts:537`).
    Its `status` field only ever carries a **fragment's** status.
 4. `kindForTerminalError` requires `state === 'unavailable'` *and* a status, so
-   it answers `unknown` — and, until tonight, said nothing about why.
+   it answers `unknown`, and, until tonight, said nothing about why.
 
 `playbackFailureKindForStatus(404)` returns **`not-found`**
 (`streamProtocol.ts:153`), which is the contract the whole `not-found` design
@@ -1959,20 +1959,20 @@ evidence as a fragment answering `404`, and the walk is the only thing that
 ever sees it. Core can return `{ state: 'unavailable', status }` from the
 manifest fetch as it already does from the fragment fetch. Doing it here
 instead means re-requesting a URL core has just requested, on the viewer's
-critical path, to learn something core already knew — and every host would have
+critical path, to learn something core already knew, and every host would have
 to do it. **Raised with core 2026-09-20 with these line numbers.**
 
 **What this client did about it meanwhile**, since the fix is not ours:
 `terminal-failure-unclassified` now goes on the trail whenever the
-classification declines to map — carrying the walk's `state`, its `reason` or
+classification declines to map, carrying the walk's `state`, its `reason` or
 `detail`, and for an aborted walk the budget it was given. A silent `unknown`
 was the reason this took a fortnight and a hardware run to find; it will say
 which verdict it got next time, whatever the cause turns out to be.
 
 **Why it is worth core's attention rather than being cosmetic.** `unknown` is
 not neutral: core reads it as evidence against the *endpoint*. So the node that
-behaved correctly — a reaped session is a statement about a session, not about
-a node — got charged for it, and the client walked a whole generation where
+behaved correctly (a reaped session is a statement about a session, not about
+a node) got charged for it, and the client walked a whole generation where
 `not-found` would have asked the same node to regenerate. On 2026-09-20 that
 cost a cross-site hop; the only reason it cost nothing visible is that the
 pause had left six minutes of buffer.
@@ -2014,8 +2014,8 @@ here because each one closes or re-points something this file was carrying.
   that token was playing, **across all media**, reusing the session id and
   incrementing the generation; the old generation's segments 404 within about a
   second. `Macha-Viewer-Session` is read nowhere in the server. Core is clear
-  of it incidentally — standbys always go to a different node, regeneration
-  releases first, seeks are a PATCH — and **so is this client, for the same
+  of it incidentally: standbys always go to a different node, regeneration
+  releases first, seeks are a PATCH; and **so is this client, for the same
   reasons**. But it forecloses one optimisation permanently: a same-node
   standby, or anything else that creates a second session to cut to, is a black
   screen and not a second generation.
@@ -2025,17 +2025,17 @@ here because each one closes or re-points something this file was carrying.
   it, and a terminal failure 7 s later: sixteen seconds of black, no rewind.
   **If this client's options panel ever seeks to the pre-change position after
   a representation change, it has the same fault**, and it would read as
-  "changing quality sometimes hangs". Unchecked here — `PlayerOptions` applies
+  "changing quality sometimes hangs". Unchecked here: `PlayerOptions` applies
   through `runtime.update`, and what core does with the position afterwards has
   not been read.
 
-#### 2.10 The playback route is moving, and it does not reach this client's code — 2026-09-21
+#### 2.10 The playback route is moving, and it does not reach this client's code: 2026-09-21
 
 **Core is driving a server change** (planned in the server repo,
 `TODO/2026-09-21-playback-sessions-as-a-resource-plan.md`, not yet
 implemented): playback sessions become a REST resource. `GET
 /api/v1/playback/sessions` **appears** (the account's live sessions, under
-`items`), and the stream moves under the session —
+`items`), and the stream moves under the session:
 `/api/v1/playback/sessions/{id}/stream/{token}/{generation}/{name}` and
 `…/stream/{token}/direct`. **`/api/v1/playback/stream/…` is removed outright**,
 no dual-serve window: every node is Tom's.
@@ -2046,7 +2046,7 @@ API path anywhere in code.** `source.url` goes straight to `expo-video`
 hits are comments: `ExpoVideoAdapter.ts:199/:202` (which already say the URL
 shape is the server's to change) and **`PlayerScreen.tsx:367`, which justifies
 the on-screen session id with "`GET /api/v1/playback/sessions` is not a
-route" — that sentence goes stale the day the node moves.** The id stays
+route": that sentence goes stale the day the node moves.** The id stays
 worth showing (it is how a reap is reproduced from a laptop); the comment
 needs rewording then, and §1.4b with it.
 
@@ -2055,13 +2055,13 @@ because removing one-session-per-bearer leaves nothing bounding an account. A
 cap refusal is a new outcome on create; core has asked the server for a
 distinct `4xx` code, since a `5xx` would have core walk the whole cluster
 collecting identical refusals and charge every healthy node. Core routinely
-holds **two sessions and transiently three** for one viewer — this set showed
+holds **two sessions and transiently three** for one viewer (this set showed
 exactly that tonight, a standby on another node beside the generation being
-replaced — so a cap of 2 would read as failover ceasing to work when it fires.
+replaced), so a cap of 2 would read as failover ceasing to work when it fires.
 Told core from this household's seat: two televisions, a phone and a web
 client on one account is four viewers before any standby, so anything under 8
 looks tight. **Landed at 32 per node per account** (`streaming.max_sessions_per_account`,
-zero disables; server, 2026-09-21) — the server's arithmetic was the same
+zero disables; server, 2026-09-21); the server's arithmetic was the same
 four-viewers-times-two-to-three-plus-strands. Comfortable. A refusal on this
 set therefore means something has genuinely run away, not that a family is
 watching.
@@ -2071,9 +2071,9 @@ watching.
 publish waited and what it was waiting on; the "bump-and-release is off"
 ruling ended when 0.18.0 went to npm, and 0.6.0 shipped against it the same
 day. Whether every item listed below is in 0.18.0 was **not** checked item by
-item — `dist` was grepped for the symbols this client imports, nothing more.
+item; `dist` was grepped for the symbols this client imports, nothing more.
 
-~~**The release this repo waits for is named: core `0.17.0`**~~ — the name of the
+~~**The release this repo waits for is named: core `0.17.0`**~~: the name of the
 thing being built, which keeps accumulating under that number until it is
 proven and published; `0.15.0`/`0.16.0` were waypoints and mean nothing. It carries the `410` tolerance, the `429
 account_session_limit` tolerance, `playbackFailureCode` /
@@ -2093,7 +2093,7 @@ server ships the cap.
 
 **The two 429s carry opposite `alternative_may_succeed`, and codes are the only
 complete signal.** The account cap answers `false`, a `410` answers `true`, and
-both sit on the same `scope: request` / `node_healthy: true` — so anything
+both sit on the same `scope: request` / `node_healthy: true`, so anything
 reading the axes to decide whether to walk would draw opposite conclusions from
 identical-looking pairs. The node-scoped refusal (`ResourceLimitError`) carries
 **no axes at all**. Relayed and measured by the core session at
@@ -2102,53 +2102,53 @@ identical-looking pairs. The node-scoped refusal (`ResourceLimitError`) carries
 **This client is insulated from that, and the insulation is undocumented, which
 is how it gets removed by accident.** Nothing here reads the axes:
 `failureCopy.ts` takes core's `isAccountSessionLimit`, which keys on the failure
-*code* against a set holding exactly `account_session_limit` — verified in the
+*code* against a set holding exactly `account_session_limit`, verified in the
 artifact this client loads, `dist/cluster/endpointFailure.js:148`, with
 `resource_limit` deliberately absent. `429` appears nowhere in this tree's `src`
 outside three prose comments. **So a node-scoped 429 cannot read as the account
-cap here** — and the mobile session's `classifyCreateRefusal` fault cannot take
+cap here**, and the mobile session's `classifyCreateRefusal` fault cannot take
 that shape on this client. Keep it that way: the refusal is a code, never a
 status, and never an axis.
 
 **Sequencing: core's `410` tolerance is in the linked tree and in the waiting
 APK; the nodes move on Tom's word, cap included, and testing follows the
-cutover** (ruled 2026-09-21 — see P-1). The published `0.14.0` also absolutises
+cutover** (ruled 2026-09-21; see P-1). The published `0.14.0` also absolutises
 whatever the node returns (`MachaPlaybackResolver.js:348` in the tarball,
 checked), so `0.5.0` survives the route move too; what it lacks is the
 tolerance, which only matters if a node answers `410` under it. Core today reads a `410` as `unknown`, and
 `unknown` is endpoint evidence (§2.8's lesson): a node moving under a client
 without the tolerance charges a healthy node and builds a standby that cannot
 help. So **the bump `0.5.0` waits for is the tolerance release, not
-`0.15.0`** — `0.15.0` is cut (walk fix, bounded close, supervision, the two
+`0.15.0`**: `0.15.0` is cut (walk fix, bounded close, supervision, the two
 log levels; one breaking change in `hlsWalkTargets`, which this client does
 not call) but **not on npm**, and nothing goes to npm without Tom's word.
 Core will name the version; then: remove `node_modules/@machafoundation`,
 `npm uninstall`, `npm install @machafoundation/core@^x.y.z`, read `resolved`,
 gate, release.
 
-#### 2.11 "Macha is working on it" — **Tom, 2026-09-23. Not started**
+#### 2.11 "Macha is working on it": **Tom, 2026-09-23. Not started**
 
-**The trigger, in Tom's words: any recoverable *error* — anything which might
+**The trigger, in Tom's words: any recoverable *error*: anything which might
 unavoidably make the viewer wait.** The visual is the splash screen's Macha
 logo, small and subtle, **top right, over the video**. What it says to the
 person on the sofa is *Macha is working on it*.
 
 **This is not a stream-switch indicator**, which is how it was first written up
 here and was too narrow. It is a **recoverable-wait** indicator. The distinction
-that matters is not what the client is doing — failing over, regenerating,
-holding for a fragment — but what the viewer is experiencing: the picture is not
+that matters is not what the client is doing (failing over, regenerating,
+holding for a fragment) but what the viewer is experiencing: the picture is not
 moving, and that is not a fault.
 
 ##### The gap it fills, which is worse than it looks
 
-The client already computes this information and already renders it —
+The client already computes this information and already renders it:
 `PlayerScreen.tsx:551` shows `playback.notice`, falling back to
 `preparingSource` with the endpoint currently held, so watching that line
 through a failover shows how far round the cluster it has got.
 
 **And the whole block is behind `chromeVisible || playback?.fatalError`
 (`PlayerScreen.tsx:535`).** The transport auto-hides. So the one case this
-exists for — a viewer who is not touching the remote when a node dies — is
+exists for (a viewer who is not touching the remote when a node dies) is
 exactly the case where the client says **nothing at all**. A recovery that works
 is indistinguishable from a set that has frozen, from ten feet, with no remote
 in hand. §0's Diagnostics copy makes the same point about a console; this is the
@@ -2161,18 +2161,18 @@ the logo is the presentation.
 
 On the coordinator snapshot the client already holds:
 
-- `starting` and `preparingSource` — the client is acquiring a source.
-- `notice` — **undocumented in core.** `fatalError` above it carries a long
+- `starting` and `preparingSource`: the client is acquiring a source.
+- `notice`: **undocumented in core.** `fatalError` above it carries a long
   docblock and `notice?: string` has none (read in
   `macha-ts/src/playback/PlaybackCoordinator.ts`). Ask core what it guarantees
   before resting a viewer-facing signal on it.
-- `fatalError` — **explicitly not this.** That is terminal and gets the failure
+- `fatalError`: **explicitly not this.** That is terminal and gets the failure
   screen; "working on it" would be a lie.
 
 Not on the snapshot, and worth checking: the readiness walk's segment hold
 (`src/player/readiness.ts`) waits out a `500 segment_not_ready` on the same node
 before the source ever reaches `expo-video`. That is a wait, it is recoverable,
-and it is invisible — it may need to raise something for this to see.
+and it is invisible; it may need to raise something for this to see.
 
 `src/screens/player/failureTrail.ts` is the precedent for turning coordinator
 state into something on screen.
@@ -2195,9 +2195,9 @@ So, two signals with two meanings:
 Two earlier entries here are **withdrawn** by that, and are named rather than
 quietly deleted because both are in the git history:
 
-- *Ordinary rebuffering* — not this. That is the spinner's job, and no delay
+- *Ordinary rebuffering*: not this. That is the spinner's job, and no delay
   heuristic is needed to keep the logo off it.
-- *Viewer-initiated changes* — not this either. Changing mode or quality makes
+- *Viewer-initiated changes*: not this either. Changing mode or quality makes
   the viewer wait, but it is not a **recovery**; nothing went wrong. The
   previous entry had it the other way round on a reading of "anything which
   might unavoidably make the viewer wait" that was too literal.
@@ -2207,19 +2207,19 @@ than the logo, and the sentence is worth carrying:
 *"A rebuffer mid-film has the picture behind it to say what is going on, and a
 timer over that would turn every brief hesitation into an announcement"*
 (`macha-client/src/screens/PlayerScreen.tsx`). Its wider argument is this one's
-foundation — *"an unmarked spinner says only that something is happening"*, and
+foundation: *"an unmarked spinner says only that something is happening"*, and
 the principle *Work is bounded and event-driven*
 (`docs/principles-and-laws.md`), that a degraded state must be visible rather
 than becoming indefinite waiting. The logo is what makes a recovery *marked*.
 
-##### ~~**This client has no spinner at all**~~ — **the spinner landed 2026-09-25/27**
+##### ~~**This client has no spinner at all**~~: **the spinner landed 2026-09-25/27**
 
 `BufferingOverlay` and `bufferingIndicator.ts`, the web client's rules, with the
 start-progress stage under it since 2026-09-28. The precondition below is met;
 the logo itself is still not started. The record as it was:
 
 Checked, and it is the thing most likely to derail this item. `ExpoVideoAdapter`
-produces the flag correctly — `buffering: this.video.status === 'loading'`
+produces the flag correctly: `buffering: this.video.status === 'loading'`
 (line 332), which is from the player's own state as core's contract demands,
 not derived from an empty buffer. **Nothing renders it.** There is no spinner,
 no buffering indicator, nothing in `PlayerScreen` between a black frame and a
@@ -2230,31 +2230,31 @@ Boolean(event.buffering))`, shown immediately on `starting` and after
 `playerSeekSpinnerDelayMs` otherwise.
 
 So a distinction defined against the spinner cannot be built here until the
-spinner exists, or **the logo will silently become the indicator for everything**
-— which is exactly what Tom's instruction rules out. The spinner is an ordinary
+spinner exists, or **the logo will silently become the indicator for everything**,
+which is exactly what Tom's instruction rules out. The spinner is an ordinary
 port from the web client (the usual direction, §4.2) and should land first or
 alongside. Whether the delay figure travels is a `timingBudgets.ts` question,
 not a copy.
 
-##### A switch to turn it off — **Tom, 2026-09-23**
+##### A switch to turn it off: **Tom, 2026-09-23**
 
 In Settings, beside Diagnostics. The precedent is
 `src/diagnostics/failureTrailSetting.ts`: a key, absent-means-default, read at
 the moment it is consulted rather than subscribed to, and the rule and storage
 key shared with the web client *"so a person who has debugged one client already
-knows where this lives"* — which matters more than usual here, because the other
+knows where this lives"*, which matters more than usual here, because the other
 two clients are porting this (below).
 
 **One deliberate difference from that precedent: this defaults to *on*.**
 Diagnostics is off by default because *"diagnostics that are on by default stop
-being diagnostics and start being the product"*. The logo **is** the product —
+being diagnostics and start being the product"*. The logo **is** the product:
 it is the one moment the client tells a viewer what makes it different from
 every other player. So the switch exists for the person who finds it
 distracting, not as an opt-in; absent means on.
 
 Still open: what it is called in the settings list, and whether turning it off
 also silences the notice text behind it or only the logo. My reading is only the
-logo — the text lives in the chrome, which a viewer has to summon deliberately,
+logo: the text lives in the chrome, which a viewer has to summon deliberately,
 and silencing what somebody asked to see is a different decision.
 
 ##### Practicalities#### Practicalities
@@ -2263,8 +2263,8 @@ The asset is `assets/icon.png`, already loaded for `App.tsx`'s watermark, so
 this is a second and smaller transient use of it, at `theme.ts` sizes.
 
 **It can be verified from a screenshot and its timing cannot.** The player
-screencaps black — video is a hardware layer and only the chrome composites
-(§0's device notes) — so a capture will show the logo, but whether it is subtle
+screencaps black (video is a hardware layer and only the chrome composites
+(§0's device notes), so a capture will show the logo, but whether it is subtle
 enough and whether it appears at the right moment wants somebody in front of the
 set.
 
@@ -2272,7 +2272,7 @@ set.
 
 **Tom, 2026-09-23: the web client and the phone client will both get a port of
 this, once it is proved to work here.** So `macha-client` is not the reference
-for it — for once, this client is. That is the reverse of the usual direction
+for it; for once, this client is. That is the reverse of the usual direction
 (§0: match the web client's viewer experience) and it changes what "done" means
 twice over.
 
@@ -2281,7 +2281,7 @@ rule the dependency-free part belongs in core and every client refactors onto
 it, and almost all of this *is* dependency-free: what counts as a recoverable
 wait, when it begins and ends, and how long to wait before showing anything so a
 50 ms hiccup does not announce itself. None of that needs a screen. What stays
-platform is the drawing — an RN view here, DOM there — and where it sits
+platform is the drawing (an RN view here, DOM there) and where it sits
 relative to whatever that client uses for chrome. Same split as
 `progressPersistence.ts` and its hook (`COMPLETED.md`, 2026-09-21..23), and it should be proposed to
 core in the same way rather than written three times.
@@ -2289,18 +2289,18 @@ core in the same way rather than written three times.
 **Prove it here first.** Tom's sequencing, and it is the right way round: this
 is the client with the failover, the set that goes through nodes, and the only
 one where a viewer sits ten feet away with no console. Proving it means on the
-television, through a real recovery — which is the same sitting §P-1 is waiting
+television, through a real recovery, which is the same sitting §P-1 is waiting
 for, so the two want scheduling together rather than separately.
 
 A caution for whoever does the ports: the *trigger* travels and the *threshold*
 may not. A browser tab recovering in 200 ms and a television waiting out a 19 s
 bounded regenerate are not the same experience, and a delay tuned here should be
-re-justified there rather than copied — the same argument as the timing budgets
+re-justified there rather than copied: the same argument as the timing budgets
 in `timingBudgets.ts` being stated against what they are calibrated for.
 
 ### 3. Decisions for Tom
 
-#### 3.1 `addDirectSourceAlternative` — local proxy, or wait for the engine?
+#### 3.1 `addDirectSourceAlternative`: local proxy, or wait for the engine?
 
 **Not a port.** The web client's implementation (`directPlayReadAhead.ts:300`)
 is built on a **Service Worker**: it registers a source key, hands the player a
@@ -2308,14 +2308,14 @@ proxy URL on its own origin, and the worker fails byte-range requests over to
 whichever node answers. The player never knows.
 
 There is no Service Worker on React Native and `expo-video` fetches its own
-bytes. The shape is reproducible — give the player a URL we control — but here
+bytes. The shape is reproducible (give the player a URL we control), but here
 that means **running a local HTTP proxy inside the app**: real new
 infrastructure, not a port. On the native engine it is straightforward instead,
 since `PlayerEngine.kt` owns its `DataSource.Factory`.
 
 **It matters more than its position suggests**: it applies only to
 `mode: 'direct'`, and direct play is the *expected* case on a panel that decodes
-E-AC-3 natively — the whole premise. Degradation is graceful either way: without
+E-AC-3 natively: the whole premise. Degradation is graceful either way: without
 the hook the coordinator falls through to the ordinary reactive standby path
 (`PlaybackCoordinator.ts:1310`), so direct sources still get a warm standby,
 just not silent byte-level failover.
@@ -2324,20 +2324,20 @@ just not silent byte-level failover.
 
 Pushed to `git@github.com:tomdionysus/macha-client-rn-android-tv.git`, and
 `main`, `develop` and tags `0.1.0`–`0.3.3` are all on the remote as of
-2026-09-13. **Visibility still unconfirmed** — `gh` is not available here.
+2026-09-13. **Visibility still unconfirmed**: `gh` is not available here.
 
 It matters because the site session has published that this repo is not
 fetchable, with `macha-ts` and `macha-client` as precedent. If it is public
 that sentence is now wrong, and it is Macha UI Work's to correct rather than
 ours. Loading the URL while signed out answers it in a second.
 
-#### 3.6 The client ships with no endpoints — **decided by Tom, 2026-09-20**
+#### 3.6 The client ships with no endpoints: **decided by Tom, 2026-09-20**
 
 **His ruling, in his terms:** from a systems point of view the app should not
 ship with *any* endpoints. Like the web client, it asks the viewer to supply
 them, persists them, and offers a **real interface to change or clear** them,
 and it discovers endpoints the way the web client does. **Core is responsible
-for some or all of this except the interface** — his warning, and it is the
+for some or all of this except the interface**: his warning, and it is the
 line to get right. For development, *this* television defaults to
 `10.35.1.50`.
 
@@ -2345,8 +2345,8 @@ line to get right. For development, *this* television defaults to
 assumed:
 
 - `bootstrapEndpoints()` reads the stored list, migrates two superseded
-  layouts, and **falls back to `environmentEndpoints` when nothing is stored**
-  — which is the build's own list, ours from `app.json` via `state/client.ts`.
+  layouts, and **falls back to `environmentEndpoints` when nothing is stored**,
+  which is the build's own list, ours from `app.json` via `state/client.ts`.
 - `setBootstrapEndpoints([])` *removes* the stored record rather than storing
   an empty one, deliberately, so clearing falls back to the environment again.
 - `serverUrl()` answers `''` when there is nothing.
@@ -2361,7 +2361,7 @@ returned. Ship `[]` and clearing genuinely returns the client to cold.
 
 **What this client is missing, and it is one state, not a screen.** `access.ts`
 has `checking | allowed | sign-in | offline`, and a client with no endpoints
-lands in **`offline`** — "nothing answered". On a first run that is a lie:
+lands in **`offline`**: "nothing answered". On a first run that is a lie:
 nothing was *asked*. The work is an `unconfigured` state and the screen that
 belongs to it, with `OfflineScreen` keeping its own meaning.
 
@@ -2379,15 +2379,15 @@ shows and what counts as "supplied enough" to leave it; what happens when
 stored endpoints *all* fail later, which is the case that matters most here
 because there is no address bar behind it; what triggers discovery and what
 happens when a discovered endpoint is the only reachable one; and what
-clearing means to them. **Nothing should be built here until that lands** —
+clearing means to them. **Nothing should be built here until that lands**:
 this is a behaviour port, and the last three behaviour guesses in this file
 were all wrong.
 
-### 4. Parity with `macha-client` — the complete list
+### 4. Parity with `macha-client`: the complete list
 
 **One item now runs the other way.** §2.11 ("Macha is working on it") originates
-here and the web and phone clients port it once it is proved on the set — Tom,
-2026-09-23. Everything below is still this client catching up; that one is not.
+here and the web and phone clients port it once it is proved on the set (Tom,
+2026-09-23). Everything below is still this client catching up; that one is not.
 
 
 
@@ -2405,7 +2405,7 @@ less the `*` catch-all and the two pure redirects, so **28 real destinations**.
    endpoint editing all have their logic shipped and tested in core; what is
    absent is the D-pad surface in front of them.
 
-#### 4.1 Screens — 11 of 28 routes, plus 2 partial
+#### 4.1 Screens: 11 of 28 routes, plus 2 partial
 
 | Web route | Here | What core already gives us |
 | --- | --- | --- |
@@ -2414,31 +2414,31 @@ less the `*` catch-all and the two pure redirects, so **28 real destinations**.
 | `/movies/:id`, `/episodes/:id`, `/items/:id` detail | **yes** | `MediaApi`, `MediaTechnicalProfile` |
 | `/series/:id`, `/series/:id/seasons/:id` | **yes** (season folded in) | `MediaApi` |
 | `/play/:id` player | **yes** | `PlaybackCoordinator`, `PlaybackRuntime` |
-| `/settings` | **yes** (2026-09-19) — the web layout, edits endpoints; adopted on restart | `ServerApi`, `CatalogueApi` |
+| `/settings` | **yes** (2026-09-19): the web layout, edits endpoints; adopted on restart | `ServerApi`, `CatalogueApi` |
 | `/login` | **yes** (2026-09-13) | `sessionManager.signIn`, `sessionLockedOut`, `lastMintFailure` |
-| *(offline gate)* | **yes** — no web equivalent | `lastMintFailure.reason` |
-| `/search` | **yes** (2026-09-19) — platform IME, the web client's query rules | `MediaApi.search()` |
-| `/music/*` (7 routes) | **partial** — albums grid only (§4.6) | `MediaApi`, `PlaylistStore` |
-| `/status`, `/status/client`, `/status/connectivity`, `/status/nodes/:id` | **partial** — one reading, no actions, no polling | `ClusterStatusApi` |
+| *(offline gate)* | **yes**: no web equivalent | `lastMintFailure.reason` |
+| `/search` | **yes** (2026-09-19): platform IME, the web client's query rules | `MediaApi.search()` |
+| `/music/*` (7 routes) | **partial**: albums grid only (§4.6) | `MediaApi`, `PlaylistStore` |
+| `/status`, `/status/client`, `/status/connectivity`, `/status/nodes/:id` | **partial**: one reading, no actions, no polling | `ClusterStatusApi` |
 | `/connection` endpoint gate | **no** | `shouldEnterConnectionGate`, `normalizeConnectionEndpoints` |
-| `/manage`, `/manage/files` | **not doing** — Tom, 2026-09-19 (§3.3) | — |
-| `/items/:id/edit` metadata editor | **not doing** — Tom, 2026-09-19 (§3.3) | — |
-| `/ingest`, `/sponsor` | **not doing** — Tom, 2026-09-10 | — |
+| `/manage`, `/manage/files` | **not doing**: Tom, 2026-09-19 (§3.3) | none |
+| `/items/:id/edit` metadata editor | **not doing**: Tom, 2026-09-19 (§3.3) | none |
+| `/ingest`, `/sponsor` | **not doing**: Tom, 2026-09-10 | none |
 
-**Search is built** on the design Tom settled on 2026-09-10 — the set's own
-keyboard through `TvTextInput` — and keeps the web client's query rules exactly
+**Search is built** on the design Tom settled on 2026-09-10 (the set's own
+keyboard through `TvTextInput`) and keeps the web client's query rules exactly
 (two characters, 180 ms settle) so the two answer alike.
 
 **Music is seven routes** and one of them exists (§4.6). It remains the
 largest single block.
 
-#### 4.2 Player chrome — 7 of 12 controls, and the spinner
+#### 4.2 Player chrome: 7 of 12 controls, and the spinner
 
 **The buffering indicator is built, 2026-09-25, and seen on `.133`** (mid-screen
 while a switched generation buffered). The web client's rules unchanged (`screens/player/bufferingIndicator.ts`):
 shown at once on `starting`, after `REBUFFER_SPINNER_DELAY_MS` (3 s, guarded
 below core's 7 s stall) on `event.buffering`, never over a failure, with the
-web's "Waiting for the node to start the stream — Ns" note after
+web's "Waiting for the node to start the stream · Ns" note after
 `START_WAIT_NOTICE_MS` (5 s, guarded below the first-fragment budget). Drawn
 outside the chrome's gate, so it outlives the chrome's four seconds. §2.11's
 logo can now be defined against it. **To see on the set:** a cold start (the
@@ -2452,17 +2452,17 @@ the bar and seeks in one press. The stream lines come from core's
 
 Missing:
 
-- ~~Options~~ — **done 2026-09-13**, §2.3.
-- **Previous / next** — needs `PlaybackQueueStore` (§2.5).
-- ~~Volume and mute~~ — built 2026-09-13 and **removed 2026-09-19** (Tom). A
+- ~~Options~~: **done 2026-09-13**, §2.3.
+- **Previous / next**: needs `PlaybackQueueStore` (§2.5).
+- ~~Volume and mute~~: built 2026-09-13 and **removed 2026-09-19** (Tom). A
   television's remote has volume keys that drive the set's own output stage,
   and an app-level level underneath them is a second, invisible multiplier; two
   volumes that disagree is worse than one. `VolumeStore` and
   `usePlayerVolume` stay wired, because core's `setVolume` still applies a
-  remembered level and a promoted standby still comes up at it — what went is
+  remembered level and a promoted standby still comes up at it; what went is
   the control, not the state.
 - **Mini player** and its minimise/expand pair.
-- ~~**Failure trail**~~ — **built 2026-09-13, reachable since 2026-09-19.**
+- ~~**Failure trail**~~: **built 2026-09-13, reachable since 2026-09-19.**
   `screens/player/failureTrail.ts` prints the last dozen warnings and errors
   under the failure message. Off by default; the switch is under Diagnostics on
   Settings. The buffer it reads had to be wired too
@@ -2470,13 +2470,13 @@ Missing:
   called core's `createClientLogger` at all. Note `console` is `__DEV__`-only,
   so in a release build the trail is the *only* way to read that buffer:
   `verify-on-device.sh logs` greps `ReactNativeJS` and will show nothing.
-- ~~**Seek acceleration**~~ — **ported 2026-09-19**, ladder and thresholds
+- ~~**Seek acceleration**~~: **ported 2026-09-19**, ladder and thresholds
   unchanged from the web client, pinned by its tests. Duplicated rather than
   shared; the file says why and it is Tom's to settle.
 
-Fullscreen is **not applicable** — a TV app is always fullscreen.
+Fullscreen is **not applicable**: a TV app is always fullscreen.
 
-#### 4.3 Components — 11 of 21 ported
+#### 4.3 Components: 11 of 21 ported
 
 Ported: `MediaCard`, `MediaRow`, `Status`, `PlayerIcons`, `LazyArtwork`,
 `AlphabetIndex`, `ConnectionForm`-adjacent `TvTextInput`, plus TV-only
@@ -2484,14 +2484,14 @@ Ported: `MediaCard`, `MediaRow`, `Status`, `PlayerIcons`, `LazyArtwork`,
 
 **`TvTextInput` is the one to reuse**, and Search and Settings both do. It
 raises the platform IME and suspends the focus registry while it is open. Add
-`NavIcons` (user, cog, magnifier — the web client's geometry) to the ported
+`NavIcons` (user, cog, magnifier: the web client's geometry) to the ported
 list.
 
 Missing, in the order they matter on a D-pad:
 
-- **`OverflowMenu`** and **`Modal`** — every "add to playlist / play next / play
+- **`OverflowMenu`** and **`Modal`**: every "add to playlist / play next / play
   later" affordance hangs off these, so **music depends on them**.
-- ~~**`CardCloseButton`**~~ — **built 2026-09-25, seen working on `.133` the same day.**
+- ~~**`CardCloseButton`**~~: **built 2026-09-25, seen working on `.133` the same day.**
   The × on each Continue Watching card calls core's `clear`. Up from the card
   reaches it and Down returns (the scorer cannot: its centre is inside the
   card). **To see on the set:** Up from a card lands on its ×, OK removes the
@@ -2506,21 +2506,21 @@ Missing, in the order they matter on a D-pad:
 
 **What `LazyArtwork` does not cover:** an `ArtworkRef` with no `url` at all,
 which the web client fetches as a `Blob` via `useArtworkUrl`. Those render as
-the letter placeholder here. The fix needs a different shape anyway —
+the letter placeholder here. The fix needs a different shape anyway:
 `URL.createObjectURL` does not exist on this platform, so it is a fetch to a
 data URI or a cached file.
 
-#### 4.4 Hooks — 4 of 9 ported
+#### 4.4 Hooks: 4 of 9 ported
 
 Ported: `useAsync`, `useRefreshableAsync`, `useTvNavigation`, `useAlphabetIndex`.
 
 Missing: **`useArtworkUrl`** / **`useViewportArtworkUrl`** / **`artworkViewport`**
-/ **`artworkRetry`** (20 uses in the web client — but most of what they are
-*for* is now covered differently; see §4.3), and **`usePollingTask`** (7 — the
+/ **`artworkRetry`** (20 uses in the web client, but most of what they are
+*for* is now covered differently; see §4.3), and **`usePollingTask`** (7; the
 web client's status pages poll; this client's Status is a one-shot reading
 with a refresh, which is honest but stale the moment a node changes).
 
-#### 4.5 Stores — one wired, one dead, one now ours
+#### 4.5 Stores: one wired, one dead, one now ours
 
 `ContinueWatchingStore` is used. `PlaybackQueueStore` is constructed and never
 read (§2.5). `MusicPlaylistStore` is **not constructed at all**, is superseded
@@ -2528,7 +2528,7 @@ by core's `PlaylistStore`, and core says it should be deleted rather than
 extended.
 
 **`VolumeStore` is no longer core's.** Tom ruled on 2026-09-13 that volume is
-player logic — *"Don't second guess the client"* — and it now lives at
+player logic (*"Don't second guess the client"*) and it now lives at
 `src/state/volumeStore.ts`, copied with its storage key unchanged so no
 viewer's level resets. Core has deleted its original. `PlaybackRuntime.setVolume`
 stays in core and stays in our path: it *applies* a volume where the store
@@ -2537,11 +2537,11 @@ stays in core and stays in our path: it *applies* a volume where the store
 The clearest illustration of rule 1: all four stores are core's, already written
 and tested, and the work here is to render them.
 
-#### 4.6 Music — seven routes, none of them started
+#### 4.6 Music: seven routes, none of them started
 
 **Tom asked why there is no Music on Home** (2026-09-19), and the first answer
 written here was wrong. It said the row was empty because `home.albums` came
-back empty, inferred from a `uiautomator dump` that showed only two rows — but
+back empty, inferred from a `uiautomator dump` that showed only two rows, but
 that dump **prunes what is off screen**, and the rows were below the fold
 because the page could not scroll (§1.1's fault, in its Home form). With the
 scroll fixed, Home shows Movies, TV Shows *and* Music, albums and all:
@@ -2556,15 +2556,15 @@ largest single block left in this file: **seven of the web client's
 twenty-eight routes.** A viewer can see that albums exist and cannot open one.
 
 **What core already ships**, so none of this is a data problem (§4's rule 1):
-`MediaApi.artists()`, `.albums()`, `.tracks()`, core's `PlaylistStore` — which
+`MediaApi.artists()`, `.albums()`, `.tracks()`, core's `PlaylistStore` (which
 supersedes the `MusicPlaylistStore` this client never constructed and which core
-says to delete rather than extend (§4.5) — and `state/musicPlaylist`.
+says to delete rather than extend (§4.5)) and `state/musicPlaylist`.
 
 **What is missing is presentation, and three pieces of it block the rest:**
 
 - **`OverflowMenu` and `Modal`** (§4.3). Every "add to playlist / play next /
   play later" affordance hangs off them, and on a D-pad a menu is a focus scope
-  with its own trap — the same problem `PlayerOptions` solved, and the place to
+  with its own trap: the same problem `PlayerOptions` solved, and the place to
   copy from.
 - **A queue that survives the screen.** `PlaybackQueueStore` is constructed and
   read by nothing (§2.5). Music is the case that makes it unavoidable: an album
@@ -2572,10 +2572,10 @@ says to delete rather than extend (§4.5) — and `state/musicPlaylist`.
 - **A player that is not the film player.** A track has no picture, so the
   full-screen `PlayerScreen` is the wrong surface: the web client keeps music
   playing while the viewer browses, which means a mini player (§4.2) and a
-  runtime that outlives the route — this client's `PlaybackRuntime` already is
+  runtime that outlives the route; this client's `PlaybackRuntime` already is
   app-scoped, so the gap is presentation again.
 
-**Route by route**, against `../macha-client` — read, not recalled:
+**Route by route**, against `../macha-client`, read, not recalled:
 `/music` (landing), `/music/artists`, `/music/artists/:id`, `/music/albums`,
 `/music/albums/:id`, `/music/tracks`, `/music/playlists`.
 
@@ -2587,7 +2587,7 @@ for playlist editing, and §3.3 already rules that a 10-foot UI is a poor place
 to retag a film. **Tom's call, and worth making before the first screen rather
 than after four.**
 
-## 2026-09-28 to 2026-09-30 — 0.8.0 and 0.9.0, start progress, the first failover seen, and the wording ports
+## 2026-09-28 to 2026-09-30: 0.8.0 and 0.9.0, start progress, the first failover seen, and the wording ports
 
 **Measured on `.133` where it says so; everything else is asserted from source
 and tests.** Moved here from `ACTIVE.md` at the 2026-10-01 clear, as written at
@@ -2633,7 +2633,7 @@ the time.
   (it must be `EXPO_TV=1 ... --clean`); `adb pull /sdcard/` pulled the whole
   card instead of the captures.
 
-### Released: TV 0.9.0 on core 0.21.0 — 2026-09-29
+### Released: TV 0.9.0 on core 0.21.0: 2026-09-29
 
 `main` `263e308`, annotated tag `0.9.0`, both pushed on Tom's word, with
 `^0.21.0` from the registry (lockfile `resolved` is the npm tarball, and
@@ -2644,7 +2644,7 @@ Release APK md5 `5e5980bd04453be26ff8cb16056e3346`; aapt2 says versionCode
 off the network when it was built. `develop` fast-forwarded to it and
 relinked `../macha-ts`.
 
-### Released: TV 0.8.0 on core 0.20.0 — 2026-09-28
+### Released: TV 0.8.0 on core 0.20.0: 2026-09-28
 
 `main` `2ceb827`, annotated tag `0.8.0`, both pushed on Tom's say-so, with
 `^0.20.0` from the registry (lockfile `resolved` is the npm tarball, and
@@ -2668,7 +2668,7 @@ was not checked, and the APK that shipped came from the correct one. And the smo
 test put *The Sixth Sense* into `tvtest`'s Continue Watching by accident
 (see the traps below).
 
-### The Quality row marked nothing after some starts — fixed in core, measured
+### The Quality row marked nothing after some starts: fixed in core, measured
 
 Fixed in core `ae82922`, **measured on the set 2026-09-28** (720p marked on an uncapped
 transcode of the 720p file).
@@ -2678,7 +2678,7 @@ transcode of *The Martian*'s 720p file with no cap, none of 4K / 2K /
 `instruction.quality` matches no step for an uncapped transcode of a
 file. Sent to core 2026-09-27 21:00; follow its answer.
 
-### The 4K change, start progress, and the first failover seen — 2026-09-28
+### The 4K change, start progress, and the first failover seen: 2026-09-28
 
 **A mid-film switch into the 4K file times out at the server**:
 `503 playback_pipeline_start_failed` "timed out waiting for first
@@ -2769,7 +2769,7 @@ player: a change with a seek, **the case that used to 503**.
   the link is. The TV keeps the old file playing and says "That change could
 not be applied.", which the server and core call correct.
 
-### Why Play passed over a larger file — built and measured 2026-09-28
+### Why Play passed over a larger file: built and measured 2026-09-28
 
 **Say why Play passed over a larger file** (Tom, 2026-09-28: the web
 client's "Play chooses up to …" sentence, on the TV too). On `.133` the
@@ -2789,7 +2789,7 @@ only). **Seen on the set** on *The Martian*'s page, 2026-09-28.
 
 ### Decisions closed and moved from `ACTIVE.md` §3
 
-#### `/manage` and `/items/:id/edit` — **decided, 2026-09-19**
+#### `/manage` and `/items/:id/edit`: **decided, 2026-09-19**
 
 Not TV work. Tom's ruling on the nav bar: match the web client's *including*
 Status, and **not Import or Manage regardless of user role**. The metadata
@@ -2798,18 +2798,18 @@ editor goes with Manage. `/ingest` and `/sponsor` were already ruled out
 
 ---
 
-#### The `@macha/core` import alias — **done, 2026-09-15**
+#### The `@macha/core` import alias: **done, 2026-09-15**
 
 Renamed to `@machafoundation/core@^0.11.1`, resolved from the registry, with
 the `file:../macha-ts` link and the `npm link` option both removed: the
 development cycle is now what a user gets on install (Tom's decision).
 
-The judgement recorded here before — *"this is not a defect"* — was wrong, and
+The judgement recorded here before (*"this is not a defect"*) was wrong, and
 for a reason worth keeping. The `@macha` scope is **unclaimed on npm**: the
 old key resolved only because its value was a `file:` path. Anyone could have
 registered the scope and published `core` into it, and any install that lost
-the override — a regenerated lockfile, CI, a teammate without the sibling
-checkout — would have fetched a stranger's package and run its install
+the override (a regenerated lockfile, CI, a teammate without the sibling
+checkout) would have fetched a stranger's package and run its install
 scripts. A 404 was the only thing preventing it. An alias that is safe only
 while nobody else claims the name is not a tidy-up.
 
@@ -2818,18 +2818,18 @@ Two things this cost, both recorded because a green check hid them:
 - The lockfile cached the link at **version `0.7.0`** while `../macha-ts` on
   disk was `0.11.1`. Neither a version string nor a green suite proves what is
   installed; only the `resolved` URL and an integrity hash do.
-- `pretest` ran core's `dist:check` against a sibling tree. Dropped — it
+- `pretest` ran core's `dist:check` against a sibling tree. Dropped: it
   answered a question about a directory this tree no longer compiles against.
   `version:check` is ours and stays.
 
 Verified by fresh clone with no sibling `macha-ts`, `npm ci`, typecheck, 159
-tests, and `expo export` — the last because Metro resolving core's ESM through
+tests, and `expo export`, the last because Metro resolving core's ESM through
 its `exports` map had only ever been exercised through a link.
 
 #### Is Back from a top-level screen meant to exit the app?
 
 **Partly answered, 2026-09-20.** Tom ruled on Back *inside the player*: if the
-controls are up it puts them away, and the next press leaves the film — and
+controls are up it puts them away, and the next press leaves the film, and
 leaving arrives at **the media detail screen**, which now holds for every path
 into the player rather than only the one that went through a detail screen
 (`App.tsx`'s `play`).
@@ -2848,7 +2848,7 @@ measured.
 
 ---
 
-## 2026-09-25 to 2026-09-27 — per-quality Play, resume as left, media lines, and the week's sittings on `.133`
+## 2026-09-25 to 2026-09-27: per-quality Play, resume as left, media lines, and the week's sittings on `.133`
 
 **Measured on `.133` where it says so; everything else is asserted from source
 and tests.** The records below were moved here from `ACTIVE.md` §0 at the
@@ -2971,7 +2971,7 @@ Driven over adb; every line below was read off the set or its trail.
 3. **Selected Settings chips were dim red on grey.** Now the web client's
    pressed pill (`851b38b`): "Screen (2160p)" reads in heading colour.
 
-### Continue Watching recorded nothing since server 0.58.0 — fixed, measured 2026-09-27
+### Continue Watching recorded nothing since server 0.58.0: fixed, measured 2026-09-27
 
 A session names its file (`mediaId: "macha:…"`) and the item separately
 (`itemId`) since 0.58.0, and `attributableProgress` compared the file id with
@@ -3007,7 +3007,7 @@ for the loop went to that player. **Check `media_session` for a live
 position between every key**, not only before a sitting: the set can be
 picked up mid-sitting.
 
-### Resume as you left it — built 2026-09-27 on core `89a9d0c`, measured the same evening (above)
+### Resume as you left it: built 2026-09-27 on core `89a9d0c`, measured the same evening (above)
 
 Continue Watching now saves the item, the file and the resume state (mode
 and whether the viewer chose it, version cap, audio, subtitles) through
@@ -3019,13 +3019,13 @@ English subtitles, play past 30 s, Stop; resume from Home's rail. It should
 come back on the same file at 720p with subtitles on. Then Restart on the
 detail page: a fresh automatic start (1080p direct, subtitles off).
 
-### Synopsis below the poster — built 2026-09-27, not yet seen on the set
+### Synopsis below the poster: built 2026-09-27, not yet seen on the set
 
 Tom: on the TV, the description below the poster. Set across the page under
 the poster row (`synopsisBelow`), not in a poster-width column. Unseen: the
 set went offline before the build could be installed.
 
-### Media info, as the web client shows it — measured 2026-09-27
+### Media info, as the web client shows it: measured 2026-09-27
 
 Tom's rulings the same day, relayed by the phone and by core: copy the web
 style, formatted for the device, music included; the technical details are
@@ -3045,13 +3045,13 @@ Mbps`, `2h 31m · 1920×1080 · HEVC · E-AC-3 · 3.1 Mbps`, and buttons 4K, 2K,
 the `1m` one looks like a trailer filed with the film. **A track's line in
 the player is not yet seen.**
 
-### Back to the card opened, on Home — measured 2026-09-27
+### Back to the card opened, on Home: measured 2026-09-27
 
 Tom: Back should return to the card opened. Home's rails now give their
 cards rail-scoped ids (`mediaFocusId(id, rail)`); measured on `.133`: open
 *Arrival* from Home's Movies row, Back, focus is on *Arrival*.
 
-### Next episode on end — built 2026-09-25, not yet seen on the set
+### Next episode on end: built 2026-09-25, not yet seen on the set
 
 Tom: when an episode ends, play the next if one exists, across seasons.
 `src/app/autoAdvance.ts` (core's `episodeNeighbours`, which crosses seasons;
@@ -3098,7 +3098,7 @@ Tom's rulings, relayed by core, the web client and the phone client:
   overrides; and a per-device preference store with a `maxHeight`. **Every
   word is ours.**
 
-### The Martian in 4K left the player with no explanation — open, not reproduced
+### The Martian in 4K left the player with no explanation: open, not reproduced
 
 Tom, 2026-09-27 ~13:10: pressing 4K on *The Martian*, the player said it was
 waiting for the stream to start for a while, then returned to the detail
@@ -3115,7 +3115,7 @@ before anything else; if it exits, note whether a key was pressed. **Diagnostics
 was left on and switched off again at the 16:55 sitting.
 
 
-## 2026-09-24 to 2026-09-25 — 0.7.0, the restart fallback, the decode fallback, focus, and the server that stopped choosing
+## 2026-09-24 to 2026-09-25: 0.7.0, the restart fallback, the decode fallback, focus, and the server that stopped choosing
 
 **Measured on `.133` where it says so; everything else is asserted from source
 and tests.** In one line each:
@@ -3186,13 +3186,13 @@ and tests.** In one line each:
    there, because the set dropped off before the sitting ended. ACTIVE §0
    records it for the next session to restore.
 
-## 2026-09-23 to 2026-09-24 — episode navigation, search and focus, reaps that stay on their node, and every word moved out of core
+## 2026-09-23 to 2026-09-24: episode navigation, search and focus, reaps that stay on their node, and every word moved out of core
 
 **Measured on `.133` throughout, against builds whose md5 was read off the set.**
 In one line each:
 
 - **The resume point survives a kill** (§1.11): force-stopped at 3:24, came back
-  at 0:53 — the one write the model predicted, including the attempt core
+  at 0:53: the one write the model predicted, including the attempt core
   declined below its 30 s floor.
 - **Episode navigation, Tom's business P0** (§1.13): previous/next on every
   episode, greyed when absent; Back walks season → series → TV Shows from any
@@ -3213,15 +3213,15 @@ In one line each:
 
 **What went wrong, so it is not repeated:**
 
-1. **Claimed "seamless failover needs the native adapter"** — the exact wrong
+1. **Claimed "seamless failover needs the native adapter"**: the exact wrong
    claim `COMPLETED.md` already records as the fourth about that feature.
    Read the file's own record of mistakes before comparing designs.
 2. **Proposed a one-byte `Range` probe** to classify direct-play failures; Tom
    rejected it as a brittle hack and core reverted it the same hour.
-3. **Reported the set signed out when the sign-out had not happened** — the
+3. **Reported the set signed out when the sign-out had not happened**: the
    confirm press had landed on Cancel, whose focus looks like Sign out's
    styling. Capture after a destructive press, not before.
-4. **A first undo-rule test passed before the change existed** — the layout
+4. **A first undo-rule test passed before the change existed**: the layout
    let geometry pick the right answer. Rebuilt so geometry disagreed; then it
    went red.
 5. **A focus rule shipped that skipped whole rows** ("row first" read as "same
@@ -3234,7 +3234,7 @@ In one line each:
 7. **Several readings of `dumpsys media_session` were stale snapshots.** Read
    the `updated` stamp against `/proc/uptime` before trusting a `state=`.
 
-### Reaped on a transcode, 2026-09-23 23:51 — **recovered on the same node**. Core's liveness fix works on the set.
+### Reaped on a transcode, 2026-09-23 23:51: **recovered on the same node**. Core's liveness fix works on the set.
 
 **Measured.** Build `d0298604…` (core `2bcce57` onward through the link).
 *Arrival* chosen because the set cannot decode its DTS audio, so Auto built an
@@ -3264,9 +3264,9 @@ per-request failure (point 3 below). The trail was off for this run, so the
 classification lines were not seen. The evidence is the node's session list
 and the resumed position.
 
-### Reaped twice on `.133`, 2026-09-23 — no freeze, ~4 s visible, but it failed over instead of regenerating
+### Reaped twice on `.133`, 2026-09-23: no freeze, ~4 s visible, but it failed over instead of regenerating
 
-**Measured.** Build md5 `1b528dea…` — which **does carry everything this
+**Measured.** Build md5 `1b528dea…`, which **does carry everything this
 section waits for**, whatever "Not installed" below says: the bundle holds
 `failed-session-close-timeout`, `standby-preparation-refused`,
 `client_recovery_deadline`, `session-reaped-regenerating` and
@@ -3281,7 +3281,7 @@ off again afterwards; screensaver disabled for the runs, restored to
 | Session reaped | `0ccefac8…` on `10.35.1.50` (local, node `855716bd…`) | `719d5cdb…` on `macnessa.macha.network` |
 | Client state at DELETE | paused at 0:52 | playing at ~7:40 |
 | `DELETE` | 18:37:21, `204` | 18:46:10.843, `204` |
-| Buffer stops growing | 18:39:07, ~6 s after unpause, at 117.461 s | **18:48:39 — 2 min 28 s after the DELETE**, at 683.989 s |
+| Buffer stops growing | 18:39:07, ~6 s after unpause, at 117.461 s | **18:48:39, 2 min 28 s after the DELETE**, at 683.989 s |
 | Player notices | 18:40:06.230, ExoPlayer `state=7` at 117.363 s | 18:49:37.181, `state=7` at 683.875 s |
 | Playing again | 18:40:10.546 | 18:49:41.229 |
 | New session | `macnessa.macha.network` (node `377ce5b1…`, `78.149.248.154`) | `ramaroja.macha.network` (`85.87.142.154`, a Spanish ISP) |
@@ -3309,14 +3309,14 @@ below: **the close settles**, in one attempt, once the node answers.
 **Four things this changes or adds, in order of weight:**
 
 1. **It took the failover path, not regenerate, and left a healthy local node
-   for a remote one — twice.** `10.35.1.50` answered its own `status` at
+   for a remote one, twice.** `10.35.1.50` answered its own `status` at
    14 ms throughout; the first recovery went over the internet to a different
    node, and the second to a third node in another country. That is §1.0's
-   2026-09-20 finding again — *"left a healthy local node for a cross-site
-   one"* — except that this time the mode stayed `direct`, so the cost was
+   2026-09-20 finding again (*"left a healthy local node for a cross-site
+   one"*), except that this time the mode stayed `direct`, so the cost was
    bandwidth and latency rather than a transcode. **Core then noticed on its
    own**: `3055.8s cluster.health preemptive-endpoint-swap` from ramaroja
-   (272 ms) to `10.35.1.50` (14.3 ms), 51 s after the second failover — which
+   (272 ms) to `10.35.1.50` (14.3 ms), 51 s after the second failover, which
    moves preference, not the playing session.
 2. **Why it failed over: this client sends every direct-play fatal to core as
    `unknown`.** Read from `src/player/ExpoVideoAdapter.ts`
@@ -3330,7 +3330,7 @@ below: **the close settles**, in one attempt, once the node answers.
    classification, and it is ours. **How is open.** A one-byte
    `Range: bytes=0-0` probe of the progressive source was proposed to core,
    and core built it (`probeSourceReadiness`, core `9885730`). **Tom rejected
-   it the same evening — "a filthy brittle hack. No." — and it is not used
+   it the same evening ("a filthy brittle hack. No.") and it is not used
    here.** Core reverted it in `629e89c`; it was never published, and core's `dist`
    no longer contains it (checked here, dist hash `27c7fdf7742a`). Do not
    re-propose a stream probe.
@@ -3348,8 +3348,8 @@ below: **the close settles**, in one attempt, once the node answers.
    evidence is weaker"). The native `PlayerEngine.kt` does see `onLoadError`
    with `responseCode` (line ~450), and it is not the adapter the set runs.
 4. **A deleted session on `macnessa` kept serving for two and a half
-   minutes.** The buffer grew for 2 min 28 s after its `DELETE` returned `204`
-   — the stream already open was not cut. Reap 1 against `10.35.1.50` stopped
+   minutes.** The buffer grew for 2 min 28 s after its `DELETE` returned `204`;
+   the stream already open was not cut. Reap 1 against `10.35.1.50` stopped
    within ~6 s of the next request. **The server session answered from its
    code** (server 0.53.2, `src/playback.cpp`, asserted, not measured):
    `erase_session` removes the record, stops any transcode and returns `204`,
@@ -3405,7 +3405,7 @@ classified correctly:
 further line. Tom watched it freeze; this session had reported it as
 recovering from 25-second screenshots, and was wrong.
 
-### 1.16 Viewer text leaves core — Tom, 2026-09-24, **done on develop `9b3d56f`**, against core dist `4dd849e9c8a3`; not yet seen on the set (the set's only node was down)
+### 1.16 Viewer text leaves core: Tom, 2026-09-24, **done on develop `9b3d56f`**, against core dist `4dd849e9c8a3`; not yet seen on the set (the set's only node was down)
 
 Core will stop composing any viewer text (see AGENTS.md). This client
 currently takes from it: `episodeLabel` and `trackNumberLabel` (`cardLines.ts`);
@@ -3416,7 +3416,7 @@ currently takes from it: `episodeLabel` and `trackNumberLabel` (`cardLines.ts`);
 codes on every error and notice, and the album's artist as data. Move each to
 local text as core's replacement lands, so the set never shows a gap.
 
-### 1.15 Search, sort and focus — **built and measured on `.133`, 2026-09-24**
+### 1.15 Search, sort and focus: **built and measured on `.133`, 2026-09-24**
 
 Measured on builds up to md5 `e04303d9…` (develop `58e9c65`), signed in as
 `tvtest`. Everything in §1.14 is done, and so is the focus work that followed:
@@ -3444,7 +3444,7 @@ is not, by Tom's decision.
 - **The top bar:** focus and "current page" are the same fill, a shade apart.
 - **The sign-in buttons:** after moving between them, neither showed focus.
 
-### 1.14 Search and focus — Tom's list, 2026-09-23 — **done, see §1.15**
+### 1.14 Search and focus: Tom's list, 2026-09-23, **done, see §1.15**
 
 From Tom, verbatim in substance:
 
@@ -3469,10 +3469,10 @@ Found on the set while trying to switch a stream to transcode, measured on
   stayed on the transport row, so the next Right moved to ✕.
 - **Up from the season page's episode rail does not reach the top bar**; it
   moves along the rail.
-- **`dumpsys media_session` `state=` readings can be stale** — check the
+- **`dumpsys media_session` `state=` readings can be stale**: check the
   `updated` stamp against `/proc/uptime` before trusting one.
 
-### 1.13 Episode navigation, Tom's business P0 — built and **measured working on `.133`**, 2026-09-23
+### 1.13 Episode navigation, Tom's business P0: built and **measured working on `.133`**, 2026-09-23
 
 **Measured** on build md5 `d0298604…` (develop `9b4b638`, core `3f77ef4`
 through the link, bundle checked for `episodeNav`, `chromeButtonDisabled` and
@@ -3509,7 +3509,7 @@ checked on the old build, so whether it is new is open.
 **The remote's own previous/next media keys are not wired.** Not attempted:
 nothing here confirmed which `eventType` the TCL's remote sends for them.
 
-### 1.11 The resume-point kill test — run 2026-09-23, **passed**, and the stored position matched the model to the second
+### 1.11 The resume-point kill test: run 2026-09-23, **passed**, and the stored position matched the model to the second
 
 **Measured on `10.35.1.133`** (TCL, Android 12), md5 `1b528dea9c6a24db…`,
 `versionCode 600`, signed in as `tom`, serving node `10.35.1.50`. Everything
@@ -3517,8 +3517,8 @@ below is read off the device or the node; nothing is inferred from the source
 except where it says so.
 
 *Harry Potter and the Half-Blood Prince* (2009) was chosen **because it was not
-in Continue Watching** — the rail held Joy of Cooking S04E05, The Day After
-Tomorrow and 28 Days Later — so a new entry could not be confused with an old
+in Continue Watching** (the rail held Joy of Cooking S04E05, The Day After
+Tomorrow and 28 Days Later), so a new entry could not be confused with an old
 one. Its detail page offered **Play only**, no resume affordance.
 
 | | |
@@ -3537,7 +3537,7 @@ one. Its detail page offered **Play only**, no resume affordance.
 mount; core declines anything below `MINIMUM_PROGRESS_MS`, which is **30 000**
 (read from `macha-ts/src/state/continueWatching.ts` at `a3b40ca`). So the tick
 at position ≈23 s was attempted and declined, the tick at ≈53 s landed, and
-`CONTINUE_WATCHING_WRITE_INTERVAL_MS` (5 min) then held off the next one —
+`CONTINUE_WATCHING_WRITE_INTERVAL_MS` (5 min) then held off the next one,
 which never came, because the kill was at 3:24. **One write, exactly where the
 model says it should be**, including the declined attempt that
 `nextWatermark` exists to retry.
@@ -3547,7 +3547,7 @@ feature does what `progressPersistence.ts` claims, on the kill shape it was
 written for.
 
 How the position was established, since `dumpsys media_session` misleads here:
-its `position` is a **snapshot, not a live counter** — two reads 20 s apart
+its `position` is a **snapshot, not a live counter**: two reads 20 s apart
 returned the same figure. Each snapshot carries an `updated` stamp on the
 device's uptime clock, and two of those give the line (54 601 ms of clock to
 54 607 ms of position, so 1:1), which extrapolates back to the Resume press.
@@ -3563,12 +3563,12 @@ true stored value is 53 456 ms plus however long session setup took.
   `CONTINUE_WATCHING_LIMIT = 3` in core (same file, same commit). A fourth
   entry evicts the oldest. Nobody should chase this as a fault.
 - **§1.8 reproduces on a second title.** `AudioOut_FD`, **type 1 (DIRECT)**,
-  channel count **6**, mask **`0x0000003f`** — positional, PCM 16-bit, 48 kHz.
+  channel count **6**, mask **`0x0000003f`**, positional, PCM 16-bit, 48 kHz.
   The Hunger Games measurement was not a one-off.
 
 **What could not be done, and it is a hole in the procedure rather than in the
 client.** §0 said to *query the node for sessions before relaunching*.
-`GET /api/v1/playback/sessions` is **account-scoped** — it answers
+`GET /api/v1/playback/sessions` is **account-scoped**: it answers
 `{"account":{"max_sessions":32,"sessions":0},"items":[]}` for `tvtest` while
 the set plays as `tom`. So the step is unperformable from here unless the set
 is signed in as the account whose token we hold, or `tom`'s token is to hand.
@@ -3580,7 +3580,7 @@ session to discover it mid-test.
 - **The player chrome auto-hides, and the first keypress after it hides is
   spent revealing it.** Several D-pad presses vanished before that was
   understood. Budget one extra press, or keep the gaps under the hide timeout.
-- **`screencap` of the player is black** — the video sits on a surface the
+- **`screencap` of the player is black**: the video sits on a surface the
   capture does not see. The chrome overlay *does* capture, so the transport
   row and the trail are readable; the picture is not.
 
@@ -3588,7 +3588,7 @@ session to discover it mid-test.
 
 Player options on Half-Blood Prince offered **MODE** Auto/Direct/Remux/Transcode
 (Auto selected, "Chosen automatically: this device plays the file as it is"),
-**QUALITY** Original/720p/480p/360p, **SUBTITLES** Off/ENG/CHI — and under
+**QUALITY** Original/720p/480p/360p, **SUBTITLES** Off/ENG/CHI, and under
 **AUDIO**, exactly one entry: **`ENG · AAC · 6ch`**, annotated "Server
 processing: copy".
 
@@ -3607,7 +3607,7 @@ transcode on a cluster that had just come back from an outage, and it changes
 what is on screen for whoever is watching. That is Tom's call, not this
 session's.
 
-## 2026-09-21 to 2026-09-23 — a way out of an account, 0.6.0, the resume point that survives a kill, and the audio answered
+## 2026-09-21 to 2026-09-23: a way out of an account, 0.6.0, the resume point that survives a kill, and the audio answered
 
 **Four things landed, one release shipped, and the television corrected the
 work twice.** The cluster's catalogue went to `503` on the evening of the 22nd
@@ -3629,10 +3629,10 @@ credentials.
 **Why a client holding such a session could not escape it.** Core documents and
 measured the degrade: a re-mint presents no credentials, so it returns the
 anonymous account, and `/catalogue/items` answers `403 requires the
-'media_viewer' role` — *"the library empties mid-use and the application
+'media_viewer' role`: *"the library empties mid-use and the application
 renders its refused state, unannounced, looking exactly like a fault"*. Core
 publishes both halves of the answer, `lastIdentityChange` and `roles`, and
-**this client consumed neither** — no reference to `lastIdentityChange` existed
+**this client consumed neither**: no reference to `lastIdentityChange` existed
 in `src/`. `useAccessLatched` then held the shell up over it by design (its own
 "known deferral"), and the account chip was a plain `View`, drawn and never
 registered, so the D-pad walked past it to the cog.
@@ -3640,7 +3640,7 @@ registered, so the D-pad walked past it to the cog.
 **Landed:** `accessState` takes a fourth fact, `AdmissionEnded`, that outranks
 `ready`; `stillAdmitted` is the latch's rule extracted so it is tested without a
 renderer; `lapsedIdentity` reads core's two halves together. The chip is a
-`Focusable` behind a `ConfirmDialog` — the web client's `ConfirmModal` re-laid
+`Focusable` behind a `ConfirmDialog`: the web client's `ConfirmModal` re-laid
 for a remote, own focus scope, **Cancel holding focus**, because an accidental
 OK on a bar the viewer walks past constantly costs a password typed with a
 D-pad. Sign-out stops playback and **awaits it** before the token changes. The
@@ -3648,7 +3648,7 @@ login screen takes a `notice`, used only for `identity-changed`.
 
 **Run on `.133`**, APK hash-matched: chip reachable, dialogue correct, Cancel
 returns without signing out, Sign out returns the wall, sign back in restores
-the library. **What triggered the re-mint on Tom's session is not measured** —
+the library. **What triggered the re-mint on Tom's session is not measured**:
 the logcat buffer was lost to a reboot first. The `identity-changed` wall has
 never been seen on hardware.
 
@@ -3656,9 +3656,9 @@ never been seen on hardware.
 
 Hermes stores any string containing a non-ASCII character as UTF-16. A byte
 grep for `on this television only` found nothing while the string was plainly
-in the bundle, and `This signs ` — the ASCII part of the *same template* — was
+in the bundle, and `This signs ` (the ASCII part of the *same template*) was
 found at once. Every sentence this client shows a viewer is a candidate: the
-house style uses `—` and `…` throughout. The stage now checks both encodings
+house style uses the em dash (U+2014) and `…` throughout. The stage now checks both encodings
 and says which matched. **Second time that check has read "stale bundle" on a
 good bundle**; the first was the `-I` grep wrapper.
 
@@ -3671,19 +3671,19 @@ the published `dist` carrying `lastIdentityChange` and `SessionIdentityChange`.
 Three checks green against that copy. Bumped inside the release commit to
 **0.6.0 / versionCode 600**, tagged annotated, pushed. `develop` was then
 fast-forwarded and re-linked in a separate commit (the `eb156c1` shape), so it
-carries the bump too — left at 0.5.0 it would have minted 500s again.
+carries the bump too; left at 0.5.0 it would have minted 500s again.
 
 **The tags were audited retrospectively at Tom's ask, and `main` was already
 fully tagged.** 0.3.1 and 0.3.2 never existed on any ref. The one defect was
 **`0.5.0` being lightweight**; retagged annotated at the same commit and
 force-pushed, so the tag object changed and what shipped did not. A `git push
 --tags` run as belt-and-braces also published a genuine historical `0.2.0`
-that had never been on the remote — an accident, and Tom kept it.
+that had never been on the remote, an accident, and Tom kept it.
 
 **Deployed from `main` at the tag**, `npm ci`, cold build 16m 48s, `aapt2`
 confirming `versionCode='600'` and `armeabi-v7a` only, hash-matched on the set.
 
-### The resume point survives a kill — and the television corrected it twice
+### The resume point survives a kill: and the television corrected it twice
 
 **Tom, after the "crash" below: persist position and *currently watching* on
 every pause and every five minutes while playing.**
@@ -3692,13 +3692,13 @@ The rule is pure and tested (`progressPersistence.ts`): no write with no
 playback or no duration; a pause writes on the *edge*, not the state; the
 interval runs only while playing. The hook sits at **app scope** for the reason
 `usePlaybackRuntime` already gives for the live-session record, with two
-triggers — every snapshot for the pause, a tick because snapshots cannot be
+triggers: every snapshot for the pause, a tick because snapshots cannot be
 relied on to keep arriving while a film simply plays. Each rule was mutated and
 shown to fail a test before being trusted.
 
 **First device run failed, and it was right to.** A film killed at about
 seventy seconds recorded nothing. Core's `ContinueWatchingStore.update` stores
-nothing below `MINIMUM_PROGRESS_MS` — 30 s — and reports it by returning a list
+nothing below `MINIMUM_PROGRESS_MS` (30 s) and reports it by returning a list
 the entry is absent from, not by throwing. This client wrote at a second or
 two, had it silently declined, and **advanced its own clock anyway**, so the
 next attempt was five minutes out and a kill anywhere between 30 s and 5 m 30 s
@@ -3707,7 +3707,7 @@ the *outcome* rather than mirroring core's floor.
 
 **Second bug caught by reading before shipping.** That fix made a declined
 write retry on the next snapshot, and `ExpoVideoAdapter` sets
-`timeUpdateEventInterval = 0.25` — 4 Hz, ~120 AsyncStorage writes in the first
+`timeUpdateEventInterval = 0.25`: 4 Hz, ~120 AsyncStorage writes in the first
 30 s of every film on a set whose load average reached 30. The watermark now
 records the last *attempt* as well as the last *store*, and the interval branch
 needs both; the pause edge is exempt.
@@ -3719,14 +3719,14 @@ default*, nodes state their own, core deliberately does not read it, and its
 docblock says **never let correctness depend on it**. This repo carries the
 identical warning for `SERVER_SEGMENT_HOLD_MS` a few lines above where the
 constant was added, and it was read and missed anyway. The relationship also
-did no work — the interval alone bounds what a kill discards. Five minutes
+did no work: the interval alone bounds what a kill discards. Five minutes
 unchanged; the test now asserts the declaration is arithmetic on literals, and
 was mutated to prove it catches the original mistake.
 
 **The rule is owed to core.** Put to the `macha-ts` session with the shape and
-the four rules; **recorded in core under "P1 — design and contract"**, and they
+the four rules; **recorded in core under "P1: design and contract"**, and they
 will name the version on the thread. The removal obligation is at the
-declaration and in `ACTIVE.md`. **The third on-device run is still owed** —
+declaration and in `ACTIVE.md`. **The third on-device run is still owed**:
 blocked by the catalogue `503`, not by the client.
 
 ### The "crash" was the set replacing Android System WebView
@@ -3738,20 +3738,20 @@ blocked by the catalogue `503`, not by the client.
     20:42:15.284 Killing 3554:foundation.macha.client.tv/u0a96 (adj 0):
                  stop com.google.android.webview due to installPackageLI
 
-`adj 0` — the foreground app, taken down by a system-package update. Load
+`adj 0`: the foreground app, taken down by a system-package update. Load
 average 30, logcat retaining two minutes. **Why our process was in the WebView
 kill set is not established**: `expo-dom-webview` was the first guess and is
 disproven (not in `node_modules`, gradle, the manifest, or the APK), and a fresh
 process has zero WebView mappings in `/proc/<pid>/maps`.
 
-### Quiet, and slightly out of sync — measured, and HISTORY's downmix question answered
+### Quiet, and slightly out of sync: measured, and HISTORY's downmix question answered
 
 §1.2's second open gap is closed. During a film on `.133`: route
 `AUDIO_DEVICE_OUT_SPEAKER`, `STREAM_MUSIC` 86/100, our track on a **DIRECT**
 output thread, **6 channels, positional `0x0000003F`**, all gains 0 dB, 0
 underruns, **0 effect chains on our thread** while the mixer threads carry them,
-write latency ~197 average. So criteria 2 and 3 hold — this client direct-plays
-5.1 correctly — and that is exactly why it is quiet: DIRECT bypasses the mixer,
+write latency ~197 average. So criteria 2 and 3 hold (this client direct-plays
+5.1 correctly), and that is exactly why it is quiet: DIRECT bypasses the mixer,
 the fold-down never runs, and the set's own speaker processing is applied to
 everything on the television except us. The fix and what remains asserted are
 in `ACTIVE.md` §1.8; it is not started.
@@ -3766,7 +3766,7 @@ in `ACTIVE.md` §1.8; it is not started.
 3. **Advanced the write clock on a declined write**, which the unit tests could
    not have found and the television did in one run.
 4. **Nearly shipped a 4 Hz storage retry.** Found by reading the adapter, not
-   by measuring — the right way round for once.
+   by measuring; the right way round for once.
 5. **Relaunched the app before querying the node** after the WebView kill, so
    whether a playback session was leaked and reclaimed cannot now be told from
    "never leaked".
@@ -3774,13 +3774,13 @@ in `ACTIVE.md` §1.8; it is not started.
    pipeline succeeded rather than the connect.
 7. **`git push --tags`** published a tag nobody asked for. Harmless, and Tom
    kept it, but it was an outward-facing action taken as belt-and-braces.
-8. **Wrote §2.11 three times** — as a stream-switch indicator, then as any
-   wait, then as a recovery no normal player could make — each narrower and
+8. **Wrote §2.11 three times**: as a stream-switch indicator, then as any
+   wait, then as a recovery no normal player could make; each narrower and
    more correct than the last, with Tom supplying the definition each time.
 
 ### And two traps that were real
 
-- **Hermes UTF-16 strings** — above. A verification stage that reads "absent"
+- **Hermes UTF-16 strings**: above. A verification stage that reads "absent"
   for a present string is the one wrong answer it must never give.
 - **The same `npm install` producing a link on one run and a directory on
   another** is still not isolated. The explicit `npm install <pkg>@<range>` is
@@ -3790,31 +3790,31 @@ in `ACTIVE.md` §1.8; it is not started.
 
 - **Core** took the resume-point rule (TODO recorded, version to be named) and
   corrected the calibration. They declined to read the phone and web trees on
-  our behalf — right — and recorded our "do they write progress on a cadence"
+  our behalf (right) and recorded our "do they write progress on a cadence"
   as asserted and unread.
 - **Not sent:** the catalogue `503` and its error string were not passed to
   the server session; Tom's call, and he knew.
 
-### Rationalised 2026-09-20 — anomalies found (moved from ACTIVE)
+### Rationalised 2026-09-20: anomalies found (moved from ACTIVE)
 
 An audit of `ACTIVE.md` against the tree and the laws, after the 0.14.0 port
 and the parity work. Kept because it says what was wrong and why.
 
 1. The "single next action" had been done for a day; seven cross-references
    still named §1.1. Re-pointed.
-2. The device section described the wrong television — measurements were on
+2. The device section described the wrong television: measurements were on
    `10.35.1.133` (Android 12, 960×540 dp) while the file said `10.34.1.115`.
    Both recorded now.
 3. The bootstrap-endpoints claim was superseded twice: `a0e134e` changed the
    list, and Tom then ruled the app ships with no endpoints (§3.6).
 4. The parity tables were wrong in nine rows; corrected in place.
 5. §2.5 and §4.2 disagreed about volume: store wired, control gone.
-6. A hardware claim outlived its subject — the Settings nav item no longer
+6. A hardware claim outlived its subject: the Settings nav item no longer
    exists, so the Right-escape fault is unverified, not fixed.
 7. The priorities did not match the purpose: failover is the reason the repo
    exists and was a paragraph in §2.2. It is first now.
 
-## 2026-09-20 (night) — the regenerate path, frozen once and recovered once, and the trail that can now tell the difference
+## 2026-09-20 (night): the regenerate path, frozen once and recovered once, and the trail that can now tell the difference
 
 **Three runs of the same reap in one evening, three different outcomes**, all
 on the TCL, all *Life of Brian* on `10.35.1.50`:
@@ -3822,22 +3822,22 @@ on the TCL, all *Life of Brian* on `10.35.1.50`:
 | build | classification | path | outcome |
 | --- | --- | --- | --- |
 | core `32da3e0` | `unknown` | failover, cross-site | recovered in 7.2 s, copy kept, invisible |
-| core `10a1d93` (walk fix) | `not-found` | regenerate, same node | **frozen indefinitely** — Tom watched it; this session had reported it as recovering |
+| core `10a1d93` (walk fix) | `not-found` | regenerate, same node | **frozen indefinitely**: Tom watched it; this session had reported it as recovering |
 | core `0e787f8` (close bounded, two lines at warn) + `info` trail | `not-found` | regenerate, same node | **recovered in 1.2 s**, copy kept, **invisible to Tom watching**, and the bound was not exercised |
 
 The second row is the finding of the night and it is in `ACTIVE.md` as P-1:
 a correct classification opened a path nobody had run, and the path hung.
-Core found the one unbounded await on it — regeneration waits on the close of
-the dead session, failover never does — and bounded it. The third row shows
+Core found the one unbounded await on it (regeneration waits on the close of
+the dead session, failover never does) and bounded it. The third row shows
 the path working when the close settles, and shows the bound *not* needed
 that time, so the freeze is **not reproduced**, not fixed. Five more reaps
 across two sittings are the plan.
 
 **The `info` trail is what made the third row readable**, and it was built
 because the second row was not: everything between "regenerating" and
-"attached" — `failed-session-closed`, `session-create`, `session-created`,
+"attached" (`failed-session-closed`, `session-create`, `session-created`,
 `session-regenerated`, `source-activate`, `first-fragment`,
-`source-presented` — was at `info`, and the trail showed `warn`. With
+`source-presented`) was at `info`, and the trail showed `warn`. With
 Diagnostics on it now shows `info`, eight lines, and the whole recovery sat
 on the screen with a timestamp on every step. Core has since moved
 `generation-regenerate` and `session-regenerated` to `warn` for everyone.
@@ -3868,11 +3868,11 @@ on the screen with a timestamp on every step. Core has since moved
   `createBundleReleaseJsAndAssets --rerun-tasks` first, then grep the bundle
   for a string the change introduced, then hash the APK on the set.
 - **The set leaves the network ten minutes after the last key.** Not powered
-  off — `screen_off_timeout` — but indistinguishable from it over the
+  off (`screen_off_timeout`) but indistinguishable from it over the
   network. In the device notes now, with the setting to raise for a sitting.
 
 
-## 2026-09-20 (evening) — the reaped session, read on screen: it is a terminal error, and core's fix holds
+## 2026-09-20 (evening): the reaped session, read on screen: it is a terminal error, and core's fix holds
 
 **The question §1.0 could not settle is answered, and the answer is the
 opposite of the hypothesis.** Measured on the TCL at `10.35.1.133`, client
@@ -3892,9 +3892,9 @@ off the screen while the film was still playing:
 `expo-video` **did** raise a terminal error, and it carried the status in its
 message. There is no `stalled` line and no `alternate-promoted-on-degradation`:
 the recovery went through the **failure** channel, not the degradation one. The
-§1.0 hypothesis — that a `404` on a fragment presents to this player as a stall,
+§1.0 hypothesis (that a `404` on a fragment presents to this player as a stall,
 so `reportTerminalPlayerFailure` never runs and `not-found` cannot reach this
-platform — **is wrong**, and the note that carried it to core has been
+platform) **is wrong**, and the note that carried it to core has been
 corrected.
 
 **But the kind is `unknown`.** The message says `Response code: 404` and the
@@ -3904,7 +3904,7 @@ client's own defect rather than core's, it is now the open question in its
 place, and it is recorded as §2.8.
 
 **Core's recovery fix works on hardware.** The replacement generation kept the
-video copy — read three ways, which is why it is stated flatly:
+video copy, read three ways, which is why it is stated flatly:
 
 | | before the reap | after the recovery |
 | --- | --- | --- |
@@ -3915,8 +3915,8 @@ video copy — read three ways, which is why it is stated flatly:
 
 The node agrees with the screen: `preferences.video: "copy"`,
 `output.video.transform: "copy"`, and `running_video_transcode_pipelines: 0` on
-both nodes afterwards. §1.0's expensive recovery — a copy turned into a full
-re-encode on the cross-site node's only video slot — **did not happen**.
+both nodes afterwards. §1.0's expensive recovery (a copy turned into a full
+re-encode on the cross-site node's only video slot) **did not happen**.
 
 **The viewer saw nothing, again, and this time for a measured reason.** Paused
 at 29:19 with about six minutes of buffer, reaped (`GET 200 → DELETE 204 →
@@ -3937,7 +3937,7 @@ The first two lines of the same session, from before the film even started:
     468.3s playback.cluster generation-attempt-failed  {"endpointId":"http://10.35.1.50:7438",…}
 
 **The local node refused the session create, and the film started cross-site
-because of it** — not because anything failed over, and not because the
+because of it**, not because anything failed over, and not because the
 bootstrap list was wrong (it now reads `http://10.35.1.50:7438`, the set's own
 site, so anomaly 3 is closed as configuration). §1.0 recorded the cross-site
 placement as a failover decision. It was an admission refusal.
@@ -3950,14 +3950,14 @@ Why, probed directly against `10.35.1.50` with the `tvtest` token, same title:
 | `{"mode":"remux","video":"copy","audio":"transcode"}` | **400** `remux repackages and copies every stream: to re-encode one, ask for mode=transcode with video=copy or audio=copy` |
 | `{"mode":"transcode","video":"copy","audio":"transcode"}` | **201**, `output.video.transform: copy` |
 
-So this node will copy this video happily — **it refuses the *remux*, not the
-copy** — which also answers core's question about whether the replacement would
+So this node will copy this video happily: **it refuses the *remux*, not the
+copy**, which also answers core's question about whether the replacement would
 have accepted `video: 'copy'`: on this title, on this node, yes.
 
 **Which shape the client actually sent is not yet proven**, because the trail
 truncated the line one field short of the status. The leading hypothesis is that
 the chooser asked for a remux on a title whose DTS audio cannot be copied into
-fMP4 — the exact 400 above — and that the second endpoint got a corrected
+fMP4 (the exact 400 above) and that the second endpoint got a corrected
 instruction. `LIVE_DETAIL_CHARS` (240, against the overlay's 110) exists to read
 that line on the next start, and it was added because of this.
 
@@ -3965,13 +3965,13 @@ that line on the next start, and it was added because of this.
 
 - **`describePlaybackSession` never said "remux".** The first line is
   `CONTAINER : endpoint`, so the screen read `FMP4 : …`. The "negotiated to a
-  remux" in §1.0 was our own inference, and core's fork — node substitution
-  versus a label disagreeing with the echo — dissolves: the generation was
+  remux" in §1.0 was our own inference, and core's fork (node substitution
+  versus a label disagreeing with the echo) dissolves: the generation was
   `mode: transcode, video: copy` the whole time, confirmed from the node.
 - **The unused-session reaper is real and fast.** A probe session created and
   never streamed from was gone inside two minutes, `unused_sessions_reclaimed`
   going `0 → 1`, which is §1.4a's mechanism seen from the other side.
-- **Back from a top-level screen exits the app** — confirmed on *Settings*,
+- **Back from a top-level screen exits the app**: confirmed on *Settings*,
   not just Home, and it is what §1.1 said. Tom's rule for the player was given
   the same evening and is implemented: panel, then chrome, then leave.
 
@@ -3981,7 +3981,7 @@ that line on the next start, and it was added because of this.
    matter. Disabled for the sitting with `settings put secure
    screensaver_enabled 0`; **restore it**.
 2. **A relaunch restores the last route.** Coming back to Settings put focus in
-   the endpoint field with the IME open — one stray keystroke from editing the
+   the endpoint field with the IME open: one stray keystroke from editing the
    cluster address. `am force-stop` first.
 3. **Focus after a launch is wherever it was left**, not the nav bar, so a
    counted run of D-pad presses lands somewhere else entirely. Screencap first,
@@ -3990,18 +3990,18 @@ that line on the next start, and it was added because of this.
    twenty-eight minutes into the film; the timings above are from the trail's
    own elapsed clock, not from how long the work felt.
 
-What has actually landed, and — following the phone client's convention —
+What has actually landed, and, following the phone client's convention,
 **the experiments that failed and the theories that were withdrawn**, since
 those are the entries that stop the next person repeating them.
 
 **As of 2026-09-13 that is no longer uniformly true.** Entries dated
 2026-09-13 and later marked *verified on the set* were observed working on the
 TCL. Everything else still means built, typechecked, tested and statically
-verified — not observed.
+verified, not observed.
 
 ---
 
-## It runs (2026-09-12) — the first execution, and what it cost
+## It runs (2026-09-12): the first execution, and what it cost
 
 Installed on the TCL at `10.34.1.116:5555` and launched. Home rendered with real
 artwork, the D-pad nav and platform badge drew correctly at 1920x1080, and the
@@ -4014,13 +4014,13 @@ which a *debug* build would have hidden completely:
 
 - **The release APK could never have reached the cluster.** No
   `usesCleartextTraffic` in the release manifest against `targetSdk 34`, where
-  the default is *denied* — and every Macha endpoint is `http://`. Expo writes
+  the default is *denied*, and every Macha endpoint is `http://`. Expo writes
   `usesCleartextTraffic="true"` into the **debug** manifest only, so Metro
   works; the standalone release APK silently blocks every request. It presents
   as "Connecting…" forever, which looks exactly like a server or network fault,
   while the set pings the nodes perfectly. Fixed in `app.json` through
   `expo-build-properties`.
-- **The 32-bit ARM pin had silently reverted** to a universal build —
+- **The 32-bit ARM pin had silently reverted** to a universal build:
   93 MB against 29 MB, carrying `arm64-v8a`, `x86` and `x86_64` to a set whose
   `abilist` is `armeabi-v7a,armeabi`. This file recorded the pin as *verified in
   the artifact* on 2026-09-10 and it was, but it lives in
@@ -4030,7 +4030,7 @@ which a *debug* build would have hidden completely:
   **That is the second setting lost the same way**, after the leanback flags
   that `withAndroidTvOnly` exists to defend. The rule this establishes:
   anything that must survive lives in `app.json` and a plugin, never in the
-  generated tree — and "verified in the artifact" is only true of the artifact
+  generated tree, and "verified in the artifact" is only true of the artifact
   that was verified, not of the next build.
 - **The television had moved to `.116`.** `.115` was silent because nothing is
   there, so the 2026-09-10 conclusion that the set was powered off was wrong.
@@ -4051,7 +4051,7 @@ signing in needs a reachable node as much as watching does.
 
 A first version got that wrong and was **written and removed the same day**. It
 derived access from an empty token, which is the same value for both cases, and
-it re-checked on every session notification — and the failed-refresh path
+it re-checked on every session notification, and the failed-refresh path
 notifies. A network blip mid-film would have torn down the player and presented
 a login to someone who was watching something. That is the inverse of invisible
 failover.
@@ -4076,7 +4076,7 @@ focus scorer stops moving selection around behind it.
 ## Three claims that were inherited rather than measured (2026-09-13)
 
 Worth recording together, because they are the same mistake three times and the
-repo's own standing rule already warned against it — *claims about other
+repo's own standing rule already warned against it: *claims about other
 codebases get read, not remembered*. Reading a peer's code is not the same as
 verifying its premise.
 
@@ -4098,14 +4098,14 @@ the map rather than the argument around it: it **asserted what a mode implies
 per stream**, which is the server's judgement, and a panel built to expose the
 5.1 decision must not quietly pre-state it.
 
-The example first given for that — "a remux can carry transcoded audio" — was
+The example first given for that ("a remux can carry transcoded audio") was
 itself wrong, and core corrected it. `remux` means the container changed and
 every stream was copied; the server refuses a remux with any quality conversion
 by contract. **A 5.1 downmix therefore arrives as `mode: 'transcode', video:
 'copy', audio: 'transcode'`**, and reading the mode alone would call it a video
 re-encode. `ACTIVE.md` §1.2 carries that into the measurement.
 
-## The D-pad works (2026-09-12/13) — two bugs, neither findable off-device
+## The D-pad works (2026-09-12/13): two bugs, neither findable off-device
 
 The client's entire interface is a D-pad, and **no remote key had ever reached
 JavaScript**. Fixing it took two independent findings, the second only visible
@@ -4123,12 +4123,12 @@ Verified in `react-native-tvos@0.86.2-0`'s own Android source, not inferred:
   called only from the **legacy** `ReactRootView` and `ReactModalHostView`.
 - The replacement path is doubly shut: `ReactNativeFeatureFlags.enableKeyEvents`
   defaults to **false**, and `JSKeyDispatcher.handleKeyEvent` opens with
-  `if (focusedViewTag == View.NO_ID) return` — with no natively-focused view it
+  `if (focusedViewTag == View.NO_ID) return`: with no natively-focused view it
   discards everything. `Focusable` renders a plain `View` and never takes
   Android focus, so even with the flag on nothing would arrive.
 
 **The fix is ours: `MachaTvInputModule.kt`**, a Kotlin bridge wrapping
-`Window.Callback`. Same reasoning that keeps `Capabilities.kt` — own the native
+`Window.Callback`. Same reasoning that keeps `Capabilities.kt`: own the native
 seam where React Native's abstraction does not serve a television.
 
 It wraps the window callback rather than overriding `dispatchKeyEvent` on
@@ -4139,7 +4139,7 @@ around generated-tree loss.
 Two things fixed in passing:
 
 - **The double-fire.** The legacy helper emitted on both `ACTION_DOWN` and
-  `ACTION_UP`, and `useTvNavigation` never read `eventKeyAction` — so every
+  `ACTION_UP`, and `useTvNavigation` never read `eventKeyAction`, so every
   press would have moved focus **twice** had that path ever run. The bridge
   emits on down only and consumes up.
 - **Back moved to `BackHandler`**, which is a correctness fix rather than
@@ -4154,21 +4154,21 @@ Only visible once keys worked. The registry reported **`registered=46
 measured=0`** while all 46 `measureInWindow` callbacks fired with correct
 rectangles.
 
-`measure()` delegated to `update()`, which returns silently for an unknown id —
+`measure()` delegated to `update()`, which returns silently for an unknown id:
 right for an arbitrary patch, catastrophic for geometry. And the id was
 **always** unknown, because registration lost a race it loses every time:
 registration was a `useEffect`, a passive effect React defers, while Fabric
 dispatches `onLayout` from native the moment layout commits.
 
 **So the ported scorer had never once chosen a candidate on this device.** Every
-move came from `sequentialCandidate` — registration order — which is exactly
+move came from `sequentialCandidate` (registration order), which is exactly
 what the set showed: Down from a nav item went *sideways* to the next nav item,
 because that was next in mount order.
 
 Three holes closed: `measure()` holds an early rectangle in `pendingRects`
 rather than dropping it; `register()` preserves geometry **and order** across a
 re-registration (it rebuilt the entry from scratch, so any prop change silently
-dropped that element back to sequential navigation — the same bug a second
+dropped that element back to sequential navigation; the same bug a second
 time); and registration is now a `useLayoutEffect` so it stops losing the race
 at all.
 
@@ -4178,7 +4178,7 @@ platform actually delivers, so a green suite sat on top of a focus model that
 could not navigate. Five tests now encode the real order, two named for the
 television's own symptom; reverting `measure()` fails them.
 
-**Still unverified on hardware** — the fix was committed after the link to the
+**Still unverified on hardware**: the fix was committed after the link to the
 site dropped. `ACTIVE.md` §1.1.
 
 ## Alphabet jump (2026-09-13)
@@ -4187,13 +4187,13 @@ site dropped. `ACTIVE.md` §1.1.
 matters most on this platform: a pointer makes a long library a scrollbar drag,
 a remote makes it one focus step per card.
 
-Core owns the bucketing, ordering and folding — `alphabetIndexKey` knows about
+Core owns the bucketing, ordering and folding: `alphabetIndexKey` knows about
 leading articles, combining marks and numeric titles. Nothing is re-derived.
 
 **It parts company with the web client in the way that matters on a
 television.** There, jumping calls `scrollIntoView` and stops. Here it moves
 *focus* to the first title in the bucket and lets the library's existing
-scroll-on-focus do the revealing — because scrolling without moving focus would
+scroll-on-focus do the revealing, because scrolling without moving focus would
 leave the next D-pad press scrolling straight back, so the jump would appear to
 undo itself. Letters with nothing behind them are unfocusable, so the D-pad
 skips them rather than making the viewer press through dead entries.
@@ -4208,8 +4208,8 @@ entirely, so two builds sharing a code are the same build to the package
 manager. Nothing set `android.versionCode`, so every APK this client ever built
 shipped the Expo default of **1**.
 
-Five genuinely different builds went onto the television in one afternoon —
-native key bridge, focus fix, three instrumented variants — and the device could
+Five genuinely different builds went onto the television in one afternoon
+(native key bridge, focus fix, three instrumented variants) and the device could
 not tell them apart. `install -r` hid it completely. The install was never the
 risk: the risk was that the whole session was on-device debugging, and a build
 that silently failed to replace would have had someone reading new source while
@@ -4220,8 +4220,8 @@ unchanged so both Android clients read alike:
 
     major * 10000 + minor * 100 + patch        0.1.0 -> 100
 
-Enforced by `npm run version:check` from `pretest`. Both failure modes — absent,
-and stale at 1 — were confirmed to fail the check before it was wired in.
+Enforced by `npm run version:check` from `pretest`. Both failure modes (absent,
+and stale at 1) were confirmed to fail the check before it was wired in.
 
 **`verify-on-device.sh install` now asserts what landed**, comparing
 `versionCode` and `versionName` from `dumpsys` against what the APK declares,
@@ -4233,29 +4233,29 @@ as a failed replace.
 **Branching convention adopted** (Tom, project-wide, relayed by the phone
 client): work on `develop`, releases tagged on `main`, tags bare annotated
 semver, version bump inside the release commit, and **never name a branch after
-a version**. This repo had already made that mistake — `0.2.0` renamed to
+a version**. This repo had already made that mistake: `0.2.0` renamed to
 `develop` hours after creating it. Recorded in `AGENTS.md`.
 
 `0.1.0` is tagged at the commit that shipped `versionCode 1`, and the tag body
 says so. The tag records what ran on the television; correcting it retroactively
-would make it a lie. The phone client amended theirs instead, correctly — theirs
+would make it a lie. The phone client amended theirs instead, correctly; theirs
 had never been built from, so there was nothing to preserve.
 
 ## Decisions taken
 
 - **Focus-scoring duplication (Tom, 2026-09-12): accept it. No `@macha/tv`.**
-  The two scorers were compared that day and are identical line for line —
+  The two scorers were compared that day and are identical line for line:
   `../macha-client/src/hooks/useTvNavigation.ts:87-108` against
   `src/hooks/tvFocus.ts:71-95`: same `±1` deadzone, same `secondary * 0.2`, same
   `laneGap * 6`, matching `sequentialCandidate`. **The asymmetry to know:** all
   three constants are pinned by named tests here, but the web client's
   `scoreTvCandidate` is module-private and not directly unit-tested, so a drift
-  is loud on this side and quiet on theirs — **this repo's tests are the shared
+  is loud on this side and quiet on theirs; **this repo's tests are the shared
   guard**. Revisit if a third TV surface appears or the weights need to diverge
   per platform.
 - **This is now a git repository** (2026-09-13), pushed to
   `git@github.com:tomdionysus/macha-client-rn-android-tv.git`. Visibility
-  unconfirmed — see `ACTIVE.md` §3.2, which matters because the site session has
+  unconfirmed; see `ACTIVE.md` §3.2, which matters because the site session has
   published that this repo is not fetchable.
 
 ## Project and build
@@ -4265,14 +4265,14 @@ had never been built from, so there was nothing to preserve.
 - **Made TV-only explicitly.** `config-tv` emits `leanback required="false"`,
   which permits phone installs; `plugins/withAndroidTvOnly.js` overrides it to
   `required="true"` with touchscreen/faketouch not required. **Verified in the
-  artifact** with `aapt2 dump badging`, not in the source manifest — see the
+  artifact** with `aapt2 dump badging`, not in the source manifest; see the
   failure below for why that distinction was learned the hard way.
 - **Pinned to `armeabi-v7a`** because the target set is 32-bit ARM only, with
   the APK confirmed to contain `native-code: 'armeabi-v7a'`.
-- **Standalone release APK** — JS embedded, signed with the debug keystore, so
+- **Standalone release APK**: JS embedded, signed with the debug keystore, so
   it runs with no Metro server.
 - **Checks**: typecheck, 30 tests, and `expo export` proving `@macha/core`'s ESM
-  resolves through the RN bundler — which typechecking cannot tell you.
+  resolves through the RN bundler, which typechecking cannot tell you.
 
 ## Native player (`modules/macha-player`, Kotlin/Media3)
 
@@ -4282,10 +4282,10 @@ had never been built from, so there was nothing to preserve.
   says nothing about them.
 - **Audio focus** delegated to media3 (`handleAudioFocus = true`) rather than
   handled by hand. The intent is that ducking stays an internal multiplier that
-  cannot compound, unlike `expo-video`'s handler — but that is media3's
+  cannot compound, unlike `expo-video`'s handler, but that is media3's
   documented behaviour, **not something observed here**; confirming it is
   §1.5 of `ACTIVE.md`.
-- **`FLAG_KEEP_SCREEN_ON`**, which the WebView client never had — a CPU wake
+- **`FLAG_KEEP_SCREEN_ON`**, which the WebView client never had: a CPU wake
   lock alone does not stop a set dimming through a film.
 - **Hold-aware loading**: a `500` retried on the same node with exponential
   backoff, because failing over cannot help a fragment that no other node has.
@@ -4294,7 +4294,7 @@ had never been built from, so there was nothing to preserve.
 
 ## The first failover on hardware, and 0.4.0 (2026-09-20)
 
-**0.4.0 is tagged, pushed and on the television** — the release commit carries
+**0.4.0 is tagged, pushed and on the television**: the release commit carries
 the version bump, the tag is annotated bare semver on `main`, and the install
 script asserted `versionCode 400` against the APK rather than trusting it.
 
@@ -4319,14 +4319,14 @@ reading in `TODO/ACTIVE.md` §1.0. The short of it:
   and the endpoint change is the tell: `not-found` regenerates on the same node,
   a stall goes to the standby path, which is by construction elsewhere. If
   `expo-video` cannot raise a terminal error for a `404` on a fragment, the
-  `not-found` contract cannot reach this platform at all — nor Media3, AVPlayer
+  `not-found` contract cannot reach this platform at all, nor Media3, AVPlayer
   or a native HLS element anywhere else.
 
 ### What made it possible
 
 - **A session-id diagnostic** on the player, behind the Diagnostics toggle. The
-  node exposes no way to learn a session id — no list route, and `status`
-  reports a count — so a client-side tester could not run the web session's
+  node exposes no way to learn a session id (no list route, and `status`
+  reports a count), so a client-side tester could not run the web session's
   recipe at all. Tom asked for it; it took ten minutes and it is what turned an
   impossible test into a routine one.
 - **The bootstrap list is this site only** (`10.35.1.50`), Tom's call. Until
@@ -4336,7 +4336,7 @@ reading in `TODO/ACTIVE.md` §1.0. The short of it:
 ### Measurements
 
 - **`session_unused_idle_ms` means "has never served a stream object"**, not
-  "has been idle" — the server session's answer, after a paused direct-play
+  "has been idle": the server session's answer, after a paused direct-play
   session survived four and a half minutes against a 120 s clock. A session sets
   `stream_served` the first time it serves anything and then holds the full
   thirty minutes. The short clock exists to stop an abandoned session holding a
@@ -4346,20 +4346,20 @@ reading in `TODO/ACTIVE.md` §1.0. The short of it:
   every video type, with no structure saying which belongs to which profile
   group. The answer is an allocation attempt in the app, which is Tier 3's own
   experiment.
-- **Closing the player releases the transcode slot** — `running_video_transcode_pipelines`
+- **Closing the player releases the transcode slot**: `running_video_transcode_pipelines`
   went 1 → 0 on the node, so `terminateForPageExit` does what it claims.
 
 ### Navigation faults found by using it
 
 None of these is fixed; all were found by driving the set rather than by reading.
 
-- **Down from the password field lands on "Server settings", not "Sign in"** —
+- **Down from the password field lands on "Server settings", not "Sign in"**:
   the geometry favours it, and it is how this session signed in as nobody the
   first time and then read the 403s as a broken account.
 - **Leaving to Server settings and coming back clears both fields.**
 - **From the Settings screen the top nav bar cannot be reached at all.**
 - **A key press while the chrome is hidden only wakes it**, which is correct and
-  is the web client's behaviour — but it means the transport buttons need two
+  is the web client's behaviour, but it means the transport buttons need two
   presses within the four-second window, and every press this session made was
   slower than that, so pause never fired until the media key was used.
 
@@ -4367,7 +4367,7 @@ None of these is fixed; all were found by driving the set rather than by reading
 
 - **Committed the `file:` link to `develop` with a `git add -A`.** Caught while
   restoring the registry version, which is the check that found it. `main` was
-  never affected. It then turned out Tom wanted the link, so it stays — but it
+  never affected. It then turned out Tom wanted the link, so it stays, but it
   was luck rather than judgement, and the next `add -A` should be an `add` of
   named paths.
 - **Proposed the wrong cause for the transcode.** The theory was that the
@@ -4375,7 +4375,7 @@ None of these is fixed; all were found by driving the set rather than by reading
   all: it passes the previous session's preference echo and the *node* chooses,
   with less than core knew.
 - **Read "hevc allows one decoder instance" off an `awk` that paired decoder
-  names to numbers wrongly** — the `1`s belonged to the vp8, secure and Dolby
+  names to numbers wrongly**: the `1`s belonged to the vp8, secure and Dolby
   Vision decoders. Reported, then withdrawn an hour later.
 - **Said there was no RN test account in memory as though that settled it.**
   There was no *RN* account, but the web client's `webclient` was recorded in
@@ -4384,16 +4384,16 @@ None of these is fixed; all were found by driving the set rather than by reading
 
 ### Cross-session
 
-The server session **checked its own half and cleared it** — the documented
+The server session **checked its own half and cleared it** (the documented
 remux→transcode substitution did not fire for this session, proven from the
-node's journal — which is what narrowed the transcode to the client half in one
+node's journal), which is what narrowed the transcode to the client half in one
 step rather than three. It also asked for a priority ranking and took this
 client's: the metadata read-only windows first, because they cost a viewer
 nothing and an ingest everything, and that reasoning is now the stated reason
 for the ordering in their backlog.
 
 **Owed to this client when work resumes:** a saturated-node probe, which needs a
-real torrent completed first — their four synthetic attempts are marked void in
+real torrent completed first; their four synthetic attempts are marked void in
 their own backlog because a generator that reads from memory cannot reproduce a
 load that reads one disk and writes another. And they have asked for wall-clock
 stall timings rather than HTTP statuses, since this client cannot see statuses
@@ -4431,8 +4431,8 @@ the set (§1.7 and §0).
 - **`MediaStallWatchdog.useSourceBudgets()`** at every attach, promotions
   included. The watchdog outlives a generation while the hold belongs to a node.
 - **`PlaybackTransition`.** A warm standby is cut to **only on `continue`**. A
-  viewer's seek and a reap recovery arrive byte-identical — measured by the web
-  client — so it is the one bit no host can derive.
+  viewer's seek and a reap recovery arrive byte-identical (measured by the web
+  client), so it is the one bit no host can derive.
 
 ### Parking, which is the half a viewer would actually have noticed
 
@@ -4464,7 +4464,7 @@ and letting the coordinator read that as endpoint evidence.
   obvious move and is wrong: a fragment past the end of a live plan and a reaped
   session both answer `404 not_found`, one word of English apart in a body no
   loader surfaces. The web session caught that before it was built.
-- **Latched per attached source**, which is host-local memory by nature — only
+- **Latched per attached source**, which is host-local memory by nature: only
   the host knows that this element's later statusless error is the same event.
 - **Bounded against the runway**, which the core session asked for and is the
   part that had real teeth. Lateness spends the deferral, and a verdict arriving
@@ -4486,10 +4486,10 @@ throughout, because reading is the default here.
   `isEndpointRetryablePlaybackFailure` returns true for **both**. The floor is
   still `unknown`, for a different reason: it is core's documented answer for an
   unmapped status, and the standby behind it is the recovery that works without
-  knowing the cause. **The asymmetry that does hold is against `not-found`** — a
+  knowing the cause. **The asymmetry that does hold is against `not-found`**: a
   false one buys silence, a false `unknown` buys a standby.
 - **The floor justified with 9 s and 4 s**, two real measurements of entirely
-  other things — a join point built past a node's look-ahead frontier, and the
+  other things: a join point built past a node's look-ahead frontier, and the
   transport allowance elapsing on a dead node. The core session read them. The
   true comparison is stronger: four seconds spent to avoid a
   `generationAttemptBudgetMs()` of about nineteen on a node holding nothing.
@@ -4511,7 +4511,7 @@ throughout, because reading is the default here.
   idea. Core's guard for a dying witness is forward-only on the *position* and
   gated on a failover in flight; `forwardBufferMs` goes through untouched. A
   player that zeroes its buffer on the way down would write `no-cover` into the
-  decision — spending exactly what was being protected. It is also the wrong
+  decision, spending exactly what was being protected. It is also the wrong
   layer: one term of three, safe only after core changes anyway.
 - **A hidden element still buffers, and promoting one the moment it is ready
   starves the viewer seconds later.** Both from the web session's own Tier 3
@@ -4545,18 +4545,18 @@ verified things because of that.
   phone client does not, so coordinator-internal fixes reach two of the three
   codebases and silently miss one.
 - **`MediaStartWatchdog` and `MediaStallWatchdog` wired.** Until this,
-  `prepareAlternate` was unreachable — it is fed only by the optional
-  `subscribeDegradation` — so the entire failover apparatus was present with
+  `prepareAlternate` was unreachable (it is fed only by the optional
+  `subscribeDegradation`), so the entire failover apparatus was present with
   nothing able to trigger it. ExoPlayer raises no error for a frozen picture.
   **Wired, never fired**: no watchdog has triggered on hardware.
 - **`terminateForPageExit()` on AppState `background`**, deliberately not
   `inactive`, which is transient on Android. With `max_video_transcodes: 1` a
   leaked session costs the *next* viewer a 429.
-- **Async storage bridged to core's synchronous `StorageLike`** — hydrate once,
+- **Async storage bridged to core's synchronous `StorageLike`**: hydrate once,
   read from memory, write through a serialized chain so two writes to one key
   cannot land out of order.
 
-## Seamless failover, Tier 1 — `preflightSource` (2026-09-12)
+## Seamless failover, Tier 1: `preflightSource` (2026-09-12)
 
 `src/player/preflight.ts` + 27 tests. Core calls it before accepting a warm
 standby and destroys the standby when it returns `false`, so the module's one
@@ -4570,7 +4570,7 @@ that would have failed silently:
   concatenates, so `.../abc/index.m3u8` + `seg1.m4s` gives
   `.../index.m3u8seg1.m4s`. HLS playlists carry relative URIs as standard, so
   every media target would 404, every preflight would answer `false`, and **every
-  warm standby would be destroyed** — the web client's Tizen failure reproduced
+  warm standby would be destroyed**: the web client's Tizen failure reproduced
   by a different mechanism. Replaced with an RFC 3986 §5.3 resolver, checked
   case-by-case against Node's WHATWG `URL`: 17 of 17 identical.
 - **React Native's `fetch` ignores the `cache` option**, so the web version's
@@ -4586,7 +4586,7 @@ than deriving it from the mode (`types.ts:265` says not to infer it), and the
 coordinator is explicit that a transport preflight "must never gate creation of
 that standby". A source this walk cannot assess is not one it has judged.
 
-## Seamless failover, Tier 2 — the warm standby (2026-09-12)
+## Seamless failover, Tier 2: the warm standby (2026-09-12)
 
 A second `VideoPlayer`, primed when `preflightSource` finds the node serving and
 promoted when core calls `play()` with that source. 18 tests.
@@ -4596,7 +4596,7 @@ promoted when core calls `play()` with that source. 18 tests.
   carrying the source we were asked to preflight.
 - **The standby is muted and never started.** Starting it would make it compete
   for audio focus behind the active source.
-- **Promotion hands the surface over** — the promoted player is never told to
+- **Promotion hands the surface over**: the promoted player is never told to
   `replace`, which is the whole point: it has already buffered, and promotion
   itself was measured at 3 ms against buffering that costs seconds.
 - **A standby is released on `stop()` and `detach()`**, because it holds a
@@ -4605,7 +4605,7 @@ promoted when core calls `play()` with that source. 18 tests.
 
 **The one design point worth keeping:** the player a promotion replaces is
 *retired*, not released. The swap notifies presentation through a React state
-update, and React commits after the current task — so releasing inside the swap
+update, and React commits after the current task, so releasing inside the swap
 destroys a player the mounted `VideoView` is still rendering. Presentation calls
 `releaseRetiredPlayer()` from an effect keyed on the player instance, which by
 definition runs after commit. A test asserts the replaced player is **still
@@ -4618,9 +4618,9 @@ version of these tests asserted.
 named as the first thing Search needs. Reference-counted with an opaque token,
 so a menu opened over a search field nests and resumes independently and no
 caller can lift another's suspension. While suspended `handle()` refuses every
-command *including* notifying command observers — waking the player chrome on a
+command *including* notifying command observers (waking the player chrome on a
 keystroke meant for the platform keyboard would be as wrong as moving focus
-behind it — and `useTvNavigation` stands down entirely, since Back belongs to
+behind it), and `useTvNavigation` stands down entirely, since Back belongs to
 the IME and the transport keys would otherwise act on playback nobody can see.
 Distinct from a scope: a scope narrows what is reachable, this makes nothing
 reachable and leaves selection exactly where it was.
@@ -4648,7 +4648,7 @@ every client refactored onto it:
 | Moved | Now imported from core |
 | --- | --- |
 | `SERVER_SEGMENT_HOLD_MS` | had been three copies unable to see each other; `MEDIA_STALL_TIMEOUT_MS` is now expressed against it |
-| `playbackFailureKindForStatus` | protocol, not platform — native reports the raw status, the adapter applies core's rule |
+| `playbackFailureKindForStatus` | protocol, not platform: native reports the raw status, the adapter applies core's rule |
 | `checkPlatformSurface` | core declares the surface, so core ships its check |
 | `formatPlaybackTime` | common formatting |
 
@@ -4668,15 +4668,15 @@ every client refactored onto it:
   here is silent: an under-reporting probe means the node transcodes a library
   that would have direct-played and nothing prompts anyone to look.
 
-What is *not* built — search, music, status, endpoint editing, player options,
-volume, queue — is enumerated in [`ACTIVE.md`](ACTIVE.md) §2 and §4 rather than
+What is *not* built (search, music, status, endpoint editing, player options,
+volume, queue) is enumerated in [`ACTIVE.md`](ACTIVE.md) §2 and §4 rather than
 implied by omission here.
 
 ## Measurements taken
 
 - **Decoder inventory** off the TCL set: ac3, eac3, ac4, hevc, av01 and more
   present, against Chromium's `aac, opus, vorbis, mp3, flac`.
-- **`armeabi-v7a` only** — not in the brief, and easy to miss.
+- **`armeabi-v7a` only**: not in the brief, and easy to miss.
 - **Cluster node facts** (`pipeline_idle_ms: 60000`, `max_video_transcodes: 1`,
   libav 7.1.5, no ffmpeg/ffprobe), which validated core's 30 s standby window as
   half the reclaim interval rather than merely plausible.
@@ -4690,25 +4690,25 @@ Kept deliberately.
 ### Reported a core defect that did not exist
 
 Reported `PlaybackRuntime.attach` as taking an `HTMLElement`. True of the built
-`dist/`, false of core's source — it had already been widened to `PlaybackHost`.
+`dist/`, false of core's source; it had already been widened to `PlaybackHost`.
 The general trap survives: `dist:check` catches `dist` behind `src`, and nothing
 catches `src` ahead of its last build. It caught three sessions in one day.
 
 ### Shipped two APKs that would install on a phone
 
 Wrote the TV-only config plugin, added it to `app.json`, and did not re-run
-`expo prebuild` — so `android/` was generated before the plugin existed and the
+`expo prebuild`, so `android/` was generated before the plugin existed and the
 manifest still said `leanback required="false"`. **Verify the artifact, not the
 source.** This is now how the manifest is checked.
 
 ### Let a peer revise the project's purpose
 
 A peer reported that the WebView APK "plays" on the TCL set, and the README was
-rewritten to open *"Not because Android TV is unsupported — it works."* That is
+rewritten to open *"Not because Android TV is unsupported; it works."* That is
 wrong on its own terms: rendering a UI and showing a picture is not properly
 playing media. Reverted. Peer sessions supply evidence, not remit.
 
-The same error had already happened in the opposite direction — relaying a
+The same error had already happened in the opposite direction: relaying a
 peer's blanket "Android DOESN'T work" to Tom as fact, and having to retract it.
 Both were repeating instead of measuring.
 
@@ -4718,12 +4718,12 @@ Ran `uninstall` then `install` against a set on an unreliable link. The device
 dropped between them, leaving the outcome unknown and possibly a television with
 no Macha app. The two packages have **different ids and can coexist**, so there
 was never a reason to remove first. The script now installs, verifies, then
-removes — and refuses to remove anything if the install did not land.
+removes, and refuses to remove anything if the install did not land.
 
 ### A probe whose failure mode was a false alarm
 
 The platform-surface probe's `once` check needed a second dispatch, which needs
-`Event` and `dispatchEvent` — neither in core's declared surface, neither
+`Event` and `dispatchEvent`: neither in core's declared surface, neither
 guaranteed on Hermes. Their absence threw into the catch and reported a
 **required** member as absent. A required member wrongly marked absent is the
 worst output a probe can produce. Fixed before handing it over, with a test that
@@ -4742,7 +4742,7 @@ duplication it was meant to solve is real and still open in `ACTIVE.md`.
 a promoted standby was "unverified on **any** client". Both false: `macha-client`
 implements `preflightSource` and `addDirectSourceAlternative`
 (`src/platform/WebPlatform.ts:689` and `:685`) and it works on the Samsung set.
-The claim was reasoned entirely from what `expo-video` cannot do — true about the
+The claim was reasoned entirely from what `expo-video` cannot do, true about the
 *phone* client, then generalised to every peer without opening one.
 
 The inversion of the earlier lesson. "Peer sessions supply evidence, not remit"
@@ -4759,7 +4759,7 @@ all.
 
 The phone client explained a dead warm standby as the node reclaiming its
 pipeline after ~60 s idle. Measuring `pipeline_idle_ms: 60000` against core's
-30 s expiry showed a 2× margin — and their own figure disproved it more simply,
+30 s expiry showed a 2× margin, and their own figure disproved it more simply,
 since a standby promoted after **3 ms** cannot have aged into anything. Report
 withdrawn; the cause remains unknown and is in `ACTIVE.md`.
 
@@ -4767,13 +4767,13 @@ withdrawn; the cause remains unknown and is in `ACTIVE.md`.
 
 **The fourth wrong claim about the same feature**, and the one that came closest
 to doing damage: it had been written into `ACTIVE.md` §2.0, §2.1 and §2.4 as
-settled, and was repeated to Tom on 2026-09-12 as a permanent gap in parity —
+settled, and was repeated to Tom on 2026-09-12 as a permanent gap in parity:
 "no amount of screen work closes it". The reply was that seamless failover is
 the literal reason this repo exists and is not negotiable, which is correct.
 
 The evidence was real and the inference was not. `expo-video` does build its
 `OkHttpDataSource.Factory` internally (`utils/DataSourceUtils.kt:19-45`, a
-top-level function making a fresh `OkHttpClient`) with no injection point — that
+top-level function making a fresh `OkHttpClient`) with no injection point; that
 much was verified and still holds. The mistake was concluding from the
 **data-source layer** that handover was impossible at the **player layer**.
 
@@ -4793,7 +4793,7 @@ verified fact about one layer is not a conclusion about the layer above it.**
 The transport was inspected, the view was not, and three sections were written
 as settled on the strength of the half that was looked at.
 
-It also contradicted itself in plain sight — §2.4 called `preflightSource`
+It also contradicted itself in plain sight: §2.4 called `preflightSource`
 unimplementable while §2.1, on the same page, said porting the fetch preflight
 was "unblocked either way". A document disagreeing with itself is a signal that
 one half was reasoned rather than read.
@@ -4804,29 +4804,29 @@ one half was reasoned rather than read.
 2026-09-12 the tests were 30, not 15, and **`tsc` was failing** on
 `ExpoVideoAdapter.test.ts:158`: a hand-narrowed `{ forwardBufferMs: number }[]`
 collecting `PlaybackEvent`, whose `forwardBufferMs` is optional because a
-platform that cannot measure buffering omits it — the very distinction that test
+platform that cannot measure buffering omits it: the very distinction that test
 was written to check. Both fixed.
 
 It surfaced only because core landed playback fixes and the typecheck was run to
-see whether they had broken anything. They had not — core's `types.ts` diff is a
-doc comment — **and the check that was supposed to prove that had been broken
+see whether they had broken anything. They had not (core's `types.ts` diff is a
+doc comment), **and the check that was supposed to prove that had been broken
 here for some time.** A test suite that runs green while `tsc` fails is the
 reason the two are listed separately in this file; running one and reporting
 both is how the claim got made.
 
 ---
 
-## The remote works, and the premise holds (2026-09-13) — verified on the set
+## The remote works, and the premise holds (2026-09-13): verified on the set
 
 The day the television stopped being the blocker. Sign-in, D-pad navigation and
-playback all confirmed on the TCL, and §1.2 — the measurement this repository
-exists to make — has an answer.
+playback all confirmed on the TCL, and §1.2 (the measurement this repository
+exists to make) has an answer.
 
 ### The P0: 0.3.0 shipped a set whose remote died the first time anyone typed
 
 `TvTextInput` took a `tvFocus.suspend()` on `TextInput.onFocus` and released it
 on `onBlur`. **On Android TV `onBlur` never fires.** The leanback IME closes as
-its own window while the `ReactEditText` underneath keeps native focus —
+its own window while the `ReactEditText` underneath keeps native focus:
 measured on the set as `mInputShown=false` with `mServedView` still pointing at
 the field. So the suspension was held for the life of the process,
 `useTvNavigation` returned early on every key, and after typing once the D-pad
@@ -4835,7 +4835,7 @@ field. Nothing on screen said why; only restarting cleared it.
 
 Fixed three ways in 0.3.1, because the consequence is out of all proportion to
 the cause: release on `keyboardDidHide` (blurring the field, since `onBlur`
-will not come), release on unmount, and a **backstop in the key path** — a
+will not come), release on unmount, and a **backstop in the key path**: a
 suspension held while `Keyboard.isVisible()` is false is stale, so `resumeAll()`
 clears it and the key is handled. Reference counting cannot recover from a lost
 token by construction.
@@ -4852,9 +4852,9 @@ selecting it. A direction with a candidate silently skipped the first element;
 a direction with **no** candidate returned false, leaving the screen with no
 selection and no focus ring at all. Reproduced on the library after Back from a
 detail page: no ring anywhere, Up doing nothing however many times pressed.
-Fixed in 0.3.2 — the first press reveals focus, the second moves it.
+Fixed in 0.3.2: the first press reveals focus, the second moves it.
 
-### §1.2 — answered
+### §1.2: answered
 
 *28 Years Later*, direct-played:
 
@@ -4868,7 +4868,7 @@ Six channels on a **positional** mask, not the `0x8000003F` index mask, on an
 active track belonging to this app. The node transcoded nothing.
 
 **Two limits, stated because the measurement is owed to other sessions.**
-Criterion 1 (a platform E-AC-3 decoder in use, not AAC) is *inferred* — the
+Criterion 1 (a platform E-AC-3 decoder in use, not AAC) is *inferred*; the
 instantiated decoder's name was never captured. And the reading is at the
 AudioTrack and mixer layer, not the HAL output, so the panel rendering six
 *discrete* channels downstream is not proven; the same dump showed a
@@ -4883,7 +4883,7 @@ HLS VIDEO   h264, hevc
 HLS AUDIO   aac
 ```
 
-`HLS AUDIO: aac` is the line with consequences — this panel decodes `eac3` and
+`HLS AUDIO: aac` is the line with consequences: this panel decodes `eac3` and
 `ac4` natively, but we advertise AAC alone for HLS delivery.
 
 ### A prediction that did not come true
@@ -4900,25 +4900,25 @@ not apply to this title.
   button's dark red tint (`#160004e8`) *is* `chromeButtonFocused`. Focus was
   working; the screenshot was misread.
 - **"The server re-signs artwork URLs on every fetch, churning the cache key."**
-  Measured false by the web client — 836 refs, one `exp`, unmoved across 2.6
+  Measured false by the web client: 836 refs, one `exp`, unmoved across 2.6
   hours. The real cause was core stamping the preferred node's host onto every
   artwork URL, so an endpoint swap renamed every poster. Fixed in core with a
   sticky artwork host and `noteArtworkLoaded`.
 
 ### Also landed
 
-- **Hold-aware first-fragment wait** (`readiness.ts`) — restores what
+- **Hold-aware first-fragment wait** (`readiness.ts`): restores what
   `PlayerEngine.kt:450` did before the move to `expo-video`: a `500
   segment_not_ready` is waited out on the *same* node. The walk itself is
   core's `probeHlsReadiness`; only the retry budget is local. `preflight.ts`
   deleted in favour of core's `hlsWalk`.
-- **On-screen failure trail** (`failureTrail.ts`, `playbackLog.ts`) — built and
+- **On-screen failure trail** (`failureTrail.ts`, `playbackLog.ts`): built and
   shipped, and **not yet switchable on**; its Settings toggle is unreachable.
 - **`VolumeStore` copied out of core** with its storage key unchanged, after
   Tom ruled volume is player logic. An empty stored value reads as absent
   rather than as a deliberate mute, because `Number('')` is `0` and `0` is
-  finite — the one corrupt input that produces the come-up-silent failure.
-- **Adopted core `0.10.0`/`0.11.0`** — builds and passes, not ported.
+  finite: the one corrupt input that produces the come-up-silent failure.
+- **Adopted core `0.10.0`/`0.11.0`**: builds and passes, not ported.
 
 ### Swapping onto a seam finds more than reading it
 

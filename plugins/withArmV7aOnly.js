@@ -18,7 +18,7 @@ const withArmV7aOnly = (config) =>
 
     properties.push({
       type: 'comment',
-      value: 'Pinned by plugins/withArmV7aOnly.js — the target TV is 32-bit ARM only.',
+      value: 'Pinned by plugins/withArmV7aOnly.js: the target TV is 32-bit ARM only.',
     });
     properties.push({ type: 'property', key, value: 'armeabi-v7a' });
     return config;

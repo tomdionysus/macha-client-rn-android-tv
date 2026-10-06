@@ -31,7 +31,7 @@ say() { printf '\n\033[1m== %s ==\033[0m\n' "$1"; }
 connect() {
   "$ADB" connect "$TV" >/dev/null 2>&1
   if ! "$ADB" -s "$TV" shell true >/dev/null 2>&1; then
-    echo "TV not reachable at $TV — the set is powered off, or adb is not listening." >&2
+    echo "TV not reachable at $TV: the set is powered off, or adb is not listening." >&2
     echo "Routing is not usually the problem: 10.34.1.50 answering while .115 does not means the set is off." >&2
     exit 1
   fi
@@ -47,12 +47,12 @@ install)
   # Install first, then remove: the package ids differ and can coexist, so a
   # dropped link never leaves the set with no Macha app.
   say "Installing $APK"
-  [ -f "$APK" ] || { echo "APK missing — build it first." >&2; exit 1; }
-  "$ADB" -s "$TV" install -r -d "$APK" || { echo "install failed — nothing removed" >&2; exit 1; }
+  [ -f "$APK" ] || { echo "APK missing: build it first." >&2; exit 1; }
+  "$ADB" -s "$TV" install -r -d "$APK" || { echo "install failed, nothing removed" >&2; exit 1; }
 
   say "Confirming the new package is present before removing anything"
   if ! "$ADB" -s "$TV" shell "pm list packages" | tr -d '\r' | grep -qx "package:$PKG"; then
-    echo "$PKG not present after install — refusing to remove the existing app." >&2
+    echo "$PKG not present after install; refusing to remove the existing app." >&2
     exit 1
   fi
 
@@ -61,7 +61,7 @@ install)
   say "Confirming the device is running THIS build"
   aapt2="$(ls "${ANDROID_HOME:-$HOME/Library/Android/sdk}"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)"
   if [ -z "$aapt2" ]; then
-    echo "  aapt2 not found — cannot verify what landed. Continuing, unverified." >&2
+    echo "  aapt2 not found; cannot verify what landed. Continuing, unverified." >&2
   else
     apk_line="$("$aapt2" dump badging "$APK" 2>/dev/null | grep -m1 "^package:")"
     apk_code="$(printf '%s' "$apk_line" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")"
@@ -72,7 +72,7 @@ install)
     echo "  apk:    versionCode=$apk_code versionName=$apk_name"
     echo "  device: versionCode=$dev_code versionName=$dev_name"
     if [ "$apk_code" != "$dev_code" ] || [ "$apk_name" != "$dev_name" ]; then
-      echo "MISMATCH — the set is not running the APK just built." >&2
+      echo "MISMATCH: the set is not running the APK just built." >&2
       echo "Nothing removed. Do not debug against this install." >&2
       exit 1
     fi
@@ -150,10 +150,10 @@ bundle)
   # it in the APK's bundle.
   #
   # Each literal is searched in UTF-8 and UTF-16: Hermes stores any string with
-  # a non-ASCII character (`—`, `…`) as UTF-16, which a byte grep misses.
+  # a non-ASCII character (`…`, `·`) as UTF-16, which a byte grep misses.
   shift
   [ $# -gt 0 ] || { echo "usage: verify-on-device.sh bundle <literal>..." >&2; exit 1; }
-  [ -f "$APK" ] || { echo "APK missing — build it first." >&2; exit 1; }
+  [ -f "$APK" ] || { echo "APK missing: build it first." >&2; exit 1; }
   work="$(mktemp -d)"
   trap 'rm -rf "$work"' EXIT
   unzip -o -q "$APK" assets/index.android.bundle -d "$work" || {
@@ -182,7 +182,7 @@ print(0, "-")
       missing=$((missing + 1))
     fi
   done
-  [ "$missing" -eq 0 ] || { echo "$missing literal(s) absent — this APK does not carry the change." >&2; exit 1; }
+  [ "$missing" -eq 0 ] || { echo "$missing literal(s) absent: this APK does not carry the change." >&2; exit 1; }
   echo "  all present"
   ;;
 
@@ -193,8 +193,8 @@ logs)
   # (measured on `10.35.1.133`: zero ReactNativeJS lines in a session).
   say "What the PLATFORM reports (decoder, audio routing, media3)"
   "$ADB" -s "$TV" logcat -c
-  echo "Native only. For this client's own playback evidence — the chosen"
-  echo "instruction, the failure trail, a failover — use the on-screen trail:"
+  echo "Native only. For this client's own playback evidence (the chosen"
+  echo "instruction, the failure trail, a failover), use the on-screen trail:"
   echo "  Settings -> Diagnostics -> on, then reproduce; the failure overlay"
   echo "  prints the last dozen lines, lifted to 'info' while it is on."
   echo "A debug build ('npm run android') is the only one that mirrors those"

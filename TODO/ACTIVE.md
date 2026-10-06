@@ -1,13 +1,13 @@
 # Active
 
 Open work on the Macha Android TV client. What has landed is in
-[`COMPLETED.md`](COMPLETED.md), **including the mistakes** — read those before
+[`COMPLETED.md`](COMPLETED.md), **including the mistakes**: read those before
 re-deriving anything. Reasoning lives in [`../docs/HISTORY.md`](../docs/HISTORY.md);
 conventions and traps live in [`../AGENTS.md`](../AGENTS.md).
 
 ---
 
-## 0. Handover, 2026-10-04 — read this first after a clear
+## 0. Handover, 2026-10-04: read this first after a clear
 
 **What landed, and what went wrong, is in `COMPLETED.md`'s top section**
 (2026-10-01 to 2026-10-04), and the records behind every numbered item below

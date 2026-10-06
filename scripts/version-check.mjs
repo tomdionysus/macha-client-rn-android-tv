@@ -37,7 +37,7 @@ if (expo.version !== pkg.version) {
 const expected = versionCodeFor(expo.version);
 const actual = expo.android?.versionCode;
 if (actual === undefined) {
-  problems.push(`app.json has no android.versionCode — Expo would default it to 1, and every build would look identical to the device`);
+  problems.push(`app.json has no android.versionCode: Expo would default it to 1, and every build would look identical to the device`);
 } else if (actual !== expected) {
   problems.push(`android.versionCode is ${actual}, expected ${expected} for ${expo.version}`);
 }
@@ -58,7 +58,7 @@ if (existsSync(gradle)) {
     if (Number(code) !== expected) {
       problems.push(
         `android/app/build.gradle has versionCode ${code}, expected ${expected}`
-        + ' — run `npx expo prebuild --platform android` so the generated tree follows app.json',
+        + ': run `npx expo prebuild --platform android` so the generated tree follows app.json',
       );
     }
     if (name !== expo.version) {
