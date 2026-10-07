@@ -13,6 +13,7 @@ import {
   type MediaSortKey,
   type MediaSummary,
   type MusicHierarchyContext,
+  type PlaybackMode,
   type PlaybackNotice,
   type PlaybackStartProgress,
   type PlaybackStatusDescription,
@@ -192,13 +193,22 @@ export function startProgressText(progress: PlaybackStartProgress, node?: string
 /**
  * The status line while a new stream is prepared behind the one playing: the
  * web client's `preparingStreamText` (`macha-client/src/screens/PlayerScreen.tsx`).
- * A change names its node; a failover arrives as a start, whose `node` is the
- * one being replaced, so it names none.
+ * A change names its node, and a mode change the mode it switches to; a
+ * failover arrives as a start, whose `node` is the one being replaced, so it
+ * names none.
  */
-export function preparingStreamText(progress: PlaybackStartProgress | undefined, node?: string): string {
+export function preparingStreamText(
+  progress: PlaybackStartProgress | undefined,
+  node?: string,
+  mode?: PlaybackMode | 'choose',
+): string {
   const staged = progress && startProgressText({ ...progress, kind: 'change' }, progress.kind === 'change' ? node : undefined, true);
-  return staged ?? (node ? `Preparing new stream on ${node}…` : 'Preparing new stream…');
+  if (staged) return staged;
+  const what = mode && mode !== 'choose' ? `Switching to ${MODE_NAMES[mode]}` : 'Preparing new stream';
+  return node ? `${what} on ${node}…` : `${what}…`;
 }
+
+const MODE_NAMES: Record<PlaybackMode, string> = { direct: 'Direct', remux: 'Remux', transcode: 'Transcode' };
 
 // ── Versions and the quality ceiling ───────────────────────────────────────
 

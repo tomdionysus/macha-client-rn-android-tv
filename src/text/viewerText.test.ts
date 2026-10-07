@@ -215,6 +215,12 @@ describe('startProgressText', () => {
     expect(preparingStreamText(undefined)).toBe('Preparing new stream…');
   });
 
+  it('names the mode a change switches to, as the web client does', () => {
+    expect(preparingStreamText(undefined, 'fi-1', 'remux')).toBe('Switching to Remux on fi-1…');
+    expect(preparingStreamText(undefined, undefined, 'transcode')).toBe('Switching to Transcode…');
+    expect(preparingStreamText(undefined, undefined, 'choose')).toBe('Preparing new stream…');
+  });
+
   it('names the serving node through a change', () => {
     expect(preparingStreamText(progress({ kind: 'change', stage: 'encoding', outputMediaMs: 600, firstFragmentMs: 2_000 }), 'fi-1'))
       .toBe('Starting the new stream on fi-1: 30%');

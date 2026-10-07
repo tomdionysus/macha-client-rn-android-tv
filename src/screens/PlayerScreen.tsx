@@ -147,11 +147,13 @@ export function PlayerScreen({
    * the panel's.
    */
   const optionsOpenRef = useRef(false);
+  /** A change to a playing stream is being prepared; the chrome holds, as for the options panel. */
+  const changingRef = useRef(false);
 
   const showChrome = useCallback(() => {
     setChromeVisible(true);
     if (hideTimer.current) clearTimeout(hideTimer.current);
-    if (optionsOpenRef.current) return;
+    if (optionsOpenRef.current || changingRef.current) return;
     hideTimer.current = setTimeout(() => setChromeVisible(false), CHROME_HIDE_MS);
   }, []);
 
@@ -204,6 +206,22 @@ export function PlayerScreen({
     showChrome();
     tvFocus.select(PLAY_PAUSE_FOCUS_ID);
   }, [returnedFromExit, showChrome]);
+
+  // A change to a playing stream (a mode switch, a seek, a new track) holds the
+  // chrome up so its status line acknowledges the input, as the web client's
+  // controls stay up while `preparingSource`. Not at startup, where there is
+  // no session yet.
+  const changing = Boolean(playback?.preparingSource && playback.session);
+  useEffect(() => {
+    changingRef.current = changing;
+    if (changing) {
+      setChromeVisible(true);
+      if (hideTimer.current) clearTimeout(hideTimer.current);
+      hideTimer.current = undefined;
+    } else if (chromeVisibleRef.current) {
+      showChrome();
+    }
+  }, [changing, showChrome]);
 
   // The options panel takes the D-pad while open.
   useEffect(() => {
@@ -483,7 +501,7 @@ export function PlayerScreen({
                 // The endpoint is the one currently held (the node being replaced
                 // during a failover), or the stage a node reports.
                 <Text style={styles.streamLine}>
-                  {preparingStreamText(playback.startProgress, streamStatus?.endpoint)}
+                  {preparingStreamText(playback.startProgress, streamStatus?.endpoint, playback.pendingPreferences?.mode)}
                 </Text>
               ) : (
                 <>
