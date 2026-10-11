@@ -32,10 +32,8 @@ on. Pushing is Tom's word.
   Between releases every build reads 0.10.0 / 1000, so **only the md5 tells
   builds apart**; record it at every install.
 - **Core** is linked: `node_modules/@machafoundation/core` is a symlink to
-  `../macha-ts`. Typecheck, 403 tests and the export last passed against its
-  `develop` at `3d81053` (the mode-switch hold). Core has since moved to
-  `033f886` ("Name staging_unavailable from server 0.90.80"), **not checked
-  here**: rebuild its `dist` and re-run the three checks first. Its keys live
+  `../macha-ts`. Typecheck, 403 tests and the export pass against its
+  `develop` at `033f886` ("Name staging_unavailable from server 0.90.80"). Its keys live
   under `macha.core.`; this client's hydrate filter (`startsWith('macha')`)
   loads old and new.
 - **Servers:** every notice through 0.90.x was checked against this client
@@ -52,10 +50,12 @@ on. Pushing is Tom's word.
 ### The set
 
 - **`10.35.1.133`**, TCL Android 12, a 3840x2160 panel, 960x540 dp.
-  **Installed 2026-10-05 21:28:** `7a35e7d` (0.9.1, versionCode 901) on
-  linked core `cb55882`, APK md5 `7ef6221ca1454f6e874dd4cf131bac5c`, read
-  back off the set. Nothing from `42cb480` on is installed: core's paused
-  start, the card links, 0.10.0 and the mode-switch status are all unseen.
+  **Installed 2026-10-11 18:35:** `develop` at `1734ba2` (0.10.0,
+  versionCode 1000) on linked core `033f886` (clean tree, `dist` built
+  15:14:59 that day), APK md5 `b1041de55ab612fac8dbebda17f9e943`, read back
+  off the set. The set was idle (launcher in front, Macha's session stopped
+  18 h before). Not launched after. Unseen on it: core's paused start, the
+  card links, the mode-switch status.
   Diagnostics **On**, screen timeout `600000` as last recorded. It drops off
   the network for hours at a time; `adb mdns services` and a ping say whether
   it is back.
@@ -75,7 +75,7 @@ on. Pushing is Tom's word.
 ### Open, in order
 
 1. **Push `develop`** when Tom says (four commits, above).
-2. **Install `develop` on the set** when Tom says, then see: the standby
+2. **See on the set** (installed 2026-10-11), when Tom says: the standby
    return through core's paused start (`42cb480`); the card links (Down from
    an episode's card walks its series and season links, OK opens them); the
    mode switch ("Switching to Remux on fi-1…" held with the chrome up until
@@ -178,14 +178,14 @@ direct-play reap never reaches the player (P-1 below). The web client is
 
 ### Waiting on others
 
-- **Tom:** each push (item 1); when to install and drive the set; basemind
+- **Tom:** each push (item 1); when to drive the set; basemind
   (`/mcp` reconnect or a daemon restart); and four questions asked and not
   answered: whether to raise the "quorum N" label with the web client;
   whether to ask core about the sign-in 401 window; §2.11's switch name and
   whether off also hides the notice text; whether to copy core's new
   sentence about choosing files into `docs/principles-and-laws.md` (the two
   lines core reworded are copied, `0e36274`). Also §3.1 (what a proxy costs).
-- **Core:** nothing outstanding; `033f886` to check (above). **The web
+- **Core:** nothing outstanding. **The web
   client:** whether it keeps this client's marker colours (core will say).
   **The server:** deploying 0.83.0 and 0.84.0.
 
