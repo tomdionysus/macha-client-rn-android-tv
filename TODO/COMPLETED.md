@@ -1,5 +1,44 @@
 # Completed
 
+## 2026-10-06 to 2026-10-11: develop again, 0.10.0, card links, the mode-switch status
+
+**Asserted from source and tests**; nothing here has been seen on the set.
+
+- **The experiment merged** (`62962f9`, Tom's word): everything from
+  `experiment/object-ledger` is on `develop`, and the branch is deleted here
+  and on `origin`.
+- **Core's paused start** (`42cb480`): the standby return asks core's
+  `PlaybackRuntimeRequest.paused` (core `852514e`), replacing the local
+  `pauseOnFirstSnapshot`.
+- **Release `0.10.0`** (`0b12173`, annotated tag, pushed, Tom's word): core
+  `^0.22.0` from the registry, versionCode 1000 and leanback and
+  `armeabi-v7a` checked with `aapt2`, APK md5 `8f48712b…`, not installed.
+  `develop` returned to the core link at `506e8bd`.
+- **Em dashes removed** from documentation, code, comments and historical
+  markdown (`edd1ebb`, Tom's ask), and the two lines of the shared principles
+  taken in core's dash-free wording (`0e36274`).
+- **"Switching to Remux on fi-1…"** while core holds a mode change
+  (`c8372ba`, core `3d81053`): the web client's `preparingStreamText` with its
+  mode argument, ported word for word, and the chrome held up while a source
+  is prepared behind a live session, as the web does. Nothing here treats the
+  hold's paused intent as the viewer's pause. `ExpoVideoAdapter.play`
+  resolves at dispatch, which the player contract allows for a tear-down
+  host. Typecheck, 403 tests and the export pass; red first.
+- **Server notices 0.87 to 0.90.x checked**, nothing broke (`paced_by`,
+  `provider_unavailable`, list key order, the 409 message, the media-profile
+  404).
+
+### Mistakes
+
+- **The em dash pass edited `basemind.toml`** and broke basemind (Tom).
+  Reverted (`444f9d1`). Never include that file in a repo-wide text pass.
+- **Code was queried with grep and reads instead of basemind** (Tom: "You
+  must use basemind when querying code"). The scan he then asked for is
+  refused while the shared daemon holds the store lock; it waits on him.
+- **`npm install` kept the core symlink on `main`** from the lockfile. Fix:
+  remove `node_modules/@machafoundation/core`, then install the registry
+  version by name.
+
 ## 2026-10-06: card links
 
 - **An episode's series and season as links on its card** (Tom: "they

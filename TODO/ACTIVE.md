@@ -7,56 +7,56 @@ conventions and traps live in [`../AGENTS.md`](../AGENTS.md).
 
 ---
 
-## 0. Handover, 2026-10-04: read this first after a clear
+## 0. Handover, 2026-10-11: read this first after a clear
 
-**What landed, and what went wrong, is in `COMPLETED.md`'s top section**
-(2026-10-01 to 2026-10-04), and the records behind every numbered item below
-are in its second. This file is only where things stand and what is open.
+**What landed, and what went wrong, is in `COMPLETED.md`'s top sections**,
+and the records behind the numbered items below are further down it. This
+file is only where things stand and what is open.
 
 ### Work on `develop`
 
-The object-ledger experiment is closed (Tom, 2026-10-06): everything from
-`experiment/object-ledger` is on `develop` and the experiment branch is
-deleted, here and on `origin`. Releases go to `main` with core from the
-registry (AGENTS.md). API changes on the server's line are announced to
-core and every client before they ship; check each against everything this
-client depends on. Pushing is Tom's word.
+Work happens on `develop`; releases go to `main` with core from the registry
+(AGENTS.md). API changes on the server's line are announced to core and every
+client before they ship; check each against everything this client depends
+on. Pushing is Tom's word.
 
 ### Where things stand
 
+- **`develop` is four commits ahead of `origin/develop`** (`edd1ebb`,
+  `0e36274`, `444f9d1`, `c8372ba`): the em dash pass, core's principles
+  wording, the `basemind.toml` restore, and the mode-switch status. Not
+  pushed; push when Tom says.
 - **Release `0.10.0`** (tag annotated, pushed) is `0b12173` on `main`:
   versionCode 1000, core `^0.22.0` from the registry, APK md5
-  `8f48712b65d0e3384e9d94735ef425b5` (built from `main`, not installed). It
-  carries the availability work, the standby return, the card links and three
-  ported sentences. `develop` is `main` plus the core link; between releases
-  every build reads 0.10.0 / 1000, so **only the md5 tells builds apart**;
-  record it at every install. Typecheck, 402 tests and the export pass.
+  `8f48712b65d0e3384e9d94735ef425b5` (built from `main`, not installed).
+  Between releases every build reads 0.10.0 / 1000, so **only the md5 tells
+  builds apart**; record it at every install.
 - **Core** is linked: `node_modules/@machafoundation/core` is a symlink to
-  `../macha-ts` on its `develop` at `e34c22a`; the three checks pass
-  against its `dist`. Its keys now live under `macha.core.`, and
-  this client's hydrate filter (`startsWith('macha')`) loads old and new. This
-  client needs at least `1251cb2` (`availableToPlay`, `currentAvailability`,
-  `withoutAvailability`). Check `dist` carries a symbol before trusting a
-  build (AGENTS.md).
-- **Servers:** 0.82.0 (the files resource, per-file availability) is live on
-  both nodes. Announced, not deployed when written: **0.83.0** (availability on
-  every catalogue item, a fourth code `unavailable`) and **0.84.0**
-  (availability answered from the last survey across restarts and unreachable
-  peers, so `unknown` becomes rare and a value can be stale), and **0.87.0**
-  (a manager-only MusicBrainz tracks route; `diagnostics.repair.paced_by` and
-  `pace` on node status), which this client reads neither of. Everything from
-  the server since 0.74.0 was checked against this client: nothing breaks. The
-  `subsystems[].state` `starting` change does not reach this client.
+  `../macha-ts`. Typecheck, 403 tests and the export last passed against its
+  `develop` at `3d81053` (the mode-switch hold). Core has since moved to
+  `033f886` ("Name staging_unavailable from server 0.90.80"), **not checked
+  here**: rebuild its `dist` and re-run the three checks first. Its keys live
+  under `macha.core.`; this client's hydrate filter (`startsWith('macha')`)
+  loads old and new.
+- **Servers:** every notice through 0.90.x was checked against this client
+  (`paced_by`, `provider_unavailable`, list key order, the 409 message, the
+  media-profile 404): nothing breaks. Search keeps relevance order. Server
+  0.90.80's `staging_unavailable` is unchecked (comes with core `033f886`).
+- **basemind:** a `basemind scan` is refused while the shared daemon holds
+  the store lock, and its MCP tools were not loaded in the last session.
+  Tom's "Do a scan now" (2026-10-06) is waiting on `/mcp` reconnect (then
+  the MCP `admin` rescan) or a daemon restart. Never edit `basemind.toml` in
+  a repo-wide text pass: the em dash pass broke basemind.
 - gbni-1 **is** macnessa (`10.44.1.50`).
 
 ### The set
 
 - **`10.35.1.133`**, TCL Android 12, a 3840x2160 panel, 960x540 dp.
   **Installed 2026-10-05 21:28:** `7a35e7d` (0.9.1, versionCode 901) on
-  linked core `cb55882` (its working tree had uncommitted edits; `dist/index.js`
-  md5 `039d78a9`), APK md5 `7ef6221ca1454f6e874dd4cf131bac5c`, read back off
-  the set. Installed over Macha playing, on Tom's word; not launched after. It
-  carries `8e044b8` and the standby return. Diagnostics **On**, screen timeout `600000` as last recorded. It drops off
+  linked core `cb55882`, APK md5 `7ef6221ca1454f6e874dd4cf131bac5c`, read
+  back off the set. Nothing from `42cb480` on is installed: core's paused
+  start, the card links, 0.10.0 and the mode-switch status are all unseen.
+  Diagnostics **On**, screen timeout `600000` as last recorded. It drops off
   the network for hours at a time; `adb mdns services` and a ping say whether
   it is back.
 - Signed in as `tvtest`. Endpoints `http://10.35.1.50:7438` (fi-1, "Corvus
@@ -64,9 +64,8 @@ client depends on. Pushing is Tom's word.
   `https://macnessa.macha.network`.
 - **Tom and others watch this set.** Check `dumpsys media_session` (with
   `updated` against `/proc/uptime`) before any key **and between key bursts**.
-  Tom's "install now" over what was playing was for that install only.
-  **Tom's "Don't test" (2026-09-29) stands**: install when asked, drive the set
-  only when asked.
+  **Tom's "Don't test" stands**: install when asked, drive the set only when
+  asked.
 - **`10.34.1.115`** has not answered since before 2026-09-29. The other device
   on adb, `10.35.1.164` over TLS, is a **Blackview A85 phone**: the phone
   client's, and this APK requires leanback so it will not install there.
@@ -75,69 +74,62 @@ client depends on. Pushing is Tom's word.
 
 ### Open, in order
 
-1. **Pushed** to `97c90a4` on Tom's word (2026-10-04); push again when he
-   says.
-2. **See the availability markers on the set**, once server 0.83.0 is
+1. **Push `develop`** when Tom says (four commits, above).
+2. **Install `develop` on the set** when Tom says, then see: the standby
+   return through core's paused start (`42cb480`); the card links (Down from
+   an episode's card walks its series and season links, OK opens them); the
+   mode switch ("Switching to Remux on fi-1…" held with the chrome up until
+   the new stream presents, `c8372ba`).
+3. **See the availability markers on the set**, once server 0.83.0 is
    deployed and Tom says to drive it: a yellow outline triangle (partial), a
    red outline crossed circle on a greyed card that takes no focus
    (unavailable), a yellow question mark (unknown), at the artwork's top left;
    before the title on show and season headings and in the player. Continue
    Watching's markers come from `currentAvailability` and arrive a moment
    after the row. An unavailable Continue Watching card takes focus (for its
-   ×) and OK does nothing; that needs a build with `8e044b8` installed first.
-   The colours (#ff4d4f, #ffc53d, #08080ac9 disc) are this client's; core has
-   passed them to the web client, and says it will report if the web picks
-   others.
-3. **See on the set, when Tom says to:** the alphabet strip reached by Right
+   ×) and OK does nothing. A stale `unavailable` changes nothing (Tom). The
+   colours (#ff4d4f, #ffc53d, #08080ac9 disc) are this client's; core has
+   passed them to the web client.
+4. **See on the set, when Tom says to:** the alphabet strip reached by Right
    from the bottom row, and a letter bringing its titles to the top
    (`54c64ce`); the failover status line naming no node (`32d4a7f`); the
    too-slow-to-play screen with Try again and Choose another quality; the
    stepped-down notice; ", which the server can't do fast enough" (needs a
-   node's `transcode_rates`, empty until a transcode of a minute or more
-   finishes on it); the three error sentences ported from the web client
-   (no node answered; the server cannot be reached; the stream is no longer
-   available).
-4. **The next failover: capture `playback.coordinator source-failover-start`**,
+   node's `transcode_rates`); the ported sentences (no node answered; the
+   server cannot be reached; the stream is no longer available; "Converting
+   streams…"; "This item cannot be played here.").
+5. **The next failover: capture `playback.coordinator source-failover-start`**,
    whose `error` names what began it. The first failover seen on this client
-   (2026-09-28) has no recorded cause: it scrolled off the eight-line
-   Diagnostics overlay and logcat had rolled. Core's answer to a source neither
-   node serves at real speed is `too_slow_to_play` (built here, unseen).
-5. **OK on a Continue Watching card does two different things.** On
+   (2026-09-28) has no recorded cause.
+6. **OK on a Continue Watching card does two different things.** On
    2026-09-28 it opened *The Martian*'s detail page once and started playback
    once, both with focus confirmed on the card. Seen, unexplained.
-6. **Not yet seen on the set:** next episode on end across a season (needs a
+7. **Not yet seen on the set:** next episode on end across a season (needs a
    show with two seasons), and the `resource_limit` sentence on a switch back
    into transcode (needs a second viewer holding the slot).
-7. **Unexplained:** Tom's 4K press on *The Martian* that returned to the
+8. **Unexplained:** Tom's 4K press on *The Martian* that returned to the
    detail page with nothing said (2026-09-27 ~13:10), never reproduced.
-8. **Audio on the set's own speakers, one piece of work** (Tom, 2026-10-04:
-   items 8 and §1.8 together): stop `usePlayerVolume` applying a stored level
-   the player can no longer change, and do not advertise multichannel when
-   the output is the set's speakers (§1.8's gate, not the A/B first). Both
-   change what the set plays; confirm on the set when Tom says to drive it.
-9. **Remove the five native packages nothing in `src` imports** (Tom,
-   2026-10-04): `expo-keep-awake`, `expo-splash-screen`, `expo-system-ui`,
-   `react-native-safe-area-context`, `react-native-screens`. Expo or React
-   Native may need one natively: prebuild, build, and check the APK; prove on
-   the set at the next install.
-10. **§1.12:** Continue Watching is not per-account (core's storage).
-11. **§1.1** the top bar's ends.
-12. **Decided by Tom, 2026-10-04, not built:**
-    - The Status screen shows each node's inter-node traffic, as the web
-      client does.
-    - The web client is **not** told about the two TV-only focus rules: they
-      are a different UX.
-    - Music (§4.6): yes, as far as the web client has it.
-    - Series/season links on a card go where they say, which need not be
-      Back.
-    - A stale `unavailable` changes nothing: unavailable is not selectable,
-      however old; partial is.
-    - Still open: §3.1 (Tom asked what a proxy costs) and §2.11's switch.
-13. The rest of parity, §4.
+9. **Audio on the set's own speakers, one piece of work** (Tom, 2026-10-04):
+   stop `usePlayerVolume` applying a stored level the player can no longer
+   change, and do not advertise multichannel when the output is the set's
+   speakers (§1.8's gate). Both change what the set plays; confirm on the set
+   when Tom says to drive it. Approved, not started.
+10. **Remove the five native packages nothing in `src` imports** (Tom,
+    2026-10-04): `expo-keep-awake`, `expo-splash-screen`, `expo-system-ui`,
+    `react-native-safe-area-context`, `react-native-screens`. Expo or React
+    Native may need one natively: prebuild, build, and check the APK; prove on
+    the set at the next install. Approved, not started.
+11. **Approved, not started:** the Status screen shows each node's
+    inter-node traffic, as the web client does; Music as the web client has
+    it (§4.6); the artwork hedge (§4.3b).
+12. **§1.12:** Continue Watching is not per-account (core's storage).
+13. **§1.1** the top bar's ends.
+14. The rest of parity, §4.
 
 **Known limits, not open work:** the native-adapter trial is shelved (Tom,
 2026-09-24): a transcode reap recovers only after the buffer drains, and a
-direct-play reap never reaches the player (P-1 below).
+direct-play reap never reaches the player (P-1 below). The web client is
+**not** told about the two TV-only focus rules (Tom: a different UX).
 
 ### Tom's standing rulings that shape the UI
 
@@ -186,11 +178,16 @@ direct-play reap never reaches the player (P-1 below).
 
 ### Waiting on others
 
-- **Tom:** each push (item 1), when to drive the set (not now, 2026-10-04),
-  §3.1 and §2.11's switch.
-- **Core:** nothing outstanding. **The web client:** whether it keeps this
-  client's marker colours (core will say). **The server:** deploying 0.83.0
-  and 0.84.0.
+- **Tom:** each push (item 1); when to install and drive the set; basemind
+  (`/mcp` reconnect or a daemon restart); and four questions asked and not
+  answered: whether to raise the "quorum N" label with the web client;
+  whether to ask core about the sign-in 401 window; §2.11's switch name and
+  whether off also hides the notice text; whether to copy core's new
+  sentence about choosing files into `docs/principles-and-laws.md` (the two
+  lines core reworded are copied, `0e36274`). Also §3.1 (what a proxy costs).
+- **Core:** nothing outstanding; `033f886` to check (above). **The web
+  client:** whether it keeps this client's marker colours (core will say).
+  **The server:** deploying 0.83.0 and 0.84.0.
 
 ### Driving the set over adb
 
@@ -357,7 +354,7 @@ Every entry needs the set, and Tom's word to drive it.
   started: on the set's speakers do not advertise multichannel
   (`Capabilities.kt` reading `AudioManager`, with an `AudioDeviceCallback`).
   App gain cannot exceed unity. Tom chose the gate (2026-10-04); it is open
-  item 8.
+  item 9.
 - **1.12** Continue Watching is not per-account: core's `signOut` clears
   only the session key (measured; the fix is core's storage). Unseen on the
   set, status unclear: a resumed entry keeping its position (`a1e01c0`, core
