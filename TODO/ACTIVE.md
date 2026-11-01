@@ -271,8 +271,10 @@ All work is driven against `10.35.1.133` (`verify-on-device.sh`'s default).
 | Surface | 3840×2160 panel, **1920×1080 override at density 320 → 960×540 dp** | unmeasured | 1920×1080 at density 240 (override) → 1280×720 dp |
 | Site | `10.35.1.x`, node `10.35.1.50` | `10.34.1.x`, node `10.34.1.50` | `10.44.1.x`, node `10.44.1.50` |
 
-Both are `leanback_only`, `type.television`, no touchscreen. Addresses are
-DHCP and have moved; `getprop ro.product.manufacturer` must say **TCL**.
+All three are `type.television` with leanback; the TCL sets report no
+touchscreen, the box reports one. Addresses are DHCP and have moved;
+`getprop ro.product.manufacturer` says **TCL** for the sets and
+**RockChip** for the box.
 
 - **Network adb is switched on at the set** (Developer options), which then
   asks on screen to authorise this host's key
