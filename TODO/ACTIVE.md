@@ -66,6 +66,13 @@ on. Pushing is Tom's word.
   `updated` against `/proc/uptime`) before any key **and between key bursts**.
   **Tom's "Don't test" stands**: install when asked, drive the set only when
   asked.
+- **`10.44.1.211`**, a RockChip Android TV box (`X88MiNi14TV.E1010.786.FE`),
+  Android 14 (SDK 34), `armeabi-v7a`, 1920x1080 at density 240 (overridden
+  from 320), so 1280x720 dp; leanback, and it also reports a touchscreen. On
+  the gbni-1 site. **Installed 2026-11-01 19:21:** the same APK as `.133`
+  (md5 `b1041de55ab612fac8dbebda17f9e943`), read back off the box, which was
+  idle on the launcher. Not launched; not signed in. The same idle check
+  applies before any key.
 - **`10.34.1.115`** has not answered since before 2026-09-29. The other device
   on adb, `10.35.1.164` over TLS, is a **Blackview A85 phone**: the phone
   client's, and this APK requires leanback so it will not install there.
@@ -256,13 +263,13 @@ TV=10.35.1.133:5555 ./scripts/verify-on-device.sh install
 All work is driven against `10.35.1.133` (`verify-on-device.sh`'s default).
 `10.34.1.115` is updated when it happens to be up; the app is not run on it.
 
-| | `10.35.1.133` | `10.34.1.115` |
-| --- | --- | --- |
-| Model | TCL `G10_4K_GB_NF_32BIT` | TCL 55B6B |
-| Android | **12** (SDK 31) | 11 |
-| ABI | `armeabi-v7a,armeabi` | `armeabi-v7a,armeabi` |
-| Surface | 3840×2160 panel, **1920×1080 override at density 320 → 960×540 dp** | unmeasured |
-| Site | `10.35.1.x`, node `10.35.1.50` | `10.34.1.x`, node `10.34.1.50` |
+| | `10.35.1.133` | `10.34.1.115` | `10.44.1.211` |
+| --- | --- | --- | --- |
+| Model | TCL `G10_4K_GB_NF_32BIT` | TCL 55B6B | RockChip `X88MiNi14TV` box |
+| Android | **12** (SDK 31) | 11 | 14 (SDK 34) |
+| ABI | `armeabi-v7a,armeabi` | `armeabi-v7a,armeabi` | `armeabi-v7a,armeabi` |
+| Surface | 3840×2160 panel, **1920×1080 override at density 320 → 960×540 dp** | unmeasured | 1920×1080 at density 240 (override) → 1280×720 dp |
+| Site | `10.35.1.x`, node `10.35.1.50` | `10.34.1.x`, node `10.34.1.50` | `10.44.1.x`, node `10.44.1.50` |
 
 Both are `leanback_only`, `type.television`, no touchscreen. Addresses are
 DHCP and have moved; `getprop ro.product.manufacturer` must say **TCL**.
