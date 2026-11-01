@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { Keyboard, StyleSheet, Text, TextInput, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { Focusable } from './Focusable';
+import { selectRelease } from '../hooks/selectRelease';
 import { tvFocus } from '../hooks/tvFocus';
 import { colour, font, radius, rem, type } from '../styles/theme';
 
@@ -75,8 +76,8 @@ export function TvTextInput({
         focusId={focusId}
         scope={scope}
         defaultFocus={defaultFocus}
-        // D-pad centre hands over to the keyboard.
-        onSelect={() => input.current?.focus()}
+        // D-pad centre hands over to the keyboard once OK is up: see `selectRelease`.
+        onSelect={() => selectRelease.hold(() => input.current?.focus())}
         style={[styles.shell, boxStyle]}
         focusedStyle={[styles.shellFocused, boxFocusedStyle]}
       >

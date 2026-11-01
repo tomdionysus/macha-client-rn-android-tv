@@ -60,15 +60,23 @@ class MachaTvInputModule : Module() {
   private fun handleKeyEvent(event: KeyEvent): Boolean {
     val command = COMMANDS[event.keyCode] ?: return false
 
-    // ACTION_DOWN only: `useTvNavigation` ignores the action, so emitting both
-    // would move focus twice per press. `repeatCount` is passed so JavaScript
-    // decides about held keys. ACTION_UP is still consumed below.
+    // Commands fire on ACTION_DOWN only; `repeatCount` is passed so JavaScript
+    // decides about held keys. OK's ACTION_UP is reported separately as
+    // `selectRelease`, for what must wait until the key is up (raising the IME).
     if (event.action == KeyEvent.ACTION_DOWN) {
       sendEvent(
         EVENT_NAME,
         mapOf(
           "eventType" to command,
           "repeatCount" to event.repeatCount,
+        ),
+      )
+    } else if (event.action == KeyEvent.ACTION_UP && command == "select") {
+      sendEvent(
+        EVENT_NAME,
+        mapOf(
+          "eventType" to "selectRelease",
+          "repeatCount" to 0,
         ),
       )
     }

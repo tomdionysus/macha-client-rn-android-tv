@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { BackHandler, Keyboard, type View, type LayoutChangeEvent } from 'react-native';
 import { tvFocus, type TvCommand, type TvDirection } from './tvFocus';
 import { addTvKeyListener } from '../../modules/macha-player/tvInput';
+import { selectRelease } from './selectRelease';
 
 /**
  * The TV remote in the web client's command vocabulary. `select` is the D-pad
@@ -39,6 +40,12 @@ export function useTvNavigation(options: TvNavigationOptions = {}): void {
     () =>
       addTvKeyListener((event) => {
         const handlers = latest.current;
+
+        if (event.eventType === 'selectRelease') {
+          selectRelease.released();
+          return;
+        }
+        selectRelease.pressed();
 
         // Suspended: every key, transport keys included, belongs to the IME.
         // A suspension whose holder went away would disable the remote for

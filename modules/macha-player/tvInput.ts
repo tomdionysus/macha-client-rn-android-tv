@@ -7,7 +7,10 @@ import { requireNativeModule } from 'expo-modules-core';
  */
 
 export interface TvKeyEvent {
-  /** The web client's command vocabulary: up/down/left/right/select and the transport keys. */
+  /**
+   * The web client's command vocabulary: up/down/left/right/select and the
+   * transport keys, each on key-down; plus `selectRelease` when OK comes up.
+   */
   eventType: string;
   /** 0 on the first press; increments while a direction is held. */
   repeatCount: number;
