@@ -1,5 +1,24 @@
 # Completed
 
+## 2026-11-01 to 2026-11-03: the RockChip box, the keyboard, restart
+
+- **The keyboard opens on OK's release** (`f78f2e7`): the box's
+  `BoxLatinIME` crashed (`NullPointerException` at `LatinIME.onKeyUp`) on
+  the key-up of the press that raised it. The key bridge reports OK's
+  release as `selectRelease`; `TvTextInput` opens on it. Red first. On the
+  box the keyboard then took typing with no crash, but that run raised it by
+  focus, not OK, so the OK path itself is unproven there.
+- **Restart, and the old session cleared on an endpoint change**
+  (`bda09c7`): Settings has a Restart button (a React host reload through
+  the new `MachaApp` native module), and Save endpoints restarts. A changed
+  list first signs the old session out through core (local clear, then
+  revoke) and forgets the old cluster's discovered nodes. Ordering tests red
+  first. **Measured on the box 2026-11-03 22:20:** Restart reloaded the app
+  in the same process and came back on the sign-in screen. Save with a
+  changed list is unseen.
+- **No TV on `192.168.1.0/24`** takes the app; a Bush set there runs TiVo
+  OS (Linux, Vewd HTML5 apps), which cannot run React Native.
+
 ## 2026-10-06 to 2026-10-11: develop again, 0.10.0, card links, the mode-switch status
 
 **Asserted from source and tests**; nothing here has been seen on the set.

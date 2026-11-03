@@ -66,12 +66,17 @@ on. Pushing is Tom's word.
   `updated` against `/proc/uptime`) before any key **and between key bursts**.
   **Tom's "Don't test" stands**: install when asked, drive the set only when
   asked.
-- **`10.44.1.211`**, a RockChip Android TV box (`X88MiNi14TV.E1010.786.FE`),
-  Android 14 (SDK 34), `armeabi-v7a`, 1920x1080 at density 240 (overridden
-  from 320), so 1280x720 dp; leanback, and it also reports a touchscreen. On
-  the gbni-1 site. **Installed 2026-11-01 19:21:** the same APK as `.133`
-  (md5 `b1041de55ab612fac8dbebda17f9e943`), read back off the box, which was
-  idle on the launcher. Not launched; not signed in. The same idle check
+- **`10.44.1.201`** (was `.211`; serial `MNIC1801600855`), a RockChip
+  Android TV box (`X88MiNi14TV.E1010.786.FE`), Android 14 (SDK 34),
+  `armeabi-v7a`, 1920x1080 at density 240 (overridden from 320), so
+  1280x720 dp; leanback, and it also reports a touchscreen. On the gbni-1
+  site; reaches gbni-1 (`10.44.1.50`) and macnessa, not fi-1.
+  **Installed 2026-11-03 22:18:** `bda09c7`, APK md5
+  `f51f7b36694a9c5be4ce81fda925af38`, read back off the box. Endpoint
+  `https://macnessa.macha.network`; not signed in (see open item 1). Its
+  keyboard is the vendor's `BoxLatinIME`, which crashed on a stray OK
+  key-up (fixed here, `f78f2e7`); moving focus onto a text field can raise
+  it without OK. Its Play Store cannot be signed in. The same idle check
   applies before any key.
 - **`10.34.1.115`** has not answered since before 2026-09-29. The other device
   on adb, `10.35.1.164` over TLS, is a **Blackview A85 phone**: the phone
@@ -81,6 +86,10 @@ on. Pushing is Tom's word.
 
 ### Open, in order
 
+0. **Sign-in is refused by the cluster** (2026-11-03): both macnessa and
+   gbni-1 (server 0.91.5) answer `401 invalid_credentials` for `tvtest` and,
+   by Tom's report, for his own account. Server-side; not raised with the
+   server session yet.
 1. **Push `develop`** when Tom says (four commits, above).
 2. **See on the set** (installed 2026-10-11), when Tom says: the standby
    return through core's paused start (`42cb480`); the card links (Down from
