@@ -5,7 +5,8 @@
   "android": {
     "modules": [
       "foundation.macha.player.MachaPlayerModule",
-      "foundation.macha.tvinput.MachaTvInputModule"
+      "foundation.macha.tvinput.MachaTvInputModule",
+      "foundation.macha.app.MachaAppModule"
     ]
   }
 }

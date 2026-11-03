@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import {
   checkPlatformSurface,
   displayQualityClass,
+  sessionManager,
   type PlaybackCapabilities,
   type QualityClass,
 } from '@machafoundation/core';
@@ -14,7 +15,11 @@ import {
   getBootstrapEndpoints,
   getDiscoveredEndpoints,
   setBootstrapEndpoints,
+  setDiscoveredEndpoints,
 } from '../state/client';
+import { flushStorage } from '../state/storage';
+import { changeEndpoints, restartAfterFlush } from '../app/endpointChange';
+import { restartApplication } from '../../modules/macha-player/app';
 import { Focusable } from '../components/Focusable';
 import { Button } from '../components/Button';
 import { TvTextInput } from '../components/TvTextInput';
@@ -100,7 +105,11 @@ export function SettingsScreen(): React.JSX.Element {
           ? 'Checking system state…'
           : 'Server online; catalogue synchronising';
 
+  const [restarting, setRestarting] = useState(false);
+
+  /** The registry is built from the list at startup, so saving restarts the client. */
   const saveEndpoints = () => {
+    if (restarting) return;
     const parsed = endpoints
       .split(/[\n,]/)
       .map((entry) => entry.trim())
@@ -109,9 +118,28 @@ export function SettingsScreen(): React.JSX.Element {
       setEndpointNotice('Give at least one endpoint, for example http://macha-node:7438');
       return;
     }
-    setBootstrapEndpoints(parsed);
-    // The registry is built from this list at startup, hence the restart.
-    setEndpointNotice('Saved. Restart the app to connect to these.');
+    setRestarting(true);
+    setEndpointNotice('Saved. Restarting…');
+    void changeEndpoints(getBootstrapEndpoints(), parsed, {
+      signOut: () => sessionManager.signOut(),
+      forgetDiscovered: () => setDiscoveredEndpoints([]),
+      save: setBootstrapEndpoints,
+      flush: flushStorage,
+      restart: restartApplication,
+    }).catch(() => {
+      setRestarting(false);
+      setEndpointNotice('Saved, but Macha could not restart. Close it and open it again to connect to these.');
+    });
+  };
+
+  const restart = () => {
+    if (restarting) return;
+    setRestarting(true);
+    setEndpointNotice('Restarting…');
+    void restartAfterFlush({ flush: flushStorage, restart: restartApplication }).catch(() => {
+      setRestarting(false);
+      setEndpointNotice('Macha could not restart. Close it and open it again.');
+    });
   };
 
   return (
@@ -192,12 +220,18 @@ export function SettingsScreen(): React.JSX.Element {
             onSubmit={saveEndpoints}
             placeholder="http://macha-node:7438"
           />
-          <Button
-            label="Save endpoints"
-            onSelect={saveEndpoints}
-            onFocusChange={(focused) => focused && revealRow('connection')}
-            style={styles.buttonPlacement}
-          />
+          <View style={styles.connectionActions}>
+            <Button
+              label="Save endpoints"
+              onSelect={saveEndpoints}
+              onFocusChange={(focused) => focused && revealRow('connection')}
+            />
+            <Button
+              label="Restart"
+              onSelect={restart}
+              onFocusChange={(focused) => focused && revealRow('connection')}
+            />
+          </View>
           {endpointNotice ? <Text style={styles.notice}>{endpointNotice}</Text> : null}
           {getDiscoveredEndpoints().length > 0 ? (
             <>
@@ -527,9 +561,11 @@ const styles = StyleSheet.create({
     color: colour.textDim,
     fontSize: type.small,
   },
-  /** `.settings button { margin: .7rem 0 }`, left-aligned under its field. */
-  buttonPlacement: {
+  /** `.settings button { margin: .7rem 0 }`, left-aligned under the endpoint field. */
+  connectionActions: {
+    flexDirection: 'row',
     alignSelf: 'flex-start',
+    gap: rem(0.8),
     marginTop: rem(0.8),
   },
   // `.player-option-group { grid-template-columns: 6.5rem 1fr }`
