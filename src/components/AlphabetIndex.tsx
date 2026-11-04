@@ -15,9 +15,15 @@ export const alphabetStripWidth = rem(2.7);
 export function AlphabetIndex({
   availableKeys,
   onSelect,
+  scrollOffset,
 }: {
   availableKeys: Set<AlphabetIndexKey>;
   onSelect: (key: AlphabetIndexKey) => void;
+  /**
+   * How far the list beside the strip is scrolled, so Left from a letter
+   * reaches the row level with it and not the row that was there unscrolled.
+   */
+  scrollOffset?: number;
 }): React.JSX.Element {
   return (
     <View style={styles.strip}>
@@ -28,6 +34,7 @@ export function AlphabetIndex({
             key={key}
             focusId={`alphabet:${key}`}
             rail
+            scrollOffset={scrollOffset}
             disabled={!available}
             onSelect={() => onSelect(key)}
             ring={false}

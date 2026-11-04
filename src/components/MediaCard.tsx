@@ -7,7 +7,7 @@ import { AvailabilityMarker } from './AvailabilityMarker';
 import { cardInteraction } from './availability';
 import { LazyArtwork } from './LazyArtwork';
 import { mediaFocusId } from '../hooks/useAlphabetIndex';
-import { tvFocus } from '../hooks/tvFocus';
+import { tvFocus, type FocusRect } from '../hooks/tvFocus';
 import { useMacha } from '../app/MachaProvider';
 import { colour, focusFrame, font, layout, px, radius, rem, type } from '../styles/theme';
 
@@ -22,6 +22,7 @@ export function MediaCard({
   progress,
   onFocusChange,
   onExtent,
+  focusRect,
   addressable = false,
   squareInPosterHeight = false,
   onRemove,
@@ -43,6 +44,8 @@ export function MediaCard({
   onFocusChange?: (focused: boolean) => void;
   /** This card's box, for a scroller following focus. */
   onExtent?: (box: { x: number; y: number; width: number; height: number }) => void;
+  /** The card's focus rectangle, given rather than measured (a windowed grid). */
+  focusRect?: FocusRect;
   /** Draw a remove button over the card, as its own focus target (Continue Watching). */
   onRemove?: () => void;
   /**
@@ -98,6 +101,7 @@ export function MediaCard({
           }
         : {})}
       onExtent={onExtent}
+      rect={focusRect}
       style={styles.card}
       focusedStyle={styles.cardFocused}
     >

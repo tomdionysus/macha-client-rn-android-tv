@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { BackHandler, Keyboard, type View, type LayoutChangeEvent } from 'react-native';
-import { tvFocus, type TvCommand, type TvDirection } from './tvFocus';
+import { tvFocus, type FocusRect, type TvCommand, type TvDirection } from './tvFocus';
 import { addTvKeyListener } from '../../modules/macha-player/tvInput';
 import { selectRelease } from './selectRelease';
 
@@ -113,6 +113,19 @@ export interface UseFocusableOptions {
   onDirection?: (direction: TvDirection) => void;
   /** A side rail, reachable sideways from any row. See `Focusable.rail` in `tvFocus.ts`. */
   rail?: boolean;
+  /**
+   * This element's rectangle, given rather than measured, in the coordinates
+   * the scorer compares (see `FocusRect`). For a windowed list, whose items
+   * mount at different scroll positions and so measure inconsistently.
+   */
+  rect?: FocusRect;
+  /**
+   * How far the content beside this element is scrolled, for an element
+   * pinned over a scroller (the alphabet strip). Scrolled content is compared
+   * at its unscrolled position, so the pinned element is moved down by the
+   * scroll to stand level with what the viewer sees beside it.
+   */
+  scrollOffset?: number;
 }
 
 export interface UseFocusableResult {
@@ -146,6 +159,8 @@ export function useFocusable(options: UseFocusableOptions = {}): UseFocusableRes
       ownsDirection: (direction) => latest.current.ownsDirection?.(direction) ?? false,
       onDirection: (direction) => latest.current.onDirection?.(direction),
       rail: options.rail,
+      // Unregistering drops the rectangle, so a given one comes back with it.
+      ...(latest.current.rect ? { rect: latest.current.rect } : {}),
     });
   }, [id, options.defaultFocus, options.scope, options.rail]);
 
@@ -165,14 +180,33 @@ export function useFocusable(options: UseFocusableOptions = {}): UseFocusableRes
     }
   }, [id, options.disabled]);
 
+  const given = options.rect;
+  useLayoutEffect(() => {
+    if (given) tvFocus.measure(id, given);
+  }, [id, given?.left, given?.top, given?.width, given?.height]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const measured = given === undefined;
+  const scrollOffset = options.scrollOffset ?? 0;
+  const offset = useRef(scrollOffset);
+  offset.current = scrollOffset;
+  /** The rectangle as measured in the window, before the scroll offset. */
+  const windowRect = useRef<FocusRect | undefined>(undefined);
+  useLayoutEffect(() => {
+    const rect = windowRect.current;
+    if (rect) tvFocus.measure(id, { ...rect, top: rect.top + scrollOffset });
+  }, [id, scrollOffset]);
+
   const onLayout = useCallback(
     (_event: LayoutChangeEvent) => {
+      if (!measured) return;
       // This callback often lands before registration; the registry holds it (`pendingRects`).
       ref.current?.measureInWindow((left, top, width, height) => {
-        if (width > 0 && height > 0) tvFocus.measure(id, { left, top, width, height });
+        if (width <= 0 || height <= 0) return;
+        windowRect.current = { left, top, width, height };
+        tvFocus.measure(id, { left, top: top + offset.current, width, height });
       });
     },
-    [id],
+    [id, measured],
   );
 
   return { focused, onLayout, ref };

@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useFocusable } from '../hooks/useTvNavigation';
-import type { TvDirection } from '../hooks/tvFocus';
+import type { FocusRect, TvDirection } from '../hooks/tvFocus';
 import { colour, radius } from '../styles/theme';
 
 export interface FocusableProps {
@@ -29,6 +29,10 @@ export interface FocusableProps {
   onDirection?: (direction: TvDirection) => void;
   /** A side rail, reachable sideways from any row (the alphabet strip). */
   rail?: boolean;
+  /** This element's focus rectangle, given rather than measured. See `UseFocusableOptions.rect`. */
+  rect?: FocusRect;
+  /** The scroll beside a pinned element. See `UseFocusableOptions.scrollOffset`. */
+  scrollOffset?: number;
 }
 
 /**
@@ -53,6 +57,8 @@ export const Focusable = forwardRef<View, FocusableProps>(function Focusable(
     ownsDirection,
     onDirection,
     rail,
+    rect,
+    scrollOffset,
   },
   _forwardedRef,
 ) {
@@ -65,6 +71,8 @@ export const Focusable = forwardRef<View, FocusableProps>(function Focusable(
     ownsDirection,
     onDirection,
     rail,
+    rect,
+    scrollOffset,
   });
 
   const previous = useRef(focused);

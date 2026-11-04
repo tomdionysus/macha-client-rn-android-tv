@@ -348,6 +348,11 @@ class TvFocusRegistry {
     this.pendingRestoreId = id;
   }
 
+  /** The card a restore is waiting for, so a windowed list can mount it. */
+  pendingRestore(): string | undefined {
+    return this.pendingRestoreId;
+  }
+
   /** Diagnostic: how many registered focusables have a measured rect. */
   debugGeometry(): string {
     const all = [...this.focusables.values()];
