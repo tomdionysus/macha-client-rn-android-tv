@@ -348,6 +348,11 @@ class TvFocusRegistry {
     this.pendingRestoreId = id;
   }
 
+  /** The rectangle the scorer holds for this id, for a scroller following focus. */
+  rectOf(id: string): FocusRect | undefined {
+    return this.focusables.get(id)?.rect;
+  }
+
   /** The card a restore is waiting for, so a windowed list can mount it. */
   pendingRestore(): string | undefined {
     return this.pendingRestoreId;

@@ -21,10 +21,11 @@ import { Focusable } from '../components/Focusable';
 import { RefreshIcon } from '../components/NavIcons';
 import { AlphabetIndex, alphabetStripWidth } from '../components/AlphabetIndex';
 import { availableToPlay } from '@machafoundation/core';
-import { mediaFocusId, useAlphabetIndex } from '../hooks/useAlphabetIndex';
+import { isMediaFocusId, mediaFocusId, useAlphabetIndex } from '../hooks/useAlphabetIndex';
 import { ErrorMessage, Loading, PageTitle } from '../components/Status';
 import { jumpTarget, scrollTarget } from '../hooks/focusScroll';
 import { tvFocus } from '../hooks/tvFocus';
+import { FocusScrollContentContext, type FocusScrollContent } from '../hooks/focusScrollContent';
 import { CARD_FRAME, colour, controlRow, focusFrame, layout, pageGutter, px, rem } from '../styles/theme';
 
 /**
@@ -57,11 +58,25 @@ export function SearchScreen({
   const alphabet = useAlphabetIndex(useMemo(() => (indexed ? ordered.filter(availableToPlay) : []), [indexed, ordered]));
 
   const scroller = useRef<ScrollView | null>(null);
-  const viewportHeight = useRef(0);
+  const screen = useRef<View | null>(null);
+  const content = useRef<View | null>(null);
+  /** The screen's box in window coordinates; it does not scroll. */
+  const [viewport, setViewport] = useState<{ x: number; y: number; height: number }>();
+  /** The content wrapper's offset within the scrolled page. */
+  const [contentOffset, setContentOffset] = useState<{ x: number; y: number }>();
   const scrollY = useRef(0);
-  const gridY = useRef(0);
+  /** The same scroll as state, for the pinned strip's focus rectangles. */
+  const [scrollTop, setScrollTop] = useState(0);
   const contentHeight = useRef(0);
-  const cards = useRef(new Map<number, { y: number; height: number }>());
+  const [generation, setGeneration] = useState(0);
+  const origin = useMemo(
+    () => (viewport && contentOffset ? { x: viewport.x + contentOffset.x, y: viewport.y + contentOffset.y } : undefined),
+    [viewport, contentOffset],
+  );
+  const scrollContent = useMemo<FocusScrollContent>(() => ({ content, origin, generation }), [origin, generation]);
+  // Reordered results move cards inside their wrappers without a layout event
+  // of their own: everything measures again.
+  useEffect(() => setGeneration((value) => value + 1), [ordered, origin]);
 
   useEffect(() => {
     const normalised = query.trim();
@@ -94,40 +109,64 @@ export function SearchScreen({
     };
   }, [api, query, categories, refreshToken]);
 
-  /** Focus the letter's first title and put its row at the top (`jumpTarget`). */
-  const jumpToKey = (key: AlphabetIndexKey) => {
-    const mediaId = alphabet.jumpTo(key);
-    const index = mediaId === undefined ? -1 : ordered.findIndex((entry) => entry.id === mediaId);
-    const extent = cards.current.get(index);
-    if (!extent || viewportHeight.current <= 0) return;
-    const target = jumpTarget(
-      { offset: gridY.current + extent.y, length: extent.height },
-      rem(1.4),
-      Math.max(0, contentHeight.current - viewportHeight.current),
-    );
+  // The search bar sits above the results and scrolls away with them: when
+  // focus leaves the results and the strip for anything else (the bar, Up from
+  // the first row), bring the page back to its top so the focus is seen.
+  useEffect(() => {
+    const unsubscribe = tvFocus.subscribe((id) => {
+      if (id === undefined || id.startsWith('alphabet:') || isMediaFocusId(id)) return;
+      if (scrollY.current === 0) return;
+      scrollY.current = 0;
+      setScrollTop(0);
+      scroller.current?.scrollTo({ y: 0, animated: true });
+    });
+    return () => {
+      unsubscribe();
+    };
+  }, []);
+
+  /** Where the page must scroll to for this card, from the rectangle the scorer holds. */
+  const cardExtent = (mediaId: string) => {
+    const rect = tvFocus.rectOf(mediaFocusId(mediaId));
+    if (!rect || !viewport) return undefined;
+    return { offset: rect.top - viewport.y, length: rect.height };
+  };
+
+  const scrollPage = (target: number) => {
+    if (target === scrollY.current) return;
     scrollY.current = target;
+    setScrollTop(target);
     scroller.current?.scrollTo({ y: target, animated: true });
   };
 
-  const revealCard = (index: number) => {
-    const card = cards.current.get(index);
-    if (!card) return;
-    const target = scrollTarget(
-      { offset: gridY.current + card.y, length: card.height },
-      viewportHeight.current,
-      scrollY.current,
-      rem(1.4),
-    );
-    if (target === undefined) return;
-    scrollY.current = target;
-    scroller.current?.scrollTo({ y: target, animated: true });
+  /** Focus the letter's first title and put its row at the top (`jumpTarget`). */
+  const jumpToKey = (key: AlphabetIndexKey) => {
+    const mediaId = alphabet.jumpTo(key);
+    const extent = mediaId === undefined ? undefined : cardExtent(mediaId);
+    if (!extent || !viewport) return;
+    scrollPage(jumpTarget(extent, rem(1.4), Math.max(0, contentHeight.current - viewport.height)));
+  };
+
+  /**
+   * Bring a focused card fully into view. Focus restored by Back can land
+   * before the card is measured, so an unmeasured card is tried again shortly.
+   */
+  const revealCard = (mediaId: string, attempts = REVEAL_ATTEMPTS) => {
+    const extent = cardExtent(mediaId);
+    if (!extent || !viewport) {
+      if (attempts > 0) setTimeout(() => revealCard(mediaId, attempts - 1), REVEAL_RETRY_MS);
+      return;
+    }
+    const target = scrollTarget(extent, viewport.height, scrollY.current, rem(1.4));
+    if (target !== undefined) scrollPage(target);
   };
 
   return (
     <View
+      ref={screen}
       style={styles.screen}
-      onLayout={(event) => {
-        viewportHeight.current = event.nativeEvent.layout.height;
+      onLayout={() => {
+        screen.current?.measureInWindow((x, y, _width, height) => setViewport({ x, y, height }));
       }}
     >
       <ScrollView
@@ -138,6 +177,13 @@ export function SearchScreen({
           contentHeight.current = height;
         }}
       >
+        {/* The strip, a sibling of the scroller, stays outside: it is pinned, not scrolled. */}
+        <FocusScrollContentContext.Provider value={scrollContent}>
+        <View
+          ref={content}
+          collapsable={false}
+          onLayout={(event) => setContentOffset({ x: event.nativeEvent.layout.x, y: event.nativeEvent.layout.y })}
+        >
         <PageTitle>Search</PageTitle>
 
         {/*
@@ -180,16 +226,8 @@ export function SearchScreen({
           // `.search-empty`: one line for every way a query comes back empty.
           <Text style={styles.empty}>Nothing found. Try different search terms or filters.</Text>
         ) : (
-          <View
-            style={[styles.grid, indexed && styles.gridIndexed]}
-            onLayout={(event) => {
-              gridY.current = event.nativeEvent.layout.y;
-              // The grid can report its place after its cards do.
-              const focusedIndex = ordered.findIndex((entry) => tvFocus.selected() === mediaFocusId(entry.id));
-              if (focusedIndex >= 0 && cards.current.has(focusedIndex)) revealCard(focusedIndex);
-            }}
-          >
-            {ordered.map((item, index) => (
+          <View style={[styles.grid, indexed && styles.gridIndexed]}>
+            {ordered.map((item) => (
               <MediaCard
                 key={item.id}
                 media={item}
@@ -197,19 +235,16 @@ export function SearchScreen({
                 squareInPosterHeight
                 onSelect={() => onOpen(item)}
                 onOpenLink={onOpen}
-                onExtent={(box) => {
-                cards.current.set(index, { y: box.y, height: box.height });
-                // Focus restored by Back lands before layout; reveal once the box is known.
-                if (tvFocus.selected() === mediaFocusId(item.id)) revealCard(index);
-              }}
-                onFocusChange={(focused) => focused && revealCard(index)}
+                onFocusChange={(focused) => focused && revealCard(item.id)}
               />
             ))}
           </View>
         )}
+        </View>
+        </FocusScrollContentContext.Provider>
       </ScrollView>
       {indexed && ordered.length > 0 ? (
-        <AlphabetIndex availableKeys={alphabet.availableKeys} onSelect={jumpToKey} />
+        <AlphabetIndex availableKeys={alphabet.availableKeys} onSelect={jumpToKey} scrollOffset={scrollTop} />
       ) : null}
     </View>
   );
@@ -217,6 +252,9 @@ export function SearchScreen({
 
 /** Settle before the node is asked. Asserted: the web client's figure, kept identical. */
 const SETTLE_MS = 180;
+/** How often, and how far apart, a reveal waits for a card not yet measured. */
+const REVEAL_ATTEMPTS = 5;
+const REVEAL_RETRY_MS = 60;
 
 const styles = StyleSheet.create({
   screen: {

@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { BackHandler, Keyboard, type View, type LayoutChangeEvent } from 'react-native';
 import { tvFocus, type FocusRect, type TvCommand, type TvDirection } from './tvFocus';
 import { addTvKeyListener } from '../../modules/macha-player/tvInput';
 import { selectRelease } from './selectRelease';
+import { FocusScrollContentContext } from './focusScrollContent';
 
 /**
  * The TV remote in the web client's command vocabulary. `select` is the D-pad
@@ -136,7 +137,8 @@ export interface UseFocusableResult {
 
 /**
  * Register one focusable, the equivalent of `data-tv-focusable="true"`.
- * Geometry comes from `measureInWindow`: the scorer compares rectangles across
+ * Geometry comes from `measureInWindow`, or inside a `FocusScrollContent` from
+ * the element's place in that content: the scorer compares rectangles across
  * the screen, and `onLayout`'s parent-relative coordinates are not comparable.
  */
 export function useFocusable(options: UseFocusableOptions = {}): UseFocusableResult {
@@ -196,18 +198,42 @@ export function useFocusable(options: UseFocusableOptions = {}): UseFocusableRes
     if (rect) tvFocus.measure(id, { ...rect, top: rect.top + scrollOffset });
   }, [id, scrollOffset]);
 
-  const onLayout = useCallback(
-    (_event: LayoutChangeEvent) => {
-      if (!measured) return;
-      // This callback often lands before registration; the registry holds it (`pendingRects`).
-      ref.current?.measureInWindow((left, top, width, height) => {
+  const scrollContent = useContext(FocusScrollContentContext);
+  const contentRef = useRef(scrollContent);
+  contentRef.current = scrollContent;
+
+  /** Measure now, against the scrolled content when there is one (`FocusScrollContent`). */
+  const measureNow = useCallback(() => {
+    if (!measured) return;
+    const view = ref.current;
+    if (!view) return;
+    const content = contentRef.current;
+    const contentView = content?.content.current;
+    if (content && contentView) {
+      const origin = content.origin;
+      if (!origin) return;
+      view.measureLayout(contentView, (left, top, width, height) => {
         if (width <= 0 || height <= 0) return;
-        windowRect.current = { left, top, width, height };
-        tvFocus.measure(id, { left, top: top + offset.current, width, height });
+        tvFocus.measure(id, { left: origin.x + left, top: origin.y + top, width, height });
       });
-    },
-    [id, measured],
-  );
+      return;
+    }
+    // This callback often lands before registration; the registry holds it (`pendingRects`).
+    view.measureInWindow((left, top, width, height) => {
+      if (width <= 0 || height <= 0) return;
+      windowRect.current = { left, top, width, height };
+      tvFocus.measure(id, { left, top: top + offset.current, width, height });
+    });
+  }, [id, measured]);
+
+  // The content moved, or its window position became known.
+  const generation = scrollContent?.generation;
+  const originY = scrollContent?.origin?.y;
+  useEffect(() => {
+    if (generation !== undefined) measureNow();
+  }, [generation, originY, measureNow]);
+
+  const onLayout = useCallback((_event: LayoutChangeEvent) => measureNow(), [measureNow]);
 
   return { focused, onLayout, ref };
 }
