@@ -1,4 +1,5 @@
 import {
+  isAccountTranscodeLimit,
   MachaClusterRouteError,
   MachaConnectionError,
   NOT_PLAYABLE_CODE,
@@ -143,6 +144,10 @@ export function playbackNoticeText(notice: PlaybackNotice, quality?: QualityClas
       // The node's refusal code, where the viewer can act on it.
       if (notice.refusal?.code === 'choice_not_available') {
         return "That track isn't in this file, so nothing was changed.";
+      }
+      // The stream already playing carries on; only the change was refused.
+      if (isAccountTranscodeLimit(notice.error)) {
+        return "This account is already converting as many streams as the servers allow, so that change wasn't made.";
       }
       // 429: another viewer holds the node's transcode slot.
       if (notice.refusal?.code === 'resource_limit') {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PassedOverVersion, PlaybackStartProgress, PlaybackStatusDescription, QualityCeiling, TechnicalSummary, VersionStep } from '@machafoundation/core';
+import { ACCOUNT_TRANSCODE_LIMIT_CODE } from '@machafoundation/core';
 import {
   alphabetKeyLabel,
   fileLine,
@@ -126,6 +127,13 @@ describe('playbackNoticeText', () => {
   it('words a change back into transcode that found the slot taken', () => {
     expect(playbackNoticeText({ code: 'update-failed', refusal: { status: 429, code: 'resource_limit' } } as never)).toBe(
       "This server is converting for another viewer right now, so that change wasn't made.",
+    );
+  });
+
+  it("words a change refused because the account is at its conversion limit", () => {
+    const refusal = Object.assign(new Error('refused'), { status: 429, code: ACCOUNT_TRANSCODE_LIMIT_CODE });
+    expect(playbackNoticeText({ code: 'update-failed', error: refusal, refusal: { status: 429, code: ACCOUNT_TRANSCODE_LIMIT_CODE } })).toBe(
+      "This account is already converting as many streams as the servers allow, so that change wasn't made.",
     );
   });
 
