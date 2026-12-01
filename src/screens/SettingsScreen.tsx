@@ -23,6 +23,7 @@ import { restartApplication } from '../../modules/macha-player/app';
 import { Focusable } from '../components/Focusable';
 import { Button } from '../components/Button';
 import { TvTextInput } from '../components/TvTextInput';
+import { AddressList, useAddressCheck } from '../components/AddressCheck';
 import { failureTrailEnabled, setFailureTrailEnabled } from '../diagnostics/failureTrailSetting';
 import { QUALITY_CEILING_CHOICES, qualityPreferenceStore } from '../state/qualityPreference';
 import { PageTitle } from '../components/Status';
@@ -33,6 +34,7 @@ import {
   automaticCeilingLabel,
   catalogueStatusText,
   errorText,
+  isNoResponse,
   isSignedOut,
   qualityLabel,
   serverStatusText,
@@ -104,6 +106,10 @@ export function SettingsScreen(): React.JSX.Element {
         : catalogue.loading || server.loading
           ? 'Checking system state…'
           : 'Server online; catalogue synchronising';
+
+  // Core's "no response" covers a refused certificate too; say what happened.
+  const serverNoResponse = server.error !== undefined && server.error !== null && isNoResponse(server.error);
+  const addressCheck = useAddressCheck(serverNoResponse);
 
   const [restarting, setRestarting] = useState(false);
 
@@ -177,7 +183,15 @@ export function SettingsScreen(): React.JSX.Element {
                     : 'Unavailable',
               ],
             ]}
-            error={server.error ? errorText(server.error) : (server.value ? serverStatusText(server.value) : undefined)}
+            error={
+              serverNoResponse
+                ? addressCheck.summary
+                : server.error
+                  ? errorText(server.error)
+                  : server.value
+                    ? serverStatusText(server.value)
+                    : undefined
+            }
           />
           <StatusCard
             label="Catalogue"
@@ -206,6 +220,11 @@ export function SettingsScreen(): React.JSX.Element {
           />
           <StatusCard label="Client" state="Android TV" rows={[['Version', clientVersion]]} />
         </View>
+        {serverNoResponse ? (
+          <View style={styles.section}>
+            <AddressList check={addressCheck} />
+          </View>
+        ) : null}
 
         {/* `.settings-connection` */}
         <View style={styles.section} onLayout={measureRow('connection')}>

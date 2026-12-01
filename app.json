@@ -36,6 +36,7 @@
       ],
       "./plugins/withAndroidTvOnly",
       "./plugins/withArmV7aOnly",
+      "./plugins/withServerTrust",
       [
         "expo-build-properties",
         {

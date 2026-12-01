@@ -28,6 +28,7 @@ import {
   type ServerStatus,
   type CatalogueStatus,
 } from '@machafoundation/core';
+import type { ProbeResult } from '../../modules/macha-player/app';
 
 /**
  * Every word this client shows a viewer, composed from core's data. Core
@@ -306,6 +307,57 @@ export const SERVER_UNREACHABLE_TEXT =
  */
 export const NO_NODE_ANSWERED_TEXT =
   'No Macha server answered. Try again in a moment; if it keeps happening, check that the servers are running.';
+
+/**
+ * What happened at one server address, for the screen shown when no session
+ * could be had. Only what was observed: an address that answered is never
+ * reported as silent, and one this device would not trust is said to have
+ * answered.
+ */
+export function addressOutcomeText(result: ProbeResult | undefined): string {
+  if (!result) return 'Checking…';
+  switch (result.outcome) {
+    case 'answered':
+      return 'Answered';
+    case 'untrusted-certificate':
+      return "Answered, but this device doesn't trust its certificate";
+    case 'tls-failed':
+      return 'Answered, but a secure connection could not be set up';
+    case 'no-such-host':
+      return 'This name could not be found on this network';
+    case 'connection-refused':
+      return 'Nothing is accepting connections at this address';
+    case 'timed-out':
+      return 'No answer';
+    case 'failed':
+      return 'Could not connect';
+  }
+}
+
+/**
+ * The heading over those addresses, from what they did. An address that
+ * answered means the servers are there, whatever else failed.
+ */
+export function addressesSummaryText(results: readonly (ProbeResult | undefined)[]): string {
+  if (results.some((result) => result === undefined)) return 'Checking the server addresses…';
+  if (results.some((result) => result?.outcome === 'answered')) {
+    return 'A Macha server answered, but this device could not start a session with it.';
+  }
+  if (results.some((result) => result?.outcome === 'untrusted-certificate' || result?.outcome === 'tls-failed')) {
+    return "The Macha servers answered, but this device couldn't set up a secure connection to them.";
+  }
+  return 'None of the server addresses this device is set to use answered.';
+}
+
+/**
+ * Core's verdict that no node gave a response. Only that: it cannot tell a
+ * silent node from one whose certificate this device refused, so a screen
+ * showing it asks the addresses itself (`useAddressCheck`).
+ */
+export function isNoResponse(error: unknown): boolean {
+  if (error instanceof MachaClusterRouteError) return error.unreachable;
+  return error instanceof MachaConnectionError;
+}
 
 /**
  * A sentence for any error a viewer might be shown. Never the error's
