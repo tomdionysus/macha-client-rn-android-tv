@@ -28,6 +28,9 @@ import { tvFocus } from '../hooks/tvFocus';
 import { FocusScrollContentContext, type FocusScrollContent } from '../hooks/focusScrollContent';
 import { CARD_FRAME, colour, controlRow, focusFrame, layout, pageGutter, px, rem } from '../styles/theme';
 
+/** What Search offers: core's defaults, which leave out books. Books are not on the television. */
+export const TV_SEARCH_CATEGORIES = SEARCH_CATEGORIES.filter((category) => DEFAULT_SEARCH_CATEGORIES.includes(category.key));
+
 /**
  * Search, with the web client's query rules: nothing is asked below core's
  * minimum, and results clear rather than stand under a half-typed query.
@@ -203,7 +206,7 @@ export function SearchScreen({
           />
           <SortControl sorts={SEARCH_SORTS} value={sort} onChange={setSort} height={controlRow.height} />
           <CategoryToggles
-            categories={SEARCH_CATEGORIES}
+            categories={TV_SEARCH_CATEGORIES}
             selected={categories}
             onChange={setCategories}
             height={controlRow.height}

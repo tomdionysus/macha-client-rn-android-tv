@@ -11,6 +11,8 @@ import {
   playbackFailureDetail,
   playbackFailureStatus,
   SessionAuthError,
+  SessionRefusedError,
+  type MediaSegmentKind,
   type MediaSortKey,
   type MediaSummary,
   type MusicHierarchyContext,
@@ -54,6 +56,8 @@ const CATEGORY_LABELS: Record<SearchCategoryKey, string> = {
   movies: 'Movies',
   shows: 'TV Shows',
   music: 'Music',
+  // Core's key, so the record must name it; Search never offers it here.
+  books: 'Books',
 };
 
 export function categoryLabel(key: SearchCategoryKey): string {
@@ -118,6 +122,25 @@ export function formatPlaybackTime(ms: number): string {
   const minutes = Math.floor((total % 3600) / 60);
   const seconds = String(total % 60).padStart(2, '0');
   return hours > 0 ? `${hours}:${String(minutes).padStart(2, '0')}:${seconds}` : `${minutes}:${seconds}`;
+}
+
+/**
+ * The skip button's words for a segment. A kind a later server adds is still
+ * skippable, so it gets the plain verb rather than nothing.
+ */
+export function skipSegmentLabel(kind: MediaSegmentKind): string {
+  switch (kind) {
+    case 'intro':
+      return 'Skip intro';
+    case 'recap':
+      return 'Skip recap';
+    case 'credits':
+      return 'Skip credits';
+    case 'preview':
+      return 'Skip preview';
+    default:
+      return 'Skip';
+  }
 }
 
 // ── Player notices ─────────────────────────────────────────────────────────
@@ -436,7 +459,8 @@ export function catalogueStatusText(status: CatalogueStatus): string | undefined
 
 /** Whether this failure means the viewer is signed out, so a `401` is never reported as an outage. */
 export function isSignedOut(error: unknown): boolean {
-  if (error instanceof SessionAuthError) return true;
+  // Core sent nothing: the cluster had refused the session (`anonymous_disabled`, say).
+  if (error instanceof SessionAuthError || error instanceof SessionRefusedError) return true;
   const status = playbackFailureStatus(error);
   return status === 401 || status === 403;
 }

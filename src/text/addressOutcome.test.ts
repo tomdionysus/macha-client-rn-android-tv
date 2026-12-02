@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { MachaClusterRouteError, MachaConnectionError } from '@machafoundation/core';
-import { addressOutcomeText, addressesSummaryText, isNoResponse } from './viewerText';
+import { addressOutcomeText, addressesSummaryText, isNoResponse, skipSegmentLabel } from './viewerText';
+
+describe('skipSegmentLabel', () => {
+  it('names each skippable segment, and still offers a kind a later server adds', () => {
+    expect(skipSegmentLabel('intro')).toBe('Skip intro');
+    expect(skipSegmentLabel('credits')).toBe('Skip credits');
+    expect(skipSegmentLabel('recap')).toBe('Skip recap');
+    expect(skipSegmentLabel('preview')).toBe('Skip preview');
+    expect(skipSegmentLabel('outro')).toBe('Skip');
+  });
+});
 
 describe('isNoResponse', () => {
   const timedOut = new MachaConnectionError('Request exceeded 8000 ms.');

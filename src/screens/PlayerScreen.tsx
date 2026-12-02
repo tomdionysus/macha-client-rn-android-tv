@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, StyleSheet, Text, View } from 'react-native';
 import {
+  activeSegment,
   describePlaybackSession,
+  segmentSkip,
   playbackFailureCode,
   TOO_SLOW_TO_PLAY_CODE,
   type Episode,
@@ -48,11 +50,13 @@ import {
   formatPlaybackTime,
   playbackNoticeText,
   preparingStreamText,
+  skipSegmentLabel,
   startProgressText,
   streamLines as streamLinesText,
   tooSlowToPlayText,
 } from '../text/viewerText';
 import type { EpisodeNavigation } from '../app/useEpisodeNeighbours';
+import { useMediaSegments } from '../app/useMediaSegments';
 
 /** Chrome auto-hide after the last press. Asserted: long enough to read the stream status. */
 const CHROME_HIDE_MS = 4_000;
@@ -75,6 +79,9 @@ const CHROME_SCOPE = 'player-chrome';
 
 /** Scope for the failure's buttons, which outlive the chrome's auto-hide. */
 const FAILURE_SCOPE = 'player-failure';
+
+/** The skip button alone, while the chrome is hidden: OK presses it. */
+const SKIP_SCOPE = 'player-skip';
 
 
 export function PlayerScreen({
@@ -102,6 +109,8 @@ export function PlayerScreen({
   /** For the command subscription, which is made once. */
   const chromeVisibleRef = useRef(chromeVisible);
   chromeVisibleRef.current = chromeVisible;
+  /** Whether the skip button is up without the chrome; set where the offer is worked out below. */
+  const skipAloneRef = useRef(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
   usePlayerVolume(runtime, useMacha().volume);
   // Core says `starting` without saying since when, so the wait is counted here.
@@ -183,6 +192,8 @@ export function PlayerScreen({
     () =>
       tvFocus.onCommand((command) => {
         const hidden = !chromeVisibleRef.current;
+        // OK on the skip button alone presses it and leaves the picture clear.
+        if (hidden && command === 'activate' && skipAloneRef.current) return;
         showChrome();
         if (!hidden) return;
         if (command !== 'left' && command !== 'right') return;
@@ -289,6 +300,45 @@ export function PlayerScreen({
   const position = scrubPosition ?? Math.min(duration || Number.MAX_SAFE_INTEGER, playback?.intent.positionMs ?? 0);
   const paused = playback?.intent.paused ?? false;
   const buffered = event?.bufferedRangesMs?.[0]?.endMs ?? 0;
+
+  /**
+   * Skipping an intro, recap, credits or preview, as the Tizen client does.
+   * Which segment and where a skip lands are core's (`activeSegment`,
+   * `segmentSkip`), on title time, as core's intent position is; the
+   * segments are those of the file playing (`session.mediaId`). Credits that
+   * run to the end offer the next episode, as the end of the title would play
+   * it; with none there is nothing to skip to. Hidden once a seek is refused,
+   * which the session's notice then explains.
+   */
+  const segments = useMediaSegments(playback?.session?.mediaId);
+  const segment = playback?.fatalError || starting ? undefined : activeSegment(segments, playback?.intent.positionMs ?? 0);
+  const skip = segment ? segmentSkip(segment, duration || undefined) : undefined;
+  const nextEpisode = isEpisode && episodeNav?.next && availableToPlay(episodeNav.next) ? episodeNav.next : undefined;
+  const [refusedSkip, setRefusedSkip] = useState<number | undefined>();
+  const skipOffer =
+    !segment || !skip || refusedSkip === segment.start_ms
+      ? undefined
+      : skip.kind === 'seek'
+        ? {
+            label: skipSegmentLabel(segment.kind),
+            run: () => {
+              if (!runtime.seek(skip.positionMs)) setRefusedSkip(segment.start_ms);
+            },
+          }
+        : nextEpisode && onPlayEpisode
+          ? { label: 'Next episode', run: () => onPlayEpisode(nextEpisode) }
+          : undefined;
+  /** The skip button is up with the chrome hidden; read by the command observer. */
+  const skipAlone = Boolean(skipOffer) && !chromeVisible;
+  skipAloneRef.current = skipAlone;
+
+  // Alone, the button takes the D-pad so OK presses it; any other key brings
+  // the chrome, which carries the button in its own scope.
+  useEffect(() => {
+    if (!skipAlone) return undefined;
+    tvFocus.pushScope(SKIP_SCOPE);
+    return () => tvFocus.popScope(SKIP_SCOPE);
+  }, [skipAlone]);
 
   const commitScrub = useCallback(
     (target: number) => {
@@ -477,8 +527,19 @@ export function PlayerScreen({
         />
       ) : null}
 
+      {skipOffer && !chromeVisible ? (
+        <View style={styles.skipAlone}>
+          <Button label={skipOffer.label} scope={SKIP_SCOPE} defaultFocus onSelect={skipOffer.run} />
+        </View>
+      ) : null}
+
       {chromeVisible || playback?.fatalError ? (
         <View style={styles.chrome}>
+          {skipOffer ? (
+            <View style={styles.skipRow}>
+              <Button label={skipOffer.label} scope={CHROME_SCOPE} onSelect={() => { skipOffer.run(); showChrome(); }} />
+            </View>
+          ) : null}
           {/* `.player-titlebar` */}
           <View style={styles.titlebar}>
             <View style={styles.titleCopy}>
@@ -681,6 +742,18 @@ const styles = StyleSheet.create({
     paddingBottom: rem(1.25),
     paddingHorizontal: pageGutter,
     backgroundColor: '#0505069c',
+  },
+  /** Bottom right, where the chrome's own copy sits when it is up. */
+  skipAlone: {
+    position: 'absolute',
+    right: pageGutter,
+    bottom: rem(2.5),
+  },
+  /** Above the titlebar, right-aligned, so up from the scrubber reaches it. */
+  skipRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginBottom: rem(1),
   },
   // `.player-titlebar { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 1.3rem }`
   titlebar: {
