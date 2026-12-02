@@ -1,6 +1,6 @@
 # macha-client-rn-tv
 
-_v0.10.0_
+_v0.11.0_
 
 The Macha client for **Android TV**: React Native, leanback, D-pad only.
 
